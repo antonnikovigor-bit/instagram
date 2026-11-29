@@ -243,7 +243,7 @@ const STEPS=[
    <details><summary>Я не в Алматы - можно?</summary><p>Да, всё онлайн, время по твоему городу.</p></details>
    <p class="ask">Остались вопросы? <a href="${WA}" target="_blank" rel="noopener">Связаться с куратором</a></p>
 </div>
-   <p class="note">${SHORT?'Часть ответов подставим из опроса.':'Дальше - 3 коротких шага.'}</p>`},
+   <p class="note">${SHORT?'Часть ответов подставим из опроса.':'Дальше - 4 коротких шага.'}</p>`},
  /* Экран 2: только имя и WhatsApp. После «Дальше» контакт сразу уходит в таблицу - даже если человек не дойдёт до конца */
  {k:'contacts',render:()=>`<h2>Как с тобой <em>связаться?</em></h2>
    <div class="field"><label for="f-name">Имя и фамилия</label><input id="f-name" type="text" autocomplete="name" value="${esc(S.name)}" placeholder="Имя Фамилия"></div>
@@ -252,7 +252,7 @@ const STEPS=[
   read:()=>{S.name=val('f-name');S.phone=val('f-phone');},
   check:()=>!firstName()?'Напиши имя - хотя бы две буквы.':!phoneOk(S.phone)?'Номер WhatsApp - в формате +7 701 000 00 00.':'',
   leave:()=>sendLead()},
- /* Экран 3: сфера, одно поле «что откладываешь», ритм и город. Цель с цифрой ставим в подготовительную неделю */
+ /* Экран 3: сфера, одно поле «что откладываешь», ритм и город. Точка А и Б - на следующем экране */
  {k:'focus',render:()=>{const s=sph(S.sphere);return `<h2>Твои <em>30 дней</em></h2>
    <p class="q">Сфера</p>
    <div class="seg one small" data-group="sphere">${SPHERES.map(x=>`<button type="button" class="opt${S.sphere===x.id?' on':''}" data-v="${x.id}"><b>${x.name}</b></button>`).join('')}</div>
@@ -264,11 +264,28 @@ const STEPS=[
   read:()=>{const s=sph(S.sphere);if(s)S.delay[s.id]=val('f-delay');S.city=val('f-city');},
   pick:(g,v)=>{if(g==='sphere')S.sphere=(S.sphere===v?'':v);if(g==='rhythm')S.rhythm=(S.rhythm===v?'':v);},
   check:()=>!S.sphere?'Выбери, чему посвятишь 30 дней.':!S.delay[S.sphere]?'Напиши, что откладываешь, или нажми подсказку.':!S.rhythm?'Выбери ритм.':S.city.length<2?'Напиши свой город.':''},
- /* Экран 4: декларация + цена + одна галочка. Вопросы - галочкой, без отдельного экрана */
+ /* Экран 4: точка А и точка Б - обязательно. Подсказки под каждым полем, в точке Б нужна цифра */
+ {k:'goal',enter:()=>{const s=sph(S.sphere);if(!s)return;const key=s.id+'|'+(S.delay[s.id]||'');if(S.aFor!==key){S.a='';S.b='';S.aFor=key;}},
+  render:()=>{const s=sph(S.sphere),h=findHit(),ex=goalExamples();
+   const aEx=(h&&A_HINT[h[0]]?[A_HINT[h[0]]]:[]).concat(['Давно хочу, но не начинал(а)','Начинал(а) и бросил(а)','Делаю от случая к случаю']).slice(0,4);
+   return `<h2>Точка А <em>→</em> точка Б</h2>
+   <p class="lead">${esc(s?s.name:'')}${s&&S.delay[s.id]?' · '+esc(S.delay[s.id]):''}</p>
+   <p class="q">Точка А: где ты сейчас</p>
+   <input id="f-a" class="own-in" type="text" value="${esc(S.a)}" placeholder="${esc(h&&A_HINT[h[0]]?'Например: '+A_HINT[h[0]]:(A_PH[s.id]||'Где ты сейчас'))}">
+   ${fillChips('f-a',aEx)}
+   <p class="q">Точка Б: где будешь 29 декабря - в цифрах <span class="sub">- сколько раз, страниц, минут, км. Так будет видно, дошёл(ла) ли</span></p>
+   <input id="f-b" class="own-in" type="text" value="${esc(S.b)}" placeholder="${esc(ex[0]?'Например: '+ex[0]:'Что будет через 30 дней')}">
+   ${fillChips('f-b',ex)}
+   ${s?goodGoal(s):''}`;},
+  read:()=>{S.a=val('f-a');S.b=val('f-b');},
+  check:()=>S.a.length<3?'Точка А: опиши, где ты сейчас, или нажми подсказку.':S.b.length<3?'Точка Б: напиши, что будет через 30 дней, или нажми подсказку.':!/\d/.test(S.b)?'Добавь в точку Б цифру: сколько раз, минут, страниц, дней.':''},
+ /* Экран 5: декларация + цена + одна галочка. Вопросы - галочкой, без отдельного экрана */
  {k:'word',render:()=>{const s=sph(S.sphere),d=new Date().toLocaleDateString('ru-RU');return `<h2>Моё <em>слово</em></h2>
    <div class="contract">
      <p class="big">Я, ${esc(S.name)}, заявляю: с 30 ноября по 29 декабря я каждый день беру час для себя.</p>
      <div class="row"><span>Сфера</span><span>${esc(s?s.name:'')}${s&&S.delay[s.id]?' · '+esc(S.delay[s.id]):''}</span></div>
+     <div class="row"><span>Точка А</span><span>${esc(S.a)}</span></div>
+     <div class="row"><span>Точка Б</span><span>${esc(S.b)}</span></div>
      <div class="row"><span>Мой ритм</span><span>${esc(S.rhythm)}${S.city?' · '+esc(S.city):''}</span></div>
      <p class="from">${esc(S.name)} · ${d}</p>
    </div>
