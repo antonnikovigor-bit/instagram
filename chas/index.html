@@ -283,6 +283,7 @@ const STEPS=[
    <p class="lead">${firstName()?esc(firstName())+', а':'А'}нкета у нас. ${S.next===NEXT_Q?'Куратор напишет в WhatsApp в течение суток. Готов(а) сразу - оплати здесь:':(S.paid?'Куратор проверит поступление оплаты и свяжется с тобой в WhatsApp, чтобы добавить в группу.':'Последний шаг - оплата:')}</p>
    ${'<a class="btn pay-k kaspi" href="https://pay.kaspi.kz/pay/aropqjkb" target="_blank" rel="noopener">Оплатить 75 000 ₸ в Kaspi</a>'+(S.paid?'<p class="note">Если оплата не прошла, кнопка выше по-прежнему работает. Сумма - 75 000 ₸.</p>':'<p class="note">Сумму 75 000 ₸ введи сам(а). После оплаты вернись сюда и нажми «Я оплатил(а)».</p><button type="button" class="btn ghost pay-k" data-act="paid">Я оплатил(а)</button>')}
    ${S.paid?'':`<ol class="next"><li>Оплата - до 29 ноября, 21:00</li><li>23 ноября - подготовка, куратор добавит в чат</li><li>30 ноября - старт</li></ol>`}
+   <a class="btn ghost pay-k" href="/chas/pravila/" target="_blank" rel="noopener">Правила прохождения челленджа</a>
    <p class="ask">Остались вопросы? <a href="${WA}" target="_blank" rel="noopener">Связаться с куратором</a></p>
    ${SENDER?'':'<p class="note">Тестовый просмотр: в этой версии ответ никуда не отправлен.</p>'}</div>`}
 ];
