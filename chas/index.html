@@ -167,11 +167,13 @@ const WHY=['Нет времени','Нет сил вечером','Срочно�
 const REWARD=['Новые кроссовки','Ужин в любимом ресторане','Выходной только для себя','Поездка на выходные','Вещь, которую давно хотел(а)'];
 const A_PH={biz:'Например: давно хочу, но не начинал(а)',health:'Например: тренируюсь раз в месяц',mind:'Например: начинал(а) и бросил(а)'};
 const RHYTHM=[{id:'5AM',t:'05:10',d:'«Проснулся(ась)» до 05:10, задание дня до 05:30'},{id:'6AM',t:'06:10',d:'«Проснулся(ась)» до 06:10, задание дня до 06:30'},{id:'MY AM',t:'своё время',d:'Встаёшь когда удобно, задание дня до 20:59'}];
+const VIA=['WhatsApp','Telegram'];
+const WAITLIST='⏳ Лист ожидания, 2 поток';
 const CITIES=['Алматы','Астана','Шымкент','Караганда'];
 const NEXT_OK='Всё понятно - пришлите реквизиты',NEXT_Q='Есть вопросы - свяжитесь со мной';
-const BLANK=()=>({step:0,name:'',phone:'',insta:'',city:'',delay:{},ago:{},sphere:'',aFor:'',a:'',b:'',ritual:'',why:[],whyOwn:'',reward:'',rhythm:'',agree:[false,false],next:'',question:'',sent:false});
+const BLANK=()=>({step:0,name:'',phone:'',insta:'',city:'',delay:{},ago:{},sphere:'',aFor:'',a:'',b:'',ritual:'',why:[],whyOwn:'',reward:'',rhythm:'',agree:[false,false],via:'',next:'',question:'',sent:false});
 let S=BLANK();
-try{const d=localStorage.getItem('anketa-chas-v5');if(d)S=Object.assign(S,JSON.parse(d));}catch(e){}
+try{const d=localStorage.getItem('anketa-chas-v6');if(d)S=Object.assign(S,JSON.parse(d));}catch(e){}
 let SHORT=false;
 try{const h=JSON.parse(localStorage.getItem('handoff-chas')||'null');if(h&&Date.now()-h.t<14*864e5&&!S.sent){SHORT=true;if(!S.name)S.name=h.name||'';if(!S.phone)S.phone=h.phone||'';if(!S.city)S.city=h.city||'';if(h.sphere&&sph(h.sphere)&&!S.sphere&&h.main){S.sphere=h.sphere;S.delay[h.sphere]=h.main;S.ago[h.sphere]=h.ago;}if(h.picks)Object.entries(h.picks).forEach(([id,w])=>{if(w&&sph(id)&&!S.delay[id]){S.delay[id]=w;S.ago[id]=S.ago[id]||'-';}});if(!S.sphere)SHORT=false;}}catch(e){}
 /* Метка источника: ?src=ad|dm|bio|fenix|alena|klub|site. Реклама идёт без src - её узнаём по fbclid. Метка живёт 30 дней, пока не придёт новая */
@@ -185,7 +187,7 @@ try{const q=new URLSearchParams(location.search);let s=(q.get('src')||'').toLowe
 const SRC_LIVE=true; /* true - после правки Apps Script: пишет src в «Источник» как есть */
 const srcOut=()=>{if(!SRC_LIVE)return SHORT?'1':'';const l=SRC?(SRC_MAP[SRC]||(SRC==='meta'?'Реклама':SRC)):'';return l?(SHORT?l+' + опрос':l):(SHORT?'1':'');};
 const skip=k=>false;
-const save=()=>{try{localStorage.setItem('anketa-chas-v5',JSON.stringify(S));}catch(e){}};
+const save=()=>{try{localStorage.setItem('anketa-chas-v6',JSON.stringify(S));}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const sph=id=>SPHERES.find(s=>s.id===id);
 const low=s=>String(s||'').toLowerCase().replace(/ё/g,'е').trim();
@@ -235,15 +237,15 @@ const STEPS=[
    ${RHYTHM.map(r=>`<div class="rh"><b>${r.id}</b><span>${r.d}</span></div>`).join('')}</div>
    <div class="terms"><h3>Что ты получаешь</h3>
    <ul class="list"><li><b>Задание каждое утро</b></li><li><b>Команда своего ритма и бадди</b> - не даёт соскочить</li><li><b>Куратор</b> - отвечает на вопросы, помогает</li></ul></div>
-   <div class="terms"><h3>Даты</h3>
-   <ul class="list"><li><b>Вход - до 29 ноября, 21:00</b></li><li><b>23-29 ноября - подготовка.</b> Цена слова не сгорает</li><li><b>30 ноября - 29 декабря - челлендж</b></li></ul></div>
+   <div class="terms"><h3>Второй поток</h3>
+   <ul class="list"><li><b>Старт - январь 2027.</b> Точную дату объявим в конце декабря</li><li><b>Сейчас - лист ожидания.</b> Без оплаты, ни к чему не обязывает</li><li><b>Из листа ожидания</b> - места раньше всех и пробная неделя целиком</li></ul></div>
    <div class="terms"><h3>Частые вопросы</h3>
    <details><summary>Что если я улетаю или меняю часовой пояс?</summary><p>Предупреди куратора за сутки - переведём время. В самолёте - пришли скрин с временем.</p></details>
    <details><summary>Что если заболею?</summary><p>Простуда - не повод выйти. Скорая или больница - напиши куратору.</p></details>
    <details><summary>Я не в Алматы - можно?</summary><p>Да, всё онлайн, время по твоему городу.</p></details>
    <p class="ask">Остались вопросы? <a href="${WA}" target="_blank" rel="noopener">Связаться с куратором</a></p>
 </div>
-   <p class="note">${SHORT?'Часть ответов подставим из опроса.':'Дальше - 4 коротких шага.'}</p>`},
+   <p class="note">${SHORT?'Часть ответов подставим из опроса.':'4 коротких шага - и ты в листе ожидания.'}</p>`},
  /* Экран 2: только имя и WhatsApp. После «Дальше» контакт сразу уходит в таблицу - даже если человек не дойдёт до конца */
  {k:'contacts',render:()=>`<h2>Как с тобой <em>связаться?</em></h2>
    <div class="field"><label for="f-name">Имя и фамилия</label><input id="f-name" type="text" autocomplete="name" value="${esc(S.name)}" placeholder="Имя Фамилия"></div>
@@ -273,7 +275,7 @@ const STEPS=[
    <p class="q">Точка А: где ты сейчас</p>
    <input id="f-a" class="own-in" type="text" value="${esc(S.a)}" placeholder="${esc(h&&A_HINT[h[0]]?'Например: '+A_HINT[h[0]]:(A_PH[s.id]||'Где ты сейчас'))}">
    ${fillChips('f-a',aEx)}
-   <p class="q">Точка Б: где будешь 29 декабря - в цифрах <span class="sub">- сколько раз, страниц, минут, км. Так будет видно, дошёл(ла) ли</span></p>
+   <p class="q">Точка Б: где будешь через 30 дней - в цифрах <span class="sub">- сколько раз, страниц, минут, км. Так будет видно, дошёл(ла) ли</span></p>
    <input id="f-b" class="own-in" type="text" value="${esc(S.b)}" placeholder="${esc(ex[0]?'Например: '+ex[0]:'Что будет через 30 дней')}">
    ${fillChips('f-b',ex)}
    ${s?goodGoal(s):''}`;},
@@ -282,25 +284,24 @@ const STEPS=[
  /* Экран 5: декларация + цена + одна галочка. Вопросы - галочкой, без отдельного экрана */
  {k:'word',render:()=>{const s=sph(S.sphere),d=new Date().toLocaleDateString('ru-RU');return `<h2>Моё <em>слово</em></h2>
    <div class="contract">
-     <p class="big">Я, ${esc(S.name)}, заявляю: с 30 ноября по 29 декабря я каждый день беру час для себя.</p>
+     <p class="big">Я, ${esc(S.name)}, заявляю: 30 дней второго потока я каждый день беру час для себя.</p>
      <div class="row"><span>Сфера</span><span>${esc(s?s.name:'')}${s&&S.delay[s.id]?' · '+esc(S.delay[s.id]):''}</span></div>
      <div class="row"><span>Точка А</span><span>${esc(S.a)}</span></div>
      <div class="row"><span>Точка Б</span><span>${esc(S.b)}</span></div>
      <div class="row"><span>Мой ритм</span><span>${esc(S.rhythm)}${S.city?' · '+esc(S.city):''}</span></div>
      <p class="from">${esc(S.name)} · ${d}</p>
    </div>
-   <div class="terms"><div class="pay">
-     <div class="pc"><span class="pl">Стоимость участия</span><b>25 000 ₸</b><span class="pd">Не возвращается</span></div>
-     <div class="pc acc"><span class="pl">Цена слова</span><b>50 000 ₸</b><span class="pd">Залог. Вернём, если дойдёшь</span></div>
-     <div class="total"><span>Итого</span><b>75 000 ₸</b></div></div></div>
-   <label class="check"><input type="checkbox" id="f-agree-0" ${S.agree[0]?'checked':''}><span>Согласен(на) с <a href="#" onclick="event.preventDefault();showDoc('offer')">условиями</a> и <a href="#" onclick="event.preventDefault();showDoc('rules')">памяткой</a></span></label>`;},
+   <p class="q">Как удобнее связаться, когда откроем места?</p>
+   <div class="seg one small" data-group="via">${VIA.map(v=>`<button type="button" class="opt${S.via===v?' on':''}" data-v="${v}"><b>${v}</b></button>`).join('')}</div>
+   <p class="note">Номер - тот, что указан(а) в начале: ${esc(fmtPhone(S.phone||''))}</p>
+   <label class="check"><input type="checkbox" id="f-agree-0" ${S.agree[0]?'checked':''}><span>Согласен(на) на <a href="/privacy/" target="_blank" rel="noopener">обработку персональных данных</a></span></label>`;},
   read:()=>{S.agree=[document.getElementById('f-agree-0').checked,true];S.next=NEXT_OK;},
-  check:()=>S.agree[0]?'':'Отметь согласие с условиями - без него мы не сможем тебя записать.'},
- {k:'sent',render:()=>`<div class="sent">${S.next===NEXT_Q?'<h1>Записали</h1>':S.paid?'<h1>Спасибо!</h1>':'<h1>Слово<br><em>принято</em></h1>'}
-   <p class="lead">${firstName()?esc(firstName())+', а':'А'}нкета у нас. ${S.next===NEXT_Q?'Куратор напишет в WhatsApp в течение суток. Готов(а) сразу - оплати здесь:':(S.paid?'Куратор проверит поступление оплаты и свяжется с тобой в WhatsApp, чтобы добавить в группу.':'Последний шаг - оплата:')}</p>
-   ${'<a class="btn pay-k kaspi" href="https://pay.kaspi.kz/pay/aropqjkb" target="_blank" rel="noopener">Оплатить 75 000 ₸ в Kaspi</a>'+(S.paid?'<p class="note">Если оплата не прошла, кнопка выше по-прежнему работает. Сумма - 75 000 ₸.</p>':'<p class="note">Сумму 75 000 ₸ введи сам(а). После оплаты вернись сюда и нажми «Я оплатил(а)».</p><button type="button" class="btn ghost pay-k" data-act="paid">Я оплатил(а)</button>')}
-   ${S.paid?'':`<ol class="next"><li>Оплата - до 29 ноября, 21:00</li><li>23 ноября - подготовка, куратор добавит в чат</li><li>30 ноября - старт</li></ol>`}
-   <a class="btn ghost pay-k" href="/chas/pravila/" target="_blank" rel="noopener">Правила прохождения челленджа</a>
+  pick:(g,v)=>{if(g==='via')S.via=(S.via===v?'':v);},
+  check:()=>!S.via?'Выбери, где тебе написать: WhatsApp или Telegram.':S.agree[0]?'':'Отметь согласие на обработку данных - без него мы не сможем тебя записать.'},
+ {k:'sent',render:()=>`<div class="sent"><h1>Ты в листе<br><em>ожидания</em> 🔥</h1>
+   <p class="lead">${firstName()?esc(firstName())+', с':'С'}тарт второго потока - январь 2027. Точную дату объявим в конце декабря.</p>
+   <ol class="next"><li>Куратор напишет тебе первым${S.via?' в '+esc(S.via):''} - до открытия продаж.</li><li>Из листа ожидания - места раньше всех и пробная неделя целиком.</li><li>Пока ждёшь - начни с малого: завтра встань на 15 минут раньше и запиши, на что их потратил(а).</li></ol>
+   <a class="btn ghost pay-k" href="/#chas">Посмотреть, как идёт первый поток →</a>
    <p class="ask">Остались вопросы? <a href="${WA}" target="_blank" rel="noopener">Связаться с куратором</a></p>
    ${SENDER?'':'<p class="note">Тестовый просмотр: в этой версии ответ никуда не отправлен.</p>'}</div>`}
 ];
@@ -311,12 +312,12 @@ const SENDER={_ok:null,_f:null,withSuccessHandler(f){this._ok=f;return this;},wi
 function sendLead(){
   if(!SENDER||S.leadPhone===S.phone)return;
   S.leadPhone=S.phone;save();
-  apiCall('submit',{src:srcOut(),name:S.name,phone:S.phone,insta:'',city:S.city||'',next:'⏳ Только контакт',question:'Оставил(а) контакт, анкету не закончил(а)',offer:'',pd:'Да',sphere:'',a:'',b:'',rhythm:''},
+  apiCall('submit',{src:srcOut(),name:S.name,phone:S.phone,insta:'',city:S.city||'',next:'⏳ Только контакт, 2 поток',question:'Оставил(а) контакт, анкету не закончил(а)',offer:'',pd:'Да',sphere:'',a:'',b:'',rhythm:''},
     ()=>{try{fbq('track','Lead',{content_name:'contact'});}catch(e){}},()=>{S.leadPhone='';save();});
 }
 /* Новые поля - в конце строки, чтобы старые колонки таблицы не съехали */
 function payload(){const r={src:srcOut(),name:S.name,phone:S.phone,insta:S.insta,sphere:(sph(S.sphere)||{}).name||'',a:S.a,b:S.b,why:S.why.concat(S.whyOwn?[S.whyOwn]:[]).join(', '),reward:S.reward,rhythm:S.rhythm,agree:S.agree.every(Boolean)?'Да':'Нет',
-  city:S.city,next:S.next===NEXT_Q?'❓ Вопросы':'💳 К оплате',question:S.next===NEXT_Q?S.question:'',offer:S.agree[0]?'Да':'Нет',pd:S.agree[1]?'Да':'Нет',ritual:S.ritual};
+  city:S.city,next:WAITLIST,question:'Связаться: '+(S.via||'WhatsApp'),offer:'',pd:S.agree[1]?'Да':'Нет',ritual:S.ritual};
   SPHERES.forEach(x=>{r['d_'+x.id]=S.delay[x.id]||'';r['ago_'+x.id]=S.ago[x.id]||'';});return r;}
 const main=document.getElementById('main'),next=document.getElementById('next'),back=document.getElementById('back'),bar=document.querySelector('.bar');
 function val(id){const e=document.getElementById(id);return e?e.value.trim():'';}
@@ -330,7 +331,7 @@ function render(keep){
   bar.hidden=st.k==='sent';
   back.hidden=S.step===0;
   next.disabled=false;
-  next.textContent=S.step===0?'Записаться':st.k==='word'?'Дать слово':'Дальше';
+  next.textContent=S.step===0?'В лист ожидания':st.k==='word'?'Занять место в листе ожидания':'Дальше';
   if(!keep)window.scrollTo(0,0);
 }
 main.addEventListener('change',()=>{document.getElementById('err').textContent='';});

@@ -47,7 +47,7 @@
   const btns = document.querySelectorAll('.js-chal-btn');
   const later = () => {
     btns.forEach((b) => { b.firstChild.textContent = 'Хочу в следующий поток '; });
-    const n = $('chalNote'); if (n) n.textContent = 'Оставь контакт - напишем, когда откроем набор.';
+    const n = $('chalNote'); if (n) n.textContent = 'Поток 2 - январь 2027. Встань в лист ожидания - напишем первым.';
   };
   const big = (cap, val, unit) => { if (!st) return; st.hidden = false; st.innerHTML = ''; const c = document.createElement('span'); c.className = 'cap'; c.textContent = cap;
     const u = document.createElement('div'); u.className = 'u'; const b = document.createElement('b'); b.className = 'num'; b.textContent = val;
@@ -65,7 +65,7 @@
     if (day < 1) { big('Набор закрыт · старт 30 ноября', '00', 'до старта считанные часы'); if (heroClose) heroClose.innerHTML = 'Набор закрыт. <b>Старт 30 ноября</b>'; }
     else if (day <= DAYS) { big('Поток 1 идёт · итоги 30 декабря', pad(day) + ' / ' + DAYS, 'день потока'); if (heroClose) heroClose.innerHTML = 'Поток 1 идёт: <b>день ' + day + ' из ' + DAYS + '</b>'; }
     else { big('Поток 1 завершён', '30 / 30', 'итоги подведены 30 декабря'); if (heroClose) heroClose.innerHTML = '<b>Поток 1 завершён</b>'; }
-    if (lastSub) lastSub.textContent = 'Набор в поток 1 закрыт. Оставь контакт - напишем, когда откроем следующий.';
+    if (lastSub) lastSub.textContent = 'Поток 2 - январь 2027. Встань в лист ожидания - напишем первым, до открытия продаж.';
     return false;
   }
   if (tick()) { const t = setInterval(() => { if (!tick()) clearInterval(t); }, 1000); }
