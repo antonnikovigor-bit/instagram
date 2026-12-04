@@ -5,6 +5,8 @@ const QUERY_DATA = new URLSearchParams(location.search).get('data');
 const DATA_URL = LOCAL && /^[\w.-]+\.json$/.test(QUERY_DATA || '')
   ? QUERY_DATA
   : 'stats-final.json';
+// Единственная живая цифра - сколько подписчиков сейчас (из сборщика)
+const LIVE_URL = 'https://raw.githubusercontent.com/antonnikovigor-bit/instagram/data/public.json';
 // «Сейчас» для статистики - конец 29 ноября по Алматы
 const NOW = Date.parse('2026-11-29T23:59:59+05:00');
 
@@ -510,7 +512,18 @@ async function load(first) {
     if (first) { $('status').textContent = 'данные ещё не собраны'; $('reels').innerHTML = '<p class="empty">Как только сборщик отработает первый раз, здесь появится статистика.</p>'; renderAudience({}); }
   }
 }
-load(true);
+// Подписчики сейчас: подтягиваем только общее число, остальное остаётся на 29 ноября
+const loadLive = () => fetch(LIVE_URL + '?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
+  .then((r) => (r.ok ? r.json() : null))
+  .then((d) => {
+    const f = d?.profile?.followers;
+    if (!Number.isFinite(f)) return;
+    $('followers').textContent = fmt(f);
+    const g = f - GOAL_FROM;
+    $('gain').textContent = `${g >= 0 ? '+' : ''}${fmt(g)} с начала эксперимента`;
+  }).catch(() => {});
+load(true).then(loadLive);
+setInterval(loadLive, 5 * 60 * 1000);
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (DATA) { renderRidge(DATA); renderDayChart(DATA); } }, 150); });
 
 // Медленная сеть: экономия трафика, 2G/3G или канал меньше 1,5 Мбит/с - видео не грузим, остаётся лёгкая обложка
