@@ -1,9 +1,14 @@
-// Источник данных фиксирован. Подменить его через ссылку (?data=...) можно только при локальной разработке.
+// Статистика зафиксирована на 29 ноября 2026: итог пути к 10 000. Цифры берём из stats-final.json, живые данные больше не подтягиваем.
+// Подменить файл через ссылку (?data=...) можно только при локальной разработке.
 const LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname);
 const QUERY_DATA = new URLSearchParams(location.search).get('data');
 const DATA_URL = LOCAL && /^[\w.-]+\.json$/.test(QUERY_DATA || '')
   ? QUERY_DATA
-  : 'https://raw.githubusercontent.com/antonnikovigor-bit/instagram/data/public.json';
+  : 'stats-final.json';
+// Единственная живая цифра - сколько подписчиков сейчас (из сборщика)
+const LIVE_URL = 'https://raw.githubusercontent.com/antonnikovigor-bit/instagram/data/public.json';
+// «Сейчас» для статистики - конец 29 ноября по Алматы
+const NOW = Date.parse('2026-11-29T23:59:59+05:00');
 
 const $ = (id) => document.getElementById(id);
 const nf = new Intl.NumberFormat('ru-RU');
@@ -14,6 +19,7 @@ const compact = (v) => {
   if (Math.abs(v) >= 1e4) return (v / 1e3).toFixed(v >= 1e5 ? 0 : 1).replace('.', ',') + ' тыс.';
   return nf.format(Math.round(v));
 };
+const plural = (k, f) => f[k % 10 === 1 && k % 100 !== 11 ? 0 : k % 10 >= 2 && k % 10 <= 4 && (k % 100 < 10 || k % 100 >= 20) ? 1 : 2];
 const dec1 = (v) => v == null ? '-' : (Math.round(v * 10) / 10).toString().replace('.', ',');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const dateRu = (iso, opts = { day: 'numeric', month: 'long' }) => new Date(iso).toLocaleDateString('ru-RU', { timeZone: 'Asia/Almaty', ...opts });
@@ -41,15 +47,6 @@ const GOAL_DATE = '2026-12-01'; // к этой дате считаем прог�
 let dayMetric = 'gain';
 let reelSort = 'new';
 
-function ago(iso) {
-  const m = Math.round((Date.now() - Date.parse(iso)) / 60000);
-  if (m < 1) return 'только что';
-  if (m < 60) return `${m} мин назад`;
-  const h = Math.round(m / 60);
-  if (h < 24) return `${h} ч назад`;
-  return dateRu(iso);
-}
-
 function renderHeader(d) {
   const p = d.profile;
   const url = `https://www.instagram.com/${encodeURIComponent(p.username)}/`;
@@ -67,9 +64,8 @@ function renderHeader(d) {
   const g = p.followers - GOAL_FROM;
   $('gain').textContent = `${g >= 0 ? '+' : ''}${fmt(g)} с начала эксперимента`;
   renderGoal(p.followers, d);
-  const fresh = Date.now() - Date.parse(d.updatedAt) < 60 * 60 * 1000;
-  $('dot').classList.toggle('off', !fresh);
-  $('status').textContent = 'обновлено ' + ago(d.updatedAt);
+  $('dot').classList.add('off');
+  $('status').textContent = 'итог на 29 ноября';
 }
 
 
@@ -83,9 +79,9 @@ function renderGoal(f, d) {
     <div class="lbl num"><span style="left:0">${fmt(GOAL_FROM)}</span>${GOAL_MARKS.map((m) => `<span style="left:${pos(m)}%">${fmt(m)}</span>`).join('')}<span style="left:100%">${fmt(GOAL_TO)}</span></div>
     <div class="sum">Пройдено <b class="num">${pct}%</b> пути · осталось <b class="num">${fmt(Math.max(0, GOAL_TO - f))}</b></div>`;
   const start = new Date(EXP_START + 'T00:00:00+05:00');
-  const day = Math.max(1, Math.floor((Date.now() - start) / 86400000) + 1);
+  const day = Math.max(1, Math.floor((NOW - start) / 86400000) + 1);
   const n = (d.reels || []).filter((r) => new Date(r.timestamp) >= start).length;
-  $('exp').innerHTML = `День <b>${Math.min(day, EXP_DAYS)}</b> из ${EXP_DAYS} · рилсов с начала эксперимента: <b>${n}</b>`;
+  $('exp').innerHTML = `<b>${Math.min(day, EXP_DAYS)}</b>&nbsp;${plural(Math.min(day, EXP_DAYS), ['день', 'дня', 'дней'])} · <b>${n}</b>&nbsp;${plural(n, ['рилс', 'рилса', 'рилсов'])}`;
   $('forecast').innerHTML = fc ? forecastHtml(fc) : '';
 }
 
@@ -107,7 +103,7 @@ function forecast(f, d) {
   const left = Math.max(0, Math.round((Date.parse(endKey) - Date.parse(today)) / 86400000) + 1); // включая сегодня
   const mk = (p, n) => p == null ? null : {
     pace: p, days: n, value: Math.round(f + p * left),
-    goalDate: p > 0 && f < GOAL_TO ? new Date(Date.now() + ((GOAL_TO - f) / p) * 86400000) : null,
+    goalDate: p > 0 && f < GOAL_TO ? new Date(NOW + ((GOAL_TO - f) / p) * 86400000) : null,
   };
   return { endKey, left, need: left ? Math.ceil(Math.max(0, GOAL_TO - f) / left) : 0,
     week: mk(pace(7), 7), two: snaps.length >= 15 ? mk(pace(14), 14) : null };
@@ -185,7 +181,7 @@ function ridgeDates(rows, reelDays, boxW, x, W) {
 
 function renderTiles(d) {
   const t = d.totals30 || {};
-  const month = (d.reels || []).filter((r) => Date.now() - Date.parse(r.timestamp) < 30 * 864e5);
+  const month = (d.reels || []).filter((r) => NOW - Date.parse(r.timestamp) < 30 * 864e5);
   const views = month.reduce((a, r) => a + (r.views || 0), 0);
   const saves = month.reduce((a, r) => a + (r.saved || 0) + (r.shares || 0), 0);
   const long = month.reduce((a, r) => a + (r.skipRate == null ? 0 : (r.views || 0) * (100 - r.skipRate) / 100), 0);
@@ -200,7 +196,7 @@ function renderTiles(d) {
 
 const DAY_METRICS = [['gain', 'Прирост'], ['reach', 'Охват'], ['views', 'Просмотры'], ['profile', 'Профиль']];
 
-const todayKey = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Almaty' });
+const todayKey = () => new Date(NOW + 1000).toLocaleDateString('sv-SE', { timeZone: 'Asia/Almaty' });
 const prevKey = (k) => new Date(Date.parse(k + 'T12:00:00Z') - 86400000).toISOString().slice(0, 10);
 const signed = (v) => v == null ? '-' : (v > 0 ? '+' : v < 0 ? '−' : '') + fmt(Math.abs(v));
 
@@ -291,7 +287,7 @@ function gainList(rows) {
   const since = rows.find((r) => r.gainSrc === 'net');
   const note = since && rows.some((r) => r.gainSrc === 'api')
     ? `<p class="gnote">До ${dayLabel(since.date)} - новые подписки по данным Instagram. С ${dayLabel(since.date)} - чистый прирост: подписались минус отписались.</p>`
-    : '<p class="gnote">Чистый прирост: подписались минус отписались. Сегодняшний день ещё идёт.</p>';
+    : '<p class="gnote">Чистый прирост: подписались минус отписались.</p>';
   return `<ul class="glist"><li class="gh"><span>Дата</span><span>За день</span><span>Всего</span></li>${items}</ul>${note}`;
 }
 
@@ -478,9 +474,6 @@ function render(d) {
   renderAudience(d);
   $('foot').dataset.base ||= $('foot').textContent;
   $('foot').textContent = $('foot').dataset.base;
-  if (d.totals30?.trackingSince) {
-    $('foot').textContent += ` Слежу с ${dateRu(d.totals30.trackingSince, { day: 'numeric', month: 'long', year: 'numeric' })}. Последнее обновление - ${ago(d.updatedAt)}.`;
-  }
 }
 
 // Цифры из приложения Instagram, которых нет в API (подписки и визиты профиля с рилса, удержание).
@@ -509,21 +502,29 @@ function applyManual(d) {
 
 async function load(first) {
   try {
-    const bust = DATA_URL.startsWith('http') ? (DATA_URL.includes('?') ? '&' : '?') + 't=' + Math.floor(Date.now() / 60000) : '';
-    const res = await fetch(DATA_URL + bust, { cache: 'no-store' });
+    const res = await fetch(DATA_URL, { cache: 'no-cache' });
     if (!res.ok) throw new Error(res.status);
     const d = await res.json();
     if (first) await loadManual();
     applyManual(d);
     if (!DATA || d.updatedAt !== DATA.updatedAt) render(d);
-    else $('status').textContent = 'обновлено ' + ago(d.updatedAt);
   } catch (e) {
     if (first) { $('status').textContent = 'данные ещё не собраны'; $('reels').innerHTML = '<p class="empty">Как только сборщик отработает первый раз, здесь появится статистика.</p>'; renderAudience({}); }
   }
 }
-load(true);
+// Подписчики сейчас: подтягиваем только общее число, остальное остаётся на 29 ноября
+const loadLive = () => fetch(LIVE_URL + '?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
+  .then((r) => (r.ok ? r.json() : null))
+  .then((d) => {
+    const f = d?.profile?.followers;
+    if (!Number.isFinite(f)) return;
+    $('followers').textContent = fmt(f);
+    const g = f - GOAL_FROM;
+    $('gain').textContent = `${g >= 0 ? '+' : ''}${fmt(g)} с начала эксперимента`;
+  }).catch(() => {});
+load(true).then(loadLive);
+setInterval(loadLive, 5 * 60 * 1000);
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (DATA) { renderRidge(DATA); renderDayChart(DATA); } }, 150); });
-setInterval(() => load(false), 2 * 60 * 1000);
 
 // Медленная сеть: экономия трафика, 2G/3G или канал меньше 1,5 Мбит/с - видео не грузим, остаётся лёгкая обложка
 const SLOW_NET = (() => {
