@@ -1,12 +1,12 @@
-// Статистика зафиксирована на 30 ноября 2026: итог пути к 10 000. Цифры берём из stats-final.json, живые данные больше не подтягиваем.
+// Статистика зафиксирована на 29 ноября 2026: итог пути к 10 000. Цифры берём из stats-final.json, живые данные больше не подтягиваем.
 // Подменить файл через ссылку (?data=...) можно только при локальной разработке.
 const LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname);
 const QUERY_DATA = new URLSearchParams(location.search).get('data');
 const DATA_URL = LOCAL && /^[\w.-]+\.json$/.test(QUERY_DATA || '')
   ? QUERY_DATA
   : 'stats-final.json';
-// «Сейчас» для статистики - конец 30 ноября по Алматы
-const NOW = Date.parse('2026-11-30T23:59:59+05:00');
+// «Сейчас» для статистики - конец 29 ноября по Алматы
+const NOW = Date.parse('2026-11-29T23:59:59+05:00');
 
 const $ = (id) => document.getElementById(id);
 const nf = new Intl.NumberFormat('ru-RU');
@@ -63,7 +63,7 @@ function renderHeader(d) {
   $('gain').textContent = `${g >= 0 ? '+' : ''}${fmt(g)} с начала эксперимента`;
   renderGoal(p.followers, d);
   $('dot').classList.add('off');
-  $('status').textContent = 'итог на 30 ноября';
+  $('status').textContent = 'итог на 29 ноября';
 }
 
 
