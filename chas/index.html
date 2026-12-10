@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><base target="_top"><title>Анкета «Час для себя»</title><style>:root{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0}[hidden]{display:none!important}</style><script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','2372543696830320');fbq('init','1732347271837760');fbq('track','PageView');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;if(a.href.indexOf('wa.me')>-1)fbq('track','Contact');else if(a.href.indexOf('kaspi')>-1)fbq('track','InitiateCheckout',{value:75000,currency:'KZT'});},true);</script><noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2372543696830320&ev=PageView&noscript=1"/><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1732347271837760&ev=PageView&noscript=1"/></noscript></head><body>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><base target="_top"><title>Анкета «Час для себя»</title><style>:root{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0}[hidden]{display:none!important}</style><script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','2372543696830320');fbq('init','1732347271837760');fbq('track','PageView');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;if(a.href.indexOf('wa.me')>-1)fbq('track','Contact');else if(a.href.indexOf('kaspi')>-1)fbq('track','InitiateCheckout',{value:75000,currency:'KZT'});},true);</script><noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2372543696830320&ev=PageView&noscript=1"/><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1732347271837760&ev=PageView&noscript=1"/></noscript><script src="/metrika.js?v=1" defer></script></head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Open+Sans:wght@400;600;700&display=swap">
 <style>
@@ -307,13 +307,13 @@ const STEPS=[
 ];
 const API='https://script.google.com/macros/s/AKfycbwV5CZZ-z2IgfvqsQ5axBqlpbpxgEdy1QLVK2zrlYQr-NRq7q43O2JjDMXpP8vMGys5/exec';
 function apiCall(fn,arg,ok,fail){fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,arg:arg})}).then(r=>r.json()).then(j=>{if(j&&j.ok){if(ok)ok(j);}else if(fail)fail(j);}).catch(e=>{if(fail)fail(e);});}
-const SENDER={_ok:null,_f:null,withSuccessHandler(f){this._ok=f;return this;},withFailureHandler(f){this._f=f;return this;},submit(d){const o=this._ok,f=this._f;this._ok=this._f=null;apiCall('submit',d,j=>{try{fbq('track','CompleteRegistration',{content_name:d&&d.next||''});}catch(e){}if(o)o(j);},f);},markPaid(p){try{fbq('trackCustom','PaidClaim');}catch(e){}apiCall('markPaid',p);}};
+const SENDER={_ok:null,_f:null,withSuccessHandler(f){this._ok=f;return this;},withFailureHandler(f){this._f=f;return this;},submit(d){const o=this._ok,f=this._f;this._ok=this._f=null;apiCall('submit',d,j=>{try{fbq('track','CompleteRegistration',{content_name:d&&d.next||''});}catch(e){}if(window.ymGoal)ymGoal('anketa_submit');if(o)o(j);},f);},markPaid(p){try{fbq('trackCustom','PaidClaim');}catch(e){}apiCall('markPaid',p);}};
 /* Контакт уходит в таблицу сразу после экрана 2. Полная анкета потом придёт отдельной строкой с тем же телефоном */
 function sendLead(){
   if(!SENDER||S.leadPhone===S.phone)return;
   S.leadPhone=S.phone;save();
   apiCall('submit',{src:srcOut(),name:S.name,phone:S.phone,insta:'',city:S.city||'',next:'⏳ Только контакт, 2 поток',question:'Оставил(а) контакт, анкету не закончил(а)',offer:'',pd:'Да',sphere:'',a:'',b:'',rhythm:''},
-    ()=>{try{fbq('track','Lead',{content_name:'contact'});}catch(e){}},()=>{S.leadPhone='';save();});
+    ()=>{try{fbq('track','Lead',{content_name:'contact'});}catch(e){}if(window.ymGoal)ymGoal('anketa_lead');},()=>{S.leadPhone='';save();});
 }
 /* Новые поля - в конце строки, чтобы старые колонки таблицы не съехали */
 function payload(){const r={src:srcOut(),name:S.name,phone:S.phone,insta:S.insta,sphere:(sph(S.sphere)||{}).name||'',a:S.a,b:S.b,why:S.why.concat(S.whyOwn?[S.whyOwn]:[]).join(', '),reward:S.reward,rhythm:S.rhythm,agree:S.agree.every(Boolean)?'Да':'Нет',
@@ -323,7 +323,7 @@ const main=document.getElementById('main'),next=document.getElementById('next'),
 function val(id){const e=document.getElementById(id);return e?e.value.trim():'';}
 const idx=k=>STEPS.findIndex(x=>x.k===k);
 function render(keep){
-  const st=STEPS[S.step];if(!keep&&st.enter)st.enter();
+  const st=STEPS[S.step];if(!keep&&st.enter)st.enter();if(window.ymStep)ymStep((S.step+1)+' '+st.k);
   main.innerHTML=st.render();document.getElementById('err').textContent='';
   const total=idx('word');
   document.getElementById('count').textContent=S.step===0||st.k==='sent'?'':`${Math.min(S.step,total)} / ${total}`;
