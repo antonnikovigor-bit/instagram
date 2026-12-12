@@ -1,0 +1,1789 @@
+{
+ "updatedAt": "2026-12-12T20:30:47.000Z",
+ "profile": {
+  "username": "igor_antonnikov",
+  "name": "Игорь Антонников",
+  "biography": "IRONMAN | OCEANMAN\nО дисциплине, целях и новых начинаниях.\nЧеллендж «Час для себя» Декабрь 35+ участников\nСледующий поток - анкета по ссылке 👇",
+  "picture": "https://scontent-sjc6-1.cdninstagram.com/v/t51.82787-19/858283078_18622987561065152_5908307635714412618_n.jpg?stp=dst-jpg_s240x240_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=GEZcKDPA2jsugilCAEpQfLp9hv5RbmNDAQAB2402400j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=AuNk_oDe3h8Q7kNvwGZytK2&_nc_oc=AdqnDnurJFwfj3n244HpQlLX4tamcHlMp70MZPY5xNFm8PocHTZISDohDuel1oM7gYc&_nc_zt=24&_nc_ht=scontent-sjc6-1.cdninstagram.com&edm=AP4hL3IEAAAA&_nc_gid=s6UX18eMEoZzXu4tp2fRBA&_nc_tpa=Q5bMBQKgso-2WA9E90SjxtRFvwWWGhhOAQyESI9u7Svld85AVTALHo4XC5RzvxIf5Jm8X-kPJl9GZfEDOQ&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQWt4bGefuvSYQOoVHQU7e5cXiBXHVnGwJTwV3DpeZN5cA&oe=6B237669",
+  "followers": 10929,
+  "follows": 237,
+  "media": 185
+ },
+ "totals30": {
+  "reach": 324504,
+  "views": 584141,
+  "profile": 15104,
+  "followersGain": 2628,
+  "followersGainSource": "api",
+  "watchHours": 139.6,
+  "avgWatchSec": 9.3,
+  "followsFromReels": 686,
+  "trackingSince": "2026-09-27T02:43:12.000Z"
+ },
+ "daily": [
+  {
+   "date": "2026-08-29",
+   "reach": 12283,
+   "views": 22136,
+   "profile": 168,
+   "follows": 6
+  },
+  {
+   "date": "2026-08-30",
+   "reach": 7908,
+   "views": 13944,
+   "profile": 115,
+   "follows": 4
+  },
+  {
+   "date": "2026-08-31",
+   "reach": 1295,
+   "views": 2931,
+   "profile": 74,
+   "follows": 2
+  },
+  {
+   "date": "2026-09-01",
+   "reach": 819,
+   "views": 3596,
+   "profile": 90,
+   "follows": 1
+  },
+  {
+   "date": "2026-09-02",
+   "reach": 552,
+   "views": 1620,
+   "profile": 52,
+   "follows": 0
+  },
+  {
+   "date": "2026-09-03",
+   "reach": 495,
+   "views": 1920,
+   "profile": 43,
+   "follows": 0
+  },
+  {
+   "date": "2026-09-04",
+   "reach": 509,
+   "views": 1342,
+   "profile": 47,
+   "follows": 0
+  },
+  {
+   "date": "2026-09-05",
+   "reach": 331,
+   "views": 629,
+   "profile": 27,
+   "follows": 0
+  },
+  {
+   "date": "2026-09-06",
+   "reach": 313,
+   "views": 688,
+   "profile": 30,
+   "follows": 2
+  },
+  {
+   "date": "2026-09-07",
+   "reach": 360,
+   "views": 1358,
+   "profile": 47,
+   "follows": 0
+  },
+  {
+   "date": "2026-09-08",
+   "reach": 320,
+   "views": 1146,
+   "profile": 31,
+   "follows": 0
+  },
+  {
+   "date": "2026-09-09",
+   "reach": 476,
+   "views": 1669,
+   "profile": 54,
+   "follows": 2
+  },
+  {
+   "date": "2026-09-10",
+   "reach": 486,
+   "views": 1942,
+   "profile": 167,
+   "follows": 8
+  },
+  {
+   "date": "2026-09-11",
+   "reach": 520,
+   "views": 26139,
+   "profile": 174,
+   "follows": 6
+  },
+  {
+   "date": "2026-09-12",
+   "reach": 832,
+   "views": 8213,
+   "profile": 42,
+   "follows": 1
+  },
+  {
+   "date": "2026-09-13",
+   "reach": 478,
+   "views": 4380,
+   "profile": 48,
+   "follows": 1
+  },
+  {
+   "date": "2026-09-14",
+   "reach": 1264,
+   "views": 4497,
+   "profile": 32,
+   "follows": 1
+  },
+  {
+   "date": "2026-09-15",
+   "reach": 1309,
+   "views": 8193,
+   "profile": 135,
+   "follows": 5
+  },
+  {
+   "date": "2026-09-16",
+   "reach": 2525,
+   "views": 8009,
+   "profile": 111,
+   "follows": 6
+  },
+  {
+   "date": "2026-09-17",
+   "reach": 1220,
+   "views": 3278,
+   "profile": 96,
+   "follows": 6
+  },
+  {
+   "date": "2026-09-18",
+   "reach": 136,
+   "views": 798,
+   "profile": 36,
+   "follows": 1
+  },
+  {
+   "date": "2026-09-19",
+   "reach": 1091,
+   "views": 3349,
+   "profile": 93,
+   "follows": 1
+  },
+  {
+   "date": "2026-09-20",
+   "reach": 1038,
+   "views": 2969,
+   "profile": 60,
+   "follows": 2
+  },
+  {
+   "date": "2026-09-21",
+   "reach": 495,
+   "views": 2148,
+   "profile": 51,
+   "follows": 5
+  },
+  {
+   "date": "2026-09-22",
+   "reach": 190,
+   "views": 767,
+   "profile": 33,
+   "follows": 2
+  },
+  {
+   "date": "2026-09-23",
+   "reach": 80,
+   "views": 465,
+   "profile": 35,
+   "follows": 3
+  },
+  {
+   "date": "2026-09-24",
+   "reach": 3094,
+   "views": 4849,
+   "profile": 195,
+   "follows": 9
+  },
+  {
+   "date": "2026-09-25",
+   "reach": 9656,
+   "views": 15828,
+   "profile": 484,
+   "follows": 22
+  },
+  {
+   "date": "2026-09-26",
+   "reach": 8464,
+   "views": 12385,
+   "profile": 434,
+   "follows": 30
+  },
+  {
+   "date": "2026-09-27",
+   "reach": 8620,
+   "views": 12335,
+   "profile": 412,
+   "followers": 3698,
+   "follows": 26
+  },
+  {
+   "date": "2026-09-28",
+   "reach": 5162,
+   "views": 7215,
+   "profile": 247,
+   "followers": 3722,
+   "follows": 25
+  },
+  {
+   "date": "2026-09-29",
+   "reach": 3045,
+   "views": 4048,
+   "profile": 142,
+   "followers": 3742,
+   "follows": 15
+  },
+  {
+   "date": "2026-09-30",
+   "reach": 400,
+   "views": 2164,
+   "profile": 36,
+   "followers": 3740,
+   "follows": 1
+  },
+  {
+   "date": "2026-10-01",
+   "reach": 1003,
+   "views": 3201,
+   "profile": 51,
+   "followers": 3738,
+   "follows": 0
+  },
+  {
+   "date": "2026-10-02",
+   "reach": 2011,
+   "views": 6028,
+   "profile": 331,
+   "followers": 3758,
+   "follows": 24
+  },
+  {
+   "date": "2026-10-03",
+   "reach": 1632,
+   "views": 4072,
+   "profile": 202,
+   "followers": 3764,
+   "follows": 14
+  },
+  {
+   "date": "2026-10-04",
+   "reach": 3499,
+   "views": 5130,
+   "profile": 151,
+   "followers": 3793,
+   "follows": 39
+  },
+  {
+   "date": "2026-10-05",
+   "reach": 2549,
+   "views": 3273,
+   "profile": 147,
+   "followers": 3839,
+   "follows": 48
+  },
+  {
+   "date": "2026-10-06",
+   "reach": 8613,
+   "views": 10866,
+   "profile": 357,
+   "followers": 3912,
+   "follows": 153
+  },
+  {
+   "date": "2026-10-07",
+   "reach": 12241,
+   "views": 15607,
+   "profile": 561,
+   "followers": 4145,
+   "follows": 242
+  },
+  {
+   "date": "2026-10-08",
+   "reach": 12645,
+   "views": 16716,
+   "profile": 652,
+   "followers": 4366,
+   "follows": 212
+  },
+  {
+   "date": "2026-10-09",
+   "reach": 12998,
+   "views": 17949,
+   "profile": 677,
+   "followers": 4533,
+   "follows": 162
+  },
+  {
+   "date": "2026-10-10",
+   "reach": 15767,
+   "views": 27287,
+   "profile": 895,
+   "followers": 4713,
+   "follows": 181
+  },
+  {
+   "date": "2026-10-11",
+   "reach": 14181,
+   "views": 20688,
+   "profile": 796,
+   "followers": 4857,
+   "follows": 135
+  },
+  {
+   "date": "2026-10-12",
+   "reach": 12543,
+   "views": 19147,
+   "profile": 707,
+   "followers": 4952,
+   "follows": 119
+  },
+  {
+   "date": "2026-10-13",
+   "reach": 13535,
+   "views": 18623,
+   "profile": 764,
+   "followers": 5103,
+   "follows": 127
+  },
+  {
+   "date": "2026-10-14",
+   "reach": 10653,
+   "views": 15107,
+   "profile": 664,
+   "followers": 5213,
+   "follows": 121
+  },
+  {
+   "date": "2026-10-15",
+   "reach": 11054,
+   "views": 14139,
+   "profile": 595,
+   "followers": 5333,
+   "follows": 122
+  },
+  {
+   "date": "2026-10-16",
+   "reach": 11645,
+   "views": 19543,
+   "profile": 662,
+   "followers": 5445,
+   "follows": 135
+  },
+  {
+   "date": "2026-10-17",
+   "reach": 11804,
+   "views": 16674,
+   "profile": 647,
+   "followers": 5583,
+   "follows": 149
+  },
+  {
+   "date": "2026-10-18",
+   "reach": 10013,
+   "views": 13635,
+   "profile": 546,
+   "followers": 5721,
+   "follows": 111
+  },
+  {
+   "date": "2026-10-19",
+   "reach": 12903,
+   "views": 16684,
+   "profile": 747,
+   "followers": 5797,
+   "follows": 99
+  },
+  {
+   "date": "2026-10-20",
+   "reach": 12934,
+   "views": 18095,
+   "profile": 703,
+   "followers": 5914,
+   "follows": 97
+  },
+  {
+   "date": "2026-10-21",
+   "reach": 10852,
+   "views": 14129,
+   "profile": 575,
+   "followers": 5987,
+   "follows": 104
+  },
+  {
+   "date": "2026-10-22",
+   "reach": 12047,
+   "views": 16066,
+   "profile": 664,
+   "followers": 6096,
+   "follows": 97
+  },
+  {
+   "date": "2026-10-23",
+   "reach": 12601,
+   "views": 23234,
+   "profile": 790,
+   "followers": 6208,
+   "follows": 134
+  },
+  {
+   "date": "2026-10-24",
+   "reach": 17747,
+   "views": 25869,
+   "profile": 1080,
+   "followers": 6344,
+   "follows": 147
+  },
+  {
+   "date": "2026-10-25",
+   "reach": 20797,
+   "views": 29529,
+   "profile": 1139,
+   "followers": 6501,
+   "follows": 178
+  },
+  {
+   "date": "2026-10-26",
+   "reach": 20200,
+   "views": 26212,
+   "profile": 1033,
+   "followers": 6679,
+   "follows": 167
+  },
+  {
+   "date": "2026-10-27",
+   "reach": 18357,
+   "views": 22824,
+   "profile": 919,
+   "followers": 6843,
+   "follows": 168
+  },
+  {
+   "date": "2026-10-28",
+   "reach": 18961,
+   "views": 21741,
+   "profile": 891,
+   "followers": 6986,
+   "follows": 152
+  },
+  {
+   "date": "2026-10-29",
+   "reach": 19466,
+   "views": 21427,
+   "profile": 883,
+   "followers": 7132,
+   "follows": 129
+  },
+  {
+   "date": "2026-10-30",
+   "reach": 19714,
+   "views": 22459,
+   "profile": 991,
+   "followers": 7248,
+   "follows": 121
+  },
+  {
+   "date": "2026-10-31",
+   "reach": 22833,
+   "views": 33065,
+   "profile": 1087,
+   "followers": 7367,
+   "follows": 142
+  },
+  {
+   "date": "2026-11-01",
+   "reach": 27585,
+   "views": 36537,
+   "profile": 1331,
+   "followers": 7501,
+   "follows": 115
+  },
+  {
+   "date": "2026-11-02",
+   "reach": 21398,
+   "views": 26508,
+   "profile": 1122,
+   "followers": 7602,
+   "follows": 119
+  },
+  {
+   "date": "2026-11-03",
+   "reach": 15980,
+   "views": 18770,
+   "profile": 1073,
+   "followers": 7720,
+   "follows": 105
+  },
+  {
+   "date": "2026-11-04",
+   "reach": 21352,
+   "views": 17962,
+   "profile": 937,
+   "followers": 7808,
+   "follows": 98
+  },
+  {
+   "date": "2026-11-05",
+   "reach": 16146,
+   "views": 17105,
+   "profile": 852,
+   "followers": 7898,
+   "follows": 81
+  },
+  {
+   "date": "2026-11-06",
+   "reach": 13237,
+   "views": 14516,
+   "profile": 676,
+   "followers": 7953,
+   "follows": 109
+  },
+  {
+   "date": "2026-11-07",
+   "reach": 16778,
+   "views": 20491,
+   "profile": 897,
+   "followers": 8067,
+   "follows": 108
+  },
+  {
+   "date": "2026-11-08",
+   "reach": 18665,
+   "views": 22464,
+   "profile": 1093,
+   "followers": 8180,
+   "follows": 121
+  },
+  {
+   "date": "2026-11-09",
+   "reach": 15921,
+   "views": 19627,
+   "profile": 1011,
+   "followers": 8261,
+   "follows": 67
+  },
+  {
+   "date": "2026-11-10",
+   "reach": 18316,
+   "views": 21392,
+   "profile": 1242,
+   "followers": 8336,
+   "follows": 75
+  },
+  {
+   "date": "2026-11-11",
+   "reach": 22277,
+   "views": 24373,
+   "profile": 1107,
+   "followers": 8393,
+   "follows": 69
+  },
+  {
+   "date": "2026-11-12",
+   "reach": 22065,
+   "views": 26659,
+   "profile": 1065,
+   "followers": 8457,
+   "follows": 72
+  },
+  {
+   "date": "2026-11-13",
+   "reach": 26819,
+   "views": 31904,
+   "profile": 1059,
+   "followers": 8527,
+   "follows": 97
+  },
+  {
+   "date": "2026-11-14",
+   "reach": 22487,
+   "views": 27908,
+   "profile": 988,
+   "followers": 8612,
+   "follows": 91
+  },
+  {
+   "date": "2026-11-15",
+   "reach": 26625,
+   "views": 32019,
+   "profile": 943,
+   "followers": 8685,
+   "follows": 81
+  },
+  {
+   "date": "2026-11-16",
+   "reach": 26548,
+   "views": 30946,
+   "profile": 1050,
+   "followers": 8776,
+   "follows": 129
+  },
+  {
+   "date": "2026-11-17",
+   "reach": 28098,
+   "views": 36706,
+   "profile": 936,
+   "followers": 8881,
+   "follows": 100
+  },
+  {
+   "date": "2026-11-18",
+   "reach": 29296,
+   "views": 35861,
+   "profile": 832,
+   "followers": 9036,
+   "follows": 138
+  },
+  {
+   "date": "2026-11-19",
+   "reach": 23229,
+   "views": 25859,
+   "profile": 452,
+   "followers": 9087,
+   "follows": 92
+  },
+  {
+   "date": "2026-11-20",
+   "reach": 21103,
+   "views": 26811,
+   "profile": 552,
+   "followers": 9178,
+   "follows": 132
+  },
+  {
+   "date": "2026-11-21",
+   "reach": 19133,
+   "views": 25314,
+   "profile": 503,
+   "followers": 9324,
+   "follows": 165
+  },
+  {
+   "date": "2026-11-22",
+   "reach": 28999,
+   "views": 39155,
+   "profile": 778,
+   "followers": 9556,
+   "follows": 283
+  },
+  {
+   "date": "2026-11-23",
+   "reach": 19982,
+   "views": 25990,
+   "profile": 673,
+   "followers": 9801,
+   "follows": 226
+  },
+  {
+   "date": "2026-11-24",
+   "reach": 25060,
+   "views": 32853,
+   "profile": 865,
+   "followers": 10045,
+   "follows": 243
+  },
+  {
+   "date": "2026-11-25",
+   "reach": 21192,
+   "views": 26860,
+   "profile": 684,
+   "followers": 10249,
+   "follows": 220
+  },
+  {
+   "date": "2026-11-26",
+   "reach": 23045,
+   "views": 34222,
+   "profile": 729,
+   "followers": 10440,
+   "follows": 195
+  },
+  {
+   "date": "2026-11-27",
+   "reach": 22419,
+   "views": 29521,
+   "profile": 679,
+   "followers": 10612,
+   "follows": 195
+  },
+  {
+   "date": "2026-11-28",
+   "reach": 20775,
+   "views": 26819,
+   "profile": 609,
+   "followers": 10809,
+   "follows": 180
+  },
+  {
+   "date": "2026-11-29",
+   "reach": 15230,
+   "views": 23519,
+   "profile": 546,
+   "followers": 10940,
+   "follows": 75
+  },
+  {
+   "date": "2026-11-30",
+   "reach": 4891,
+   "views": 8570,
+   "profile": 160,
+   "followers": 10952,
+   "follows": 14
+  },
+  {
+   "date": "2026-12-01",
+   "reach": 3589,
+   "views": 6186,
+   "profile": 557,
+   "followers": 10949,
+   "follows": 7
+  },
+  {
+   "date": "2026-12-02",
+   "reach": 3860,
+   "views": 5888,
+   "profile": 304,
+   "followers": 10949,
+   "follows": 11
+  },
+  {
+   "date": "2026-12-03",
+   "reach": 7947,
+   "views": 12383,
+   "profile": 156,
+   "followers": 10951,
+   "follows": 5
+  },
+  {
+   "date": "2026-12-04",
+   "reach": 5622,
+   "views": 8706,
+   "profile": 156,
+   "followers": 10950,
+   "follows": 7
+  },
+  {
+   "date": "2026-12-05",
+   "reach": 4003,
+   "views": 5305,
+   "profile": 113,
+   "followers": 10949,
+   "follows": 9
+  },
+  {
+   "date": "2026-12-06",
+   "reach": 4017,
+   "views": 5500,
+   "profile": 139,
+   "followers": 10952,
+   "follows": 7
+  },
+  {
+   "date": "2026-12-07",
+   "reach": 2347,
+   "views": 3277,
+   "profile": 104,
+   "followers": 10951,
+   "follows": 4
+  },
+  {
+   "date": "2026-12-08",
+   "reach": 2325,
+   "views": 3065,
+   "profile": 75,
+   "followers": 10946,
+   "follows": 3
+  },
+  {
+   "date": "2026-12-09",
+   "reach": 1982,
+   "views": 2563,
+   "profile": 104,
+   "followers": 10937,
+   "follows": 2
+  },
+  {
+   "date": "2026-12-10",
+   "reach": 1578,
+   "views": 2201,
+   "profile": 89,
+   "followers": 10931,
+   "follows": 4
+  },
+  {
+   "date": "2026-12-11",
+   "reach": 3113,
+   "views": 4892,
+   "profile": 179,
+   "followers": 10929,
+   "follows": 10
+  },
+  {
+   "date": "2026-12-12",
+   "reach": 2514,
+   "views": 3338,
+   "profile": 90,
+   "followers": 10929,
+   "follows": 0
+  },
+  {
+   "date": "2026-12-13",
+   "reach": null,
+   "views": null,
+   "profile": null,
+   "followers": 10929
+  }
+ ],
+ "reels": [
+  {
+   "id": "18186211591440153",
+   "permalink": "https://www.instagram.com/reel/DggsyM2hqPw/",
+   "thumb": "https://scontent-sjc6-1.cdninstagram.com/v/t51.82787-15/939930513_18637330864065152_8683909492752414234_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=ZK58TMlqEbAQ7kNvwEOz7GQ&_nc_oc=Adq9tcMU3lCZg_qhH6MxJXusWV_kmAvoEv4Ljmw5pRN_KN4j11O9C9inKWgQMyMXHVI&_nc_zt=23&_nc_ht=scontent-sjc6-1.cdninstagram.com&edm=ANo9K5cEAAAA&_nc_gid=tr9JlapiX18gT2Mua6t3pA&_nc_tpa=Q5bMBQJtG5OPCw9julZlKu6Mv9SxVB-eG76f_a2X8Q5KRqQ5LfFu72Wb3BJ9lUjpffdGKriwPm20OkSq1Q&_nc_ct=FQQ1Ciw8FQoVDgAAAA&oh=00_AQX_EC49ZIzdONio5F7ZW3YPJRmS9vfwlo4O1-FJt_lfjQ&oe=6B238FCC",
+   "caption": "6 тренировка",
+   "timestamp": "2026-12-04T03:08:24+0000",
+   "views": 4101,
+   "reach": 2745,
+   "likes": 155,
+   "comments": 51,
+   "shares": 13,
+   "saved": 7,
+   "avgWatchSec": 8.361,
+   "watchHours": 6.798408055555556,
+   "durationSec": 12.7,
+   "watchPct": 66,
+   "follows": null,
+   "profileVisits": null,
+   "skipRate": 32,
+   "estFollows": 3.4
+  },
+  {
+   "id": "17992781639874900",
+   "permalink": "https://www.instagram.com/reel/Dge91zChT1b/",
+   "thumb": "https://scontent-sjc6-1.cdninstagram.com/v/t51.82787-15/942922619_18637155094065152_8537640737163857756_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=48QP_n0FOMcQ7kNvwF-hxv4&_nc_oc=AdopjM6VYw8auW8Fb5dl2GG84YrDmF6lxTXFX7bKXCAcoLn4jbErGx3qz-ofppPQKjo&_nc_zt=23&_nc_ht=scontent-sjc6-1.cdninstagram.com&edm=ANo9K5cEAAAA&_nc_gid=tr9JlapiX18gT2Mua6t3pA&_nc_tpa=Q5bMBQLWXD-l3BPxsY0PU0ridB0dt5Jv7zsu9qmmIcRA2DxzSHjMQ7Eal_6GH7nsnGmEiUnROoMjFpGUog&_nc_ct=FQQ1Ciw8FQoVDgAAAA&oh=00_AQWf_VJLFeerOXc43q_OoPLvJ9jDx2KJPb7JALFjG5ZDbA&oe=6B2387B3",
+   "caption": "Может? Может.",
+   "timestamp": "2026-12-03T10:57:48+0000",
+   "views": 3420,
+   "reach": 1935,
+   "likes": 60,
+   "comments": 10,
+   "shares": 25,
+   "saved": 1,
+   "avgWatchSec": 6.337,
+   "watchHours": 3.9099794444444442,
+   "durationSec": 8.5,
+   "watchPct": 75,
+   "follows": null,
+   "profileVisits": null,
+   "skipRate": 47.6,
+   "estFollows": 1.8
+  },
+  {
+   "id": "18646045480002928",
+   "permalink": "https://www.instagram.com/reel/Dge9c2GhNDD/",
+   "thumb": "https://scontent-sjc3-1.cdninstagram.com/v/t51.82787-15/941218439_18637154683065152_4605631163756324544_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=p8TYYeMehisQ7kNvwH6BK35&_nc_oc=AdpZvRmqWkQ_bajaMvBn0iWJO8BPbv18G-inOc0-n9Az4p4w3hzSkHlB8JQLGf_wgSg&_nc_zt=23&_nc_ht=scontent-sjc3-1.cdninstagram.com&edm=ANo9K5cEAAAA&_nc_gid=tr9JlapiX18gT2Mua6t3pA&_nc_tpa=Q5bMBQKhAcl_7E_CdR5GmqKQSezFes3aoxnpe8umMtQTbNREHUF67MdVZBeKBrJDV1WW09ApNj8zYrP-lg&_nc_ct=FQQ1Ciw8FQoVDgAAAA&oh=00_AQVUgk4vGvxDcrdxdKpb7rYIDGYSqTvvw_NMVRlgfRP9Iw&oe=6B238E0C",
+   "caption": "Бывало? Бывало.",
+   "timestamp": "2026-12-03T10:55:30+0000",
+   "views": 1655,
+   "reach": 1210,
+   "likes": 18,
+   "comments": 1,
+   "shares": 8,
+   "saved": 1,
+   "avgWatchSec": 4.921,
+   "watchHours": 1.62967,
+   "durationSec": 7.3,
+   "watchPct": 67,
+   "follows": null,
+   "profileVisits": null,
+   "skipRate": 47.4,
+   "estFollows": 0.1
+  },
+  {
+   "id": "17897591601654117",
+   "permalink": "https://www.instagram.com/reel/DgXE_UgBzyS/",
+   "thumb": "https://scontent-sjc6-1.cdninstagram.com/v/t51.82787-15/936227768_18636210499065152_1243617049673499675_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=ybQR39nzgN4Q7kNvwEvDmjx&_nc_oc=Adr6A8nRT8610wvgBzo7G-Zb4OwBMXsLdEFssWiDgkOi8WL2-P0vVzp3hyXCcha-WZU&_nc_zt=23&_nc_ht=scontent-sjc6-1.cdninstagram.com&edm=ANo9K5cEAAAA&_nc_gid=tr9JlapiX18gT2Mua6t3pA&_nc_tpa=Q5bMBQJojbeMCbrmhXVLFX56LBcoDlGNvP42dEB6Kgzmc2efZAkF5OpRO3SQSisMq6htLo6_crm0lVsOiw&_nc_ct=FQQ1Ciw8FQoVDgAAAA&oh=00_AQV9CF8h2zSb4a8aIoR4wmTFhOix47qJGdPsca6RubnJrw&oe=6B236943",
+   "caption": "Всё начинается с людей.\n\nИменно вера в эту простую истину позволила нескольким энтузиастам без поддержки крупных банков и финансовых групп построить компанию, которая сегодня управляет капиталом более $100 млн.\n\nМы хотели создать образцовую управляющую компанию, которая задаст новый стандарт на рынк",
+   "timestamp": "2026-11-30T09:30:40+0000",
+   "views": 1679,
+   "reach": 915,
+   "likes": 115,
+   "comments": 9,
+   "shares": 1,
+   "saved": 1,
+   "avgWatchSec": 14.649,
+   "watchHours": 4.000220555555556,
+   "durationSec": 32.8,
+   "watchPct": 45,
+   "follows": null,
+   "profileVisits": null,
+   "skipRate": 57.2,
+   "estFollows": 2.3
+  },
+  {
+   "id": "17918345091552921",
+   "permalink": "https://www.instagram.com/reel/DgU2WI2BeDS/",
+   "thumb": "https://scontent-sjc6-1.cdninstagram.com/v/t51.82787-15/933700302_1775769186816524_7058703010532306934_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=aj0jZ0QF9-gQ7kNvwG5gSX6&_nc_oc=Adp9K9NffSDxUsm9t5xZhLGa13cYgSKQBz72ygkcrzOFVY_3Vm528i-ENW0QbZ8kP74&_nc_zt=23&_nc_ht=scontent-sjc6-1.cdninstagram.com&edm=ANo9K5cEAAAA&_nc_gid=tr9JlapiX18gT2Mua6t3pA&_nc_tpa=Q5bMBQKhr4xx4bjWllEP7AllnteqfzTmB_xKw8OBCFrsf8UhuPJ2Ur2K_xn1GPduPca5es8G4o62DnEgGw&_nc_ct=FQQ1Ciw8FQoVDAAAAA&oh=00_AQXWTtO4LbxFgTAhqVxbuWskLRh0xi9fHBps95fTjx2OJw&oe=6B2371B3",
+   "caption": "В октябре я заявил цель: системно развивать личный бренд.\nНе до конца понимая, как именно это делать и куда это приведёт.\n\nА сегодня друзья присылают видео из машины: «Только что на баннере видел тебя».\n\nНа намерение приходят возможности. Делай что должно, и будь что будет.\n\nСимволично, что одно из ",
+   "timestamp": "2026-11-29T12:40:07+0000",
+   "views": 1737,
+   "reach": 1444,
+   "likes": 9,
+   "comments": 0,
+   "shares": 1,
+   "saved": 1,
+   "avgWatchSec": 10.551,
+   "watchHours": 4.282259722222222,
+   "durationSec": 24.4,
+   "watchPct": 43,
+   "follows": null,
+   "profileVisits": null,
+   "skipRate": 28.7,
+   "estFollows": 5.5
+  },
+  {
+   "id": "17960429406267503",
+   "permalink": "https://www.instagram.com/reel/DgUyBR-hShY/",
+   "thumb": "https://scontent-sjc6-1.cdninstagram.com/v/t51.82787-15/937187278_1667525181527995_1852121965617660325_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=KwEPUUcrg8cQ7kNvwEehCHy&_nc_oc=AdpeA3EMnl9uaBtt7rm_y4NTWStKlZtd6AEPDNDDbMCjgQ0xiWtXDoOQWkW_bFpPULQ&_nc_zt=23&_nc_ht=scontent-sjc6-1.cdninstagram.com&edm=ANo9K5cEAAAA&_nc_gid=tr9JlapiX18gT2Mua6t3pA&_nc_tpa=Q5bMBQIZFlobqqfyW78rpSRPrF4sAXRHPOi2WBmOc-tewdIyigi6r5kzbmNTBbqXecLCSwj8DDRWYuxZJg&_nc_ct=FQQ1Ciw8FQoVDAAAAA&oh=00_AQVHzzVz_JTVFioVYgskGiCVqDX_YtaVrfJAmMkEz6D7eQ&oe=6B23706F",
+   "caption": "В октябре я заявил цель: системно развивать личный бренд. \nНе до конца понимая, как именно это делать и куда это приведёт.\n\nА сегодня друзья присылают видео из машины: \n«Только что на баннере видели тебя» ☺️\nНа намерение приходят возможности!\nДелай что должно, и будь что будет ✨\n\nСимволично, что одн",
+   "timestamp": "2026-11-29T12:21:07+0000",
+   "views": 8355,
+   "reach": 5335,
+   "likes": 221,
+   "comments": 109,
+   "shares": 40,
+   "saved": 11,
+   "avgWatchSec": 12.958,
+   "watchHours": 20.7737625,
+   "durationSec": 24.5,
+   "watchPct": 53,
+   "follows": null,
+   "profileVisits": null,
+   "skipRate": 35.7,
+   "estFollows": 25
+  },
+  {
+   "id": "18095076548201768",
+   "permalink": "https://www.instagram.com/reel/DgHoSBTB9-m/",
+   "thumb": "https://scontent-sjc3-1.cdninstagram.com/v/t51.82787-15/927256830_18634524763065152_310186891243282626_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=_723HFM-rzoQ7kNvwEGBXSp&_nc_oc=AdpoB4cAdNFVIfwvqPJ0tTzTa10EtvaWjj5gDKVdOryCk23MH4jUBngbp6mCYxFPLLk&_nc_zt=23&_nc_ht=scontent-sjc3-1.cdninstagram.com&edm=ANo9K5cEAAAA&_nc_gid=tr9JlapiX18gT2Mua6t3pA&_nc_tpa=Q5bMBQLMl-rb2yS8Q9eMuigkL3Qc6SDh-4NoM-cDDnEyJKM-tLVnSXHgysvaCcaPiILcbdLedd-T-w8hIA&_nc_ct=FQQ1Ciw8FQoVDgAAAA&oh=00_AQWnflvA7TrsrI5bZ8-8L_ovmjheYVS3NIU2BhBe0UgTmg&oe=6B238C58",
+   "caption": "Многие недооценивают силу окружения.\n\nПодобное притягивает подобное. Когда рядом люди с тем же настроем, не нужно изобретать колёса и тащить всё в одного. Я верю в силу синергии и неоднократно в ней убеждался сам.\n\nХочется быть здоровым - рядом должны быть здоровые. Богатым - богатые. Умным - умные.",
+   "timestamp": "2026-11-24T09:28:12+0000",
+   "views": 1578,
+   "reach": 822,
+   "likes": 55,
+   "comments": 5,
+   "shares": 0,
+   "saved": 1,
+   "avgWatchSec": 6.236,
+   "watchHours": 1.6941219444444444,
+   "durationSec": 7.7,
+   "watchPct": 81,
+   "follows": null,
+   "profileVisits": null,
+   "skipRate": 55.7,
+   "estFollows": 56.2
+  },
+  {
+   "id": "17892663318685887",
+   "permalink": "https://www.instagram.com/reel/DgEdcOkDsh8/",
+   "thumb": "https://scontent-sjc3-1.cdninstagram.com/v/t51.82787-15/920699564_18634211725065152_6413990706135960089_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=VDwk4H5AZYUQ7kNvwEcH3bi&_nc_oc=Adr7QL7Uk0GaW7v8th7O1DoSAV2mXNO1MWG9AARGIYgyKckspjzRSjI9XDfdLOVA2tU&_nc_zt=23&_nc_ht=scontent-sjc3-1.cdninstagram.com&edm=ANo9K5cEAAAA&_nc_gid=tr9JlapiX18gT2Mua6t3pA&_nc_tpa=Q5bMBQJsku3kigPwlN-tNqzSChucT4TCVhlmKe_JaEywWnkgzOPTeTWraW60-bXLoVdjFStB1S2CZp8EjQ&_nc_ct=FQQ1Ciw8FQoVBAAAAA&oh=00_AQVDLJg37Q0izwxfqq5hjVkzJEgUK5wrF7k38Sb1meit3Q&oe=6B2388CA",
+   "caption": "Свобода для меня - это владение.\nТы доволен тем, что имеешь? Счастлив в этом?\nЕсли да - ты уже свободен.\nА что свобода для тебя?\n\n#свобода #мышление #капитал",
+   "timestamp": "2026-11-23T03:54:00+0000",
+   "views": 1099,
+   "reach": 954,
+   "likes": 9,
+   "comments": 0,
+   "shares": 0,
+   "saved": 2,
+   "avgWatchSec": 6.408,
+   "watchHours": 1.6858291666666667,
+   "durationSec": 14.2,
+   "watchPct": 45,
+   "follows": null,
+   "profileVisits": null,
+   "skipRate": 43.1,
+   "estFollows": 40.2
+  },
+  {
+   "id": "18128219410701550",
+   "permalink": "https://www.instagram.com/reel/DgCyLs4lOc2/",
+   "thumb": "https://scontent-sjc6-1.cdninstagram.com/v/t51.82787-15/914620342_18634021969065152_6433722446905684023_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=VyPLWAKewbEQ7kNvwEMvS4t&_nc_oc=AdqBe9gCdyJObgfsq8CuCZijaZ0zRfK9UM1FHK1k_ZQ7kgC9v2-g9vLB8oSXT3Dc2Rk&_nc_zt=23&_nc_ht=scontent-sjc6-1.cdninstagram.com&edm=ANo9K5cEAAAA&_nc_gid=tr9JlapiX18gT2Mua6t3pA&_nc_tpa=Q5bMBQIzCUU4nrlGApNqhBObXypKOP6IpjS5xkJTEAP2I7nq9JKZ-tGA83sdBfsy4eNbDkSfMPhRNSYo8A&_nc_ct=FQQ1Ciw8FQoVBAAAAA&oh=00_AQVtTVJfu8nwOSlrm94-UD4h4V8uu2d42fH1jJCVEu2ggw&oe=6B237CA1",
+   "caption": "Однажды перед тобой встанет выбор: остаться там, где всё привычно, или пойти туда, где начнётся новая жизнь.\nВыбирай то, что пугает больше.\nКакой выбор стоит перед тобой сейчас?\n\n#выбор #смелость #дисциплина",
+   "timestamp": "2026-11-22T12:16:46+0000",
+   "views": 141,
+   "reach": 115,
+   "likes": 2,
+   "comments": 2,
+   "shares": 0,
+   "saved": 0,
+   "avgWatchSec": 5.294,
+   "watchHours": 0.16912027777777777,
+   "durationSec": 14.1,
+   "watchPct": 38,
+   "follows": null,
+   "profileVisits": null,
+   "skipRate": 67,
+   "estFollows": 2.1
+  },
+  {
+   "id": "17989884560909731",
+   "permalink": "https://www.instagram.com/reel/DgCc1mKlOY0/",
+   "thumb": "https://scontent-sjc6-1.cdninstagram.com/v/t51.82787-15/924731826_18633981529065152_7176586185878645927_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=VUR8uxcPMMAQ7kNvwHqbAMO&_nc_oc=AdpAMMoEPH3nOaJC07uYU5BPPpmwKjEBbbRcLADh7cIYIkKsC4Z3K1C2XpXG7hMm8gw&_nc_zt=23&_nc_ht=scontent-sjc6-1.cdninstagram.com&edm=ANo9K5cEAAAA&_nc_gid=tr9JlapiX18gT2Mua6t3pA&_nc_tpa=Q5bMBQIxCbCXK_WbudBKvNg-f0e7ouEB6q4CeIbN-AlaPJz7dxrPP1rAfUMS05Nr04xTggUTlLcXLTNAXA&_nc_ct=FQQ1Ciw8FQoVBAAAAA&oh=00_AQUIiOR6JE15JMLi4Jm5oaaGP0KAhXZmxf9ZMdtk8CjDbQ&oe=6B237528",
+   "caption": "Жизнь - не спринт. Спорт - не спринт. Инвестиции - не спринт.\nСпринт хорош в отдельных проектах. Всё остальное - марафон.\nТы сейчас бежишь спринт или марафон?\n\n#марафон #дисциплина #инвестиции",
+   "timestamp": "2026-11-22T09:10:14+0000",
+   "views": 1265,
+   "reach": 1148,
+   "likes": 5,
+   "comments": 0,
+   "shares": 0,
+   "saved": 0,
+   "avgWatchSec": 8.641,
+   "watchHours": 2.7630019444444445,
+   "durationSec": 33.3,
+   "watchPct": 26,
+   "follows": null,
+   "profileVisits": null,
+   "skipRate": 34.1,
+   "estFollows": 20
+  },
+  {
+   "id": "18110361824249413",
+   "permalink": "https://www.instagram.com/reel/DgCcdcTlF58/",
+   "thumb": "https://scontent-sjc3-1.cdninstagram.com/v/t51.82787-15/917724010_18633980329065152_550590439773171341_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=swfGl_Hg3wUQ7kNvwE_19un&_nc_oc=AdoPljmp4x0enuUB3t1UWcAB0NuwhqYnIv3m4lsFbPr7kydLbARaXArW-_umK0alGGI&_nc_zt=23&_nc_ht=scontent-sjc3-1.cdninstagram.com&edm=ANo9K5cEAAAA&_nc_gid=tr9JlapiX18gT2Mua6t3pA&_nc_tpa=Q5bMBQLu_dvphtVsexzeugsXwePE1sFs5PhFcwvF42OhdeUlJyNIyqD_68Oc7hB_-6MLmC4J_Q30b9dXdQ&_nc_ct=FQQ1Ciw8FQoVBAAAAA&oh=00_AQWaw1bPy0N62QAU_1EJ5Mart9mWlpTsdD3n44U5FWmXhA&oe=6B237E30",
+   "caption": "Быть лучше всех хотят многие.\nПлатить за это соразмерную цену готовы единицы.\nНикто не готов жить как Джордан - хотя бы месяц.\nА ты готов?\n\n#дисциплина #результат #мышление",
+   "timestamp": "2026-11-22T09:06:56+0000",
+   "views": 1316,
+   "reach": 1110,
+   "likes": 16,
+   "comments": 0,
+   "shares": 2,
+   "saved": 9,
+   "avgWatchSec": 9.991,
+   "watchHours": 3.0945044444444445,
+   "durationSec": 24.2,
+   "watchPct": 41,
+   "follows": null,
+   "profileVisits": null,
+   "skipRate": 40.7,
+   "estFollows": 19.9
+  },
+  {
+   "id": "18110175188288963",
+   "permalink": "https://www.instagram.com/reel/DgCPSrJDEUY/",
+   "thumb": "https://scontent-sjc6-1.cdninstagram.com/v/t51.82787-15/921867356_18633955885065152_8085321855222800494_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=95EgBgEfgiQQ7kNvwG0CdWg&_nc_oc=AdpBzDx2wI06UPsHPzaVExxACHEQYbGbQ8CIb0gOsK3a9BWJBWr3WtBKNfmQJ1zMd64&_nc_zt=23&_nc_ht=scontent-sjc6-1.cdninstagram.com&edm=ANo9K5cEAAAA&_nc_gid=tr9JlapiX18gT2Mua6t3pA&_nc_tpa=Q5bMBQLXmRi6jv7mGRhO3mQybIxQ1fCwWcgQtzZNUNqngzGCFo5ZKrah3zdszMO5fLUcxe-K2TKlxzhAug&_nc_ct=FQQ1Ciw8FQoVBAAAAA&oh=00_AQWYxS0gvmgeyZoKSIfYADwksaubogWoVv2TNgX2RZtqow&oe=6B236FC4",
+   "caption": "Хорошие привычки - твой союзник во времени. Плохие - враг.\nЧем плотнее наполнен день, тем больше в него помещается.\nКакая привычка работает на тебя прямо сейчас?\n\n#привычки #дисциплина #саморазвитие",
+   "timestamp": "2026-11-22T07:11:46+0000",
+   "views": 1457,
+   "reach": 1173,
+   "likes": 15,
+   "comments": 0,
+   "shares": 1,
+   "saved": 12,
+   "avgWatchSec": 8.428,
+   "watchHours": 2.741608333333333,
+   "durationSec": 19.6,
+   "watchPct": 43,
+   "follows": null,
+   "profileVisits": null,
+   "skipRate": 56.3,
+   "estFollows": 23.8
+  },
+  {
+   "id": "17993060847086186",
+   "permalink": "https://www.instagram.com/reel/DgA0lfvj8gY/",
+   "thumb": "https://scontent-sjc6-1.cdninstagram.com/v/t51.82787-15/924043521_18633816961065152_1208809382077487136_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=g-cvIuJU1zkQ7kNvwFMgb8z&_nc_oc=AdrWurypEGI28kndGaFT-zF3aRYlW7ndktuXR8KhOyha4eSBfklOYcRrrQgIyw-Dle4&_nc_zt=23&_nc_ht=scontent-sjc6-1.cdninstagram.com&edm=ANo9K5cEAAAA&_nc_gid=tr9JlapiX18gT2Mua6t3pA&_nc_tpa=Q5bMBQJoZCkjsXqH9B6KvjP6EiCAIpkE4GFPDSDadNELrbaAvUbQdxV92KYwYLUIUbfz3JvGst6c2MPkPQ&_nc_ct=FQQ1Ciw8FQoVDAAAAA&oh=00_AQVFENMKM1vonbnWYsVlECu2Xwtr61ERVGU-l-ohd2hSCQ&oe=6B237E1E",
+   "caption": "Джобс, Цукерберг, Гейтс бросили институт - и все знают их имена.\nТех, кто бросил и канул в никуда, больше 99%. Про них просто не рассказывает.\nНа чей пример ты ориентируешься?\n\n#ошибкавыжившего #мышление #предпринимательство",
+   "timestamp": "2026-11-21T17:59:17+0000",
+   "views": 1511,
+   "reach": 1249,
+   "likes": 13,
+   "comments": 1,
+   "shares": 0,
+   "saved": 1,
+   "avgWatchSec": 8.809,
+   "watchHours": 3.0882705555555554,
+   "durationSec": 22.4,
+   "watchPct": 39,
+   "follows": null,
+   "profileVisits": null,
+   "skipRate": 38.1,
+   "estFollows": 8.4
+  },
+  {
+   "id": "17989618215092738",
+   "permalink": "https://www.instagram.com/reel/Df98sYdtme8/",
+   "thumb": "https://scontent-sjc6-1.cdninstagram.com/v/t51.82787-15/915667159_18633490846065152_4908985924714540596_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=k1GAx6kuTBMQ7kNvwFahigE&_nc_oc=Adrjq0Q9DjQ2leJ9snjihg29OsD6Dkljo-mtFwanfMNIHLxYLnupO9ac4bWKhoRJVR4&_nc_zt=23&_nc_ht=scontent-sjc6-1.cdninstagram.com&edm=ANo9K5cEAAAA&_nc_gid=tr9JlapiX18gT2Mua6t3pA&_nc_tpa=Q5bMBQIvMVIsDliFBtrfBdlqywZ-Eoul95nEyCW4lTJZ0cdjuBtrhOowWLyu7U5VZef6etWCKqNZEtHVXA&_nc_ct=FQQ1Ciw8FQoVDgAAAA&oh=00_AQWk1rjrOxonxieUR05hY6nQPMc-kxfYJHWEC3YZARGLNQ&oe=6B237D30",
+   "caption": "До конца года - месяц. Ещё успеешь начать то, что откладывал весь год.\n\nЧеллендж «Час для себя»: 30 дней - по часу на одну твою цель. Встаёшь в своём ритме: 5:00, 6:00 или когда удобно.\n\nСтарт 30 ноября.\nАнкета - по ссылке в шапке профиля 👆",
+   "timestamp": "2026-11-20T15:19:05+0000",
+   "views": 5932,
+   "reach": 3982,
+   "likes": 134,
+   "comments": 6,
+   "shares": 41,
+   "saved": 30,
+   "avgWatchSec": 9.218,
+   "watchHours": 12.378980555555556,
+   "durationSec": 53.2,
+   "watchPct": 17,
+   "follows": null,
+   "profileVisits": null,
+   "skipRate": 61,
+   "estFollows": 119.7
+  },
+  {
+   "id": "17954506086049033",
+   "permalink": "https://www.instagram.com/reel/Df31lsTK8i-/",
+   "thumb": "https://scontent-sjc3-1.cdninstagram.com/v/t51.82787-15/915547614_18632885566065152_6323878211899669293_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=7HbvYJyrNpEQ7kNvwGZexxZ&_nc_oc=AdrOcSrKepECZvNNkcxrK6pr69h_W1Kdrx_yyYrbcI7Gt8myJ7HpuYP0w-UzHEcnEOM&_nc_zt=23&_nc_ht=scontent-sjc3-1.cdninstagram.com&edm=ANo9K5cEAAAA&_nc_gid=tr9JlapiX18gT2Mua6t3pA&_nc_tpa=Q5bMBQKqx2bN9HdJquLDf5htmL8ZZLFnbaOyoR1VDSHLCq0OZNEXeFVwTHmc84jmgzTB9dNxa5u-WLEFWQ&_nc_ct=FQQ1Ciw8FQoVDgAAAA&oh=00_AQVhnTkZDamJj3NRj_Fg1kG5yijv7sTI60PQjMJR3CTwBg&oe=6B239CE7",
+   "caption": "Челлендж «Час для себя»:\n30 дней - по часу на свою цель 🎯 \nВстаёшь в своём ритме: 5:00, 6:00 или когда удобно.\nРядом команда и напарник - слиться не дадут.\n\nСтарт 30 ноября.\nПодробности в анкете в шапке профиля",
+   "timestamp": "2026-11-18T06:16:26+0000",
+   "views": 6759,
+   "reach": 4434,
+   "likes": 234,
+   "comments": 128,
+   "shares": 56,
+   "saved": 46,
+   "avgWatchSec": 11.47,
+   "watchHours": 17.610657222222223,
+   "durationSec": 65.2,
+   "watchPct": 18,
+   "follows": null,
+   "profileVisits": null,
+   "skipRate": 62.1,
+   "estFollows": 158.8
+  },
+  {
+   "id": "18075753272590399",
+   "permalink": "https://www.instagram.com/reel/Df12ViuNUaU/",
+   "thumb": "https://scontent-sjc3-1.cdninstagram.com/v/t51.82787-15/913461326_18632675827065152_549841655738676476_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=HawR03usbIcQ7kNvwGAGXwZ&_nc_oc=Adrkd753jX-x1fW8f1rN9OMILpzo2r-_IQBHF7bwojtc5qJy3U6Dld7tTxIY-hY2Mg0&_nc_zt=23&_nc_ht=scontent-sjc3-1.cdninstagram.com&edm=ANo9K5cEAAAA&_nc_gid=tr9JlapiX18gT2Mua6t3pA&_nc_tpa=Q5bMBQK3bagyUk4OCr8QXP388NFH2Y_GdZ_ihsKGVvgxY_jIUVZvtzdRHuNxWCKYJL2h9cz_1mxOz8ymLA&_nc_ct=FQQ1Ciw8FQoVDgAAAA&oh=00_AQWrV-KJPbxVZqXFS4OYPokWi2HimhqW27CTw7tQ2i8m4Q&oe=6B236786",
+   "caption": "10 лет желания - 5 уроков действия ✨\n\nНе страшно начинать с нуля, страшно так и не начать.",
+   "timestamp": "2026-11-17T11:47:58+0000",
+   "views": 9898,
+   "reach": 6353,
+   "likes": 388,
+   "comments": 89,
+   "shares": 14,
+   "saved": 51,
+   "avgWatchSec": 22.282,
+   "watchHours": 43.148423333333334,
+   "durationSec": 57.1,
+   "watchPct": 39,
+   "follows": null,
+   "profileVisits": null,
+   "skipRate": 38.3,
+   "estFollows": 132.9
+  },
+  {
+   "id": "18425763013156218",
+   "permalink": "https://www.instagram.com/reel/DfsCxndBDcF/",
+   "thumb": "https://scontent-sjc3-1.cdninstagram.com/v/t51.82787-15/905450893_18631371982065152_1750652234241231687_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=3mBu3u3YIwwQ7kNvwEvNHzB&_nc_oc=AdpyhxFKIJh6nG-mgNCGic84aPfof5E7f804iuEuY2LKG_4XI-t4bN3DrSBMpUEoVjI&_nc_zt=23&_nc_ht=scontent-sjc3-1.cdninstagram.com&edm=ANo9K5cEAAAA&_nc_gid=tr9JlapiX18gT2Mua6t3pA&_nc_tpa=Q5bMBQK0FVDqiXbVu6MGchBbvphWl9rhFIXC06nEp7V_A-uN8v59aPw2AvKaS2AiEIGLLYLt5pBgZoEGbA&_nc_ct=FQQ1Ciw8FQoVDgAAAA&oh=00_AQXpM-kINOxaIFXJGJz5FI1R8ubwQ-7qEM20P9hAQBGzrw&oe=6B239D2F",
+   "caption": "Смотрю, как папа всё разрешает внуку, и думаю: а почему со мной так не работало? 😂",
+   "timestamp": "2026-11-13T16:21:27+0000",
+   "views": 4894,
+   "reach": 3178,
+   "likes": 127,
+   "comments": 2,
+   "shares": 9,
+   "saved": 5,
+   "avgWatchSec": 6.767,
+   "watchHours": 6.534255555555555,
+   "durationSec": 9.1,
+   "watchPct": 74,
+   "follows": null,
+   "profileVisits": null,
+   "skipRate": 38.5,
+   "estFollows": 41.4
+  },
+  {
+   "id": "18399906451166660",
+   "permalink": "https://www.instagram.com/reel/Dfrv3QOtN1Y/",
+   "thumb": "https://scontent-sjc6-1.cdninstagram.com/v/t51.82787-15/901941208_18631330192065152_1165936592608319162_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=Zuxe8vfcrfsQ7kNvwEah5WI&_nc_oc=AdoCSi8eR68p8bVCt_1nsQT-dW5Wyrt_reBAOXBjkv9dzqOexZMbrqfwBS9oc6LAD1w&_nc_zt=23&_nc_ht=scontent-sjc6-1.cdninstagram.com&edm=ANo9K5cEAAAA&_nc_gid=tr9JlapiX18gT2Mua6t3pA&_nc_tpa=Q5bMBQKckLO49BS1zYBN--XsglboxoKXNxVrW4p17j0D9cySrPfRkUPRozkoXXSE-P8YtD39t3MuSw3Svw&_nc_ct=FQQ1Ciw8FQoVDgAAAA&oh=00_AQXUdlSKXerntNjVAR93gV5PA6MGl38NLA4Cf4stHyBb4w&oe=6B238B2F",
+   "caption": "Многие уже списали этот год и принялись строить великие планы на следующий",
+   "timestamp": "2026-11-13T13:34:56+0000",
+   "views": 2746,
+   "reach": 1948,
+   "likes": 93,
+   "comments": 7,
+   "shares": 0,
+   "saved": 3,
+   "avgWatchSec": 6.198,
+   "watchHours": 3.3353888888888887,
+   "durationSec": 8.8,
+   "watchPct": 70,
+   "follows": null,
+   "profileVisits": null,
+   "skipRate": 45.7,
+   "estFollows": 24.9
+  },
+  {
+   "id": "17999349549030472",
+   "permalink": "https://www.instagram.com/reel/DfosCmmNeFi/",
+   "thumb": "https://scontent-sjc6-1.cdninstagram.com/v/t51.82787-15/900977697_18630957946065152_7090883551255858502_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=ohJqbEWPpAgQ7kNvwEZEtxj&_nc_oc=AdppGRbhFko1R8ndcFK20suNqYm3CropSDbUuMWp49jcgsATIVtmGVhHyTC5ECgDEBo&_nc_zt=23&_nc_ht=scontent-sjc6-1.cdninstagram.com&edm=ANo9K5cEAAAA&_nc_gid=tr9JlapiX18gT2Mua6t3pA&_nc_tpa=Q5bMBQJ_RLdNLPSsO8lTCTdOWjdi6vTsXto43d-UVPPaAMcErfjMoFlY5k-ktLTJqQyPuf8A9YgZXQJryg&_nc_ct=FQQ1Ciw8FQoVDgAAAA&oh=00_AQWrKCi90IUiqeBA38yHAbLVQ_Y5gb-7APchw_j-xro77A&oe=6B2395A7",
+   "caption": "",
+   "timestamp": "2026-11-12T09:02:38+0000",
+   "views": 2975,
+   "reach": 1604,
+   "likes": 138,
+   "comments": 21,
+   "shares": 13,
+   "saved": 2,
+   "avgWatchSec": 7.122,
+   "watchHours": 3.648264722222222,
+   "durationSec": null,
+   "watchPct": null,
+   "follows": null,
+   "profileVisits": null,
+   "skipRate": 40.1,
+   "estFollows": 55.4
+  },
+  {
+   "id": "18108410186201514",
+   "permalink": "https://www.instagram.com/reel/DfmJERrNN2s/",
+   "thumb": "https://scontent-sjc6-1.cdninstagram.com/v/t51.82787-15/898245053_1430044165438815_2159823954018639277_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=HrQYnFSfbPIQ7kNvwHcCO5B&_nc_oc=AdrWKJfoxSMFS4yEIS1MsjrQLcN4_b1xhwRZoRuW8RfBSmIVaV0ZMPu5Wm-xCxtaBFw&_nc_zt=23&_nc_ht=scontent-sjc6-1.cdninstagram.com&edm=ANo9K5cEAAAA&_nc_gid=tr9JlapiX18gT2Mua6t3pA&_nc_tpa=Q5bMBQICtnQvIwGZDzbICMl8pO7T2mY3xjSDmeYykUnilKQsWo8JLTvJxLzykrYaq2oU-9-MDYksLM4gZA&_nc_ct=FQQ1Ciw8FQoVDAAAAA&oh=00_AQUPkrUqudPc923gN02ho_RfhTkHvix3-wYhwE9C3h-kKw&oe=6B237A5D",
+   "caption": "С днём рождения, сыночек ❤️",
+   "timestamp": "2026-11-11T09:19:26+0000",
+   "views": 162252,
+   "reach": 133881,
+   "likes": 4880,
+   "comments": 57,
+   "shares": 2006,
+   "saved": 649,
+   "avgWatchSec": 7.761,
+   "watchHours": 300.07718555555556,
+   "durationSec": 24.9,
+   "watchPct": 31,
+   "follows": null,
+   "profileVisits": null,
+   "skipRate": 51.2,
+   "estFollows": 1894.4
+  },
+  {
+   "id": "18449900137134003",
+   "permalink": "https://www.instagram.com/reel/DfMj0VPBpjF/",
+   "thumb": "https://scontent-sjc3-1.cdninstagram.com/v/t51.82787-15/879543702_2036429000351864_5631450854373717291_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=rj9VlV1vJZsQ7kNvwEpGLI5&_nc_oc=Adqu3XrQh3esG75GJibtIdwDtTb1MvCo58Tf_9BrZzi3U2Pt5um8-U0Nd6XSiImPSUA&_nc_zt=23&_nc_ht=scontent-sjc3-1.cdninstagram.com&edm=ANo9K5cEAAAA&_nc_gid=tr9JlapiX18gT2Mua6t3pA&_nc_tpa=Q5bMBQJoPrIp8nMIPzoA98UvGOtvqTiz88k_t8eAsYskIrtwvv2CUneTcZmeBvAs6VoOC1DKQLUFTIQH5g&_nc_ct=FQQ1Ciw8FQoVBAAAAA&oh=00_AQX3eM7JaLUTzg5acWDpUUfPTCOs99rgdePkEKcHCr6HrQ&oe=6B23929D",
+   "caption": "Срочное победило важное. Весь день ушёл на мелочи, операционку и чужие вопросы. А когда дошёл до важного, уже не осталось ни времени, ни энергии. Скоро запущу инструмент, который решает эту проблему.\n#продуктивность #фокус #приоритеты",
+   "timestamp": "2026-11-01T10:54:03+0000",
+   "views": 2330,
+   "reach": 1675,
+   "likes": 74,
+   "comments": 2,
+   "shares": 2,
+   "saved": 6,
+   "avgWatchSec": 7.336,
+   "watchHours": 3.409305,
+   "durationSec": null,
+   "watchPct": null,
+   "follows": null,
+   "profileVisits": null,
+   "skipRate": 38.7,
+   "estFollows": 151.3
+  },
+  {
+   "id": "18111080741177336",
+   "permalink": "https://www.instagram.com/reel/DfFXgWOB4D6/",
+   "thumb": "https://scontent-sjc3-1.cdninstagram.com/v/t51.82787-15/870141396_1461509192612136_4882362053346081429_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=CFTwH7aHckMQ7kNvwHGEZaw&_nc_oc=AdoYQP8q1Oj4WBDlIHdzEK-d5UCRBgDQgbrwJD-3IFB4uwH-wEzLvrHZ6xFFFMfdT2E&_nc_zt=23&_nc_ht=scontent-sjc3-1.cdninstagram.com&edm=ANo9K5cEAAAA&_nc_gid=tr9JlapiX18gT2Mua6t3pA&_nc_tpa=Q5bMBQKcDp1x5d6xjX3LWhtwGUIUvQp9VQayK3jK2F8FKs3CZsh6lEGtuRi_-5OlC6PrQQxEfRfECAA3Zg&_nc_ct=FQQ1Ciw8FQoVBAAAAA&oh=00_AQWXRB-mVYtGZIXJl45j7Eex4c2Ckxjs9dp7qfvn0S6WGQ&oe=6B2381A2",
+   "caption": "Все хотят глобальных перемен и сразу. А маленькие шаги недооценивают. \nХотя именно из них и складывается большой путь.",
+   "timestamp": "2026-10-29T15:58:04+0000",
+   "views": 1618,
+   "reach": 1115,
+   "likes": 125,
+   "comments": 9,
+   "shares": 4,
+   "saved": 2,
+   "avgWatchSec": 21.106,
+   "watchHours": 6.543038888888889,
+   "durationSec": 85.3,
+   "watchPct": 25,
+   "follows": null,
+   "profileVisits": null,
+   "skipRate": 52.3,
+   "estFollows": 99.9
+  },
+  {
+   "id": "17998063404041372",
+   "permalink": "https://www.instagram.com/reel/De13v3PhSDF/",
+   "thumb": "https://scontent-sjc6-1.cdninstagram.com/v/t51.82787-15/862320640_2562327890839316_86168496821089262_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=1GI5JHnmWzYQ7kNvwGXnHT9&_nc_oc=AdrrqJMEYx1IRfijqI1q3yGTsziAEKmt-msO3Fh-fM55oI0f7BSX_rJdN2C1_EWAzh8&_nc_zt=23&_nc_ht=scontent-sjc6-1.cdninstagram.com&edm=ANo9K5cEAAAA&_nc_gid=tr9JlapiX18gT2Mua6t3pA&_nc_tpa=Q5bMBQLQBVtyWOzsMxDbZXcq2zDGjuCZZVGx7A_5frQTlrAJO1hD_EtwpDYRj8hDzIm2BQ8Dj6jPqtBQNQ&_nc_ct=FQQ1Ciw8FQoVBAAAAA&oh=00_AQUkjCp0257sR_CSvAe6Ue5FgB3RzWsNm0mwevGkFauj-w&oe=6B239293",
+   "caption": "Десять киндеров на Новый год - подарок, который я помню больше 30 лет. Теперь такой же получил мой сын. А какой подарок из детства запомнился вам?",
+   "timestamp": "2026-10-23T15:28:33+0000",
+   "views": 3236,
+   "reach": 2447,
+   "likes": 228,
+   "comments": 24,
+   "shares": 14,
+   "saved": 8,
+   "avgWatchSec": 23.069,
+   "watchHours": 14.700590555555555,
+   "durationSec": 54,
+   "watchPct": 43,
+   "follows": null,
+   "profileVisits": null,
+   "skipRate": 35.6,
+   "estFollows": 290.8
+  },
+  {
+   "id": "18637074907010654",
+   "permalink": "https://www.instagram.com/reel/De1dDfFBSfJ/",
+   "thumb": "https://scontent-sjc3-1.cdninstagram.com/v/t51.82787-15/867878801_18626376940065152_5380719674545032467_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=eBk8nnExDMMQ7kNvwEPMm7p&_nc_oc=AdryNI4DmUQi8B3NBwi_wbqijIG4gg3-AArShiZwaOzkO93xFJm9MhFdYzMzlPrMWbA&_nc_zt=23&_nc_ht=scontent-sjc3-1.cdninstagram.com&edm=ANo9K5cEAAAA&_nc_gid=tr9JlapiX18gT2Mua6t3pA&_nc_tpa=Q5bMBQIKvwywpu350wmxlOOJsJGHlPbU6RPgsvCA9VLMJ9c_Q3xLC8kb-ZMH87GoPk67--LsvIkRjAg6aw&_nc_ct=FQQ1Ciw8FQoVBAAAAA&oh=00_AQW-Gz8nvf5E-3_e18GMyJ-yfD4BRLYeH10zSRIDmhi4iw&oe=6B237C45",
+   "caption": "Предприниматели реже жалуются на родителей.\n\nНе потому что им повезло больше.\nА потому что они быстрее понимают простую вещь:\n\nникто не придёт и не построит тебе жизнь.\n\nМожно бесконечно разбирать детство, обвинять родителей, начальника, страну, время.\nНо от этого ничего не меняется.\n\nПредпринимател",
+   "timestamp": "2026-10-23T11:31:38+0000",
+   "views": 1846,
+   "reach": 1273,
+   "likes": 124,
+   "comments": 17,
+   "shares": 11,
+   "saved": 12,
+   "avgWatchSec": 15.844,
+   "watchHours": 6.2718825,
+   "durationSec": null,
+   "watchPct": null,
+   "follows": null,
+   "profileVisits": null,
+   "skipRate": 51.1,
+   "estFollows": 188
+  },
+  {
+   "id": "17914512540280182",
+   "permalink": "https://www.instagram.com/reel/DezTN8fBLMd/",
+   "thumb": "https://scontent-sjc3-1.cdninstagram.com/v/t51.82787-15/859025722_18623927353065152_7429018256555253483_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=VngPqiSmQOgQ7kNvwGiX2SW&_nc_oc=AdrPXNRLNX4YNt5FZoCgXouZibDTWzMcjvxmj6KAPLt3pilFhIlcQfR_5899p1iHPOE&_nc_zt=23&_nc_ht=scontent-sjc3-1.cdninstagram.com&edm=ANo9K5cEAAAA&_nc_gid=tr9JlapiX18gT2Mua6t3pA&_nc_tpa=Q5bMBQJ5_kvWOUh-zvg_Ma4BzVRAlQ4LrX4Juq60b6kbw54J0TFKE_5CB5D1cFN7q0n5TFBwleLljvZG_A&_nc_ct=FQQ1Ciw8FQoVBAAAAA&oh=00_AQVHRwNpRcnPgg8GWzkw6gRHBq81bOQRAhzygiWRU0jgeg&oe=6B237AB5",
+   "caption": "120 километров за месяц.\n\nЕсли бы мне сказали об этом в начале подготовки, я бы сам не поверил.\n\nЗа этими километрами — 9 месяцев тренировок, ранние подъёмы, усталость, травма плеча и моменты, когда всё шло совсем не по плану.\n\nИногда приходилось сбавлять темп, давать себе время восстановиться. А по",
+   "timestamp": "2026-10-22T15:28:40+0000",
+   "views": 4945,
+   "reach": 4235,
+   "likes": 257,
+   "comments": 26,
+   "shares": 16,
+   "saved": 23,
+   "avgWatchSec": 20.053,
+   "watchHours": 21.691030833333333,
+   "durationSec": 67.8,
+   "watchPct": 30,
+   "follows": null,
+   "profileVisits": null,
+   "skipRate": 42.9,
+   "estFollows": 299.3
+  }
+ ],
+ "audience": {
+  "city": [
+   [
+    "Almaty, Almaty Region",
+    1172
+   ],
+   [
+    "Pavlodar, Pavlodar Region",
+    1116
+   ],
+   [
+    "Shymkent, South Kazakhstan Region",
+    724
+   ],
+   [
+    "Karaganda, Karaganda Region",
+    584
+   ],
+   [
+    "Aktobe, Aktobe Region",
+    507
+   ],
+   [
+    "Kaskelen, Almaty Region",
+    415
+   ],
+   [
+    "Kostanay, Kostanay Region",
+    353
+   ],
+   [
+    "Öskemen, East Kazakhstan Region",
+    339
+   ],
+   [
+    "Oral, West Kazakhstan Region",
+    324
+   ],
+   [
+    "Zhanatas, Jambyl Region",
+    306
+   ],
+   [
+    "Energeticheskiy, Almaty Region",
+    298
+   ],
+   [
+    "Aktau, Mangystau Region",
+    296
+   ],
+   [
+    "Semey, East Kazakhstan Region",
+    283
+   ],
+   [
+    "Taraz, Jambyl Region",
+    261
+   ],
+   [
+    "Shchuchinsk, Akmola Region",
+    254
+   ],
+   [
+    "Atyrau, Atyrau Region",
+    254
+   ],
+   [
+    "Kapchagay, Almaty Region",
+    226
+   ],
+   [
+    "Kokshetau, Akmola Region",
+    216
+   ],
+   [
+    "Petropavl, North Kazakhstan Region",
+    211
+   ],
+   [
+    "Tselinograd, Akmola Region",
+    184
+   ],
+   [
+    "Kyzylorda, Kyzylorda Region",
+    121
+   ],
+   [
+    "Ekibastuz, Pavlodar Region",
+    116
+   ],
+   [
+    "Taldykorgan, Almaty Region",
+    109
+   ],
+   [
+    "Chilik, Almaty Region",
+    94
+   ],
+   [
+    "Temirtau, Karaganda Region",
+    90
+   ],
+   [
+    "Talgar, Almaty Region",
+    86
+   ],
+   [
+    "Türkistan, South Kazakhstan Region",
+    75
+   ],
+   [
+    "Zharkent, Almaty Region",
+    66
+   ],
+   [
+    "Balkhash, Karaganda Region",
+    46
+   ],
+   [
+    "Rudnyy, Kostanay Region",
+    46
+   ],
+   [
+    "Esik, Almaty Region",
+    45
+   ],
+   [
+    "Chundzha, Almaty Region",
+    44
+   ],
+   [
+    "Zhezkazgan, Karaganda Region",
+    40
+   ],
+   [
+    "Aksay, West Kazakhstan Region",
+    39
+   ],
+   [
+    "Zhanaozen, Mangystau Region",
+    33
+   ],
+   [
+    "Moscow, Moscow",
+    32
+   ],
+   [
+    "Boralday, Almaty Region",
+    30
+   ],
+   [
+    "Shakhtinsk, Karaganda Region",
+    28
+   ],
+   [
+    "Alekseyevka, Akmola Region",
+    28
+   ],
+   [
+    "Male, Kaafu Atoll",
+    27
+   ],
+   [
+    "Aksu, Pavlodar Region",
+    24
+   ],
+   [
+    "Bishkek, Bishkek",
+    22
+   ],
+   [
+    "Zhitikara, Kostanay Region",
+    22
+   ],
+   [
+    "Satpayev, Karaganda Region",
+    22
+   ],
+   [
+    "Balpyk Bi, Almaty Region",
+    20
+   ]
+  ],
+  "country": [
+   [
+    "KZ",
+    10091
+   ],
+   [
+    "RU",
+    201
+   ],
+   [
+    "UZ",
+    42
+   ],
+   [
+    "MV",
+    37
+   ],
+   [
+    "KG",
+    30
+   ],
+   [
+    "UA",
+    29
+   ],
+   [
+    "IN",
+    29
+   ],
+   [
+    "US",
+    18
+   ],
+   [
+    "IQ",
+    17
+   ],
+   [
+    "TH",
+    16
+   ],
+   [
+    "DE",
+    15
+   ],
+   [
+    "ES",
+    15
+   ],
+   [
+    "MA",
+    14
+   ],
+   [
+    "ID",
+    14
+   ],
+   [
+    "AE",
+    14
+   ],
+   [
+    "TR",
+    14
+   ],
+   [
+    "BR",
+    12
+   ],
+   [
+    "EG",
+    11
+   ],
+   [
+    "AZ",
+    11
+   ],
+   [
+    "BY",
+    9
+   ],
+   [
+    "IT",
+    9
+   ],
+   [
+    "TJ",
+    9
+   ],
+   [
+    "PK",
+    8
+   ],
+   [
+    "PL",
+    8
+   ],
+   [
+    "GE",
+    7
+   ],
+   [
+    "KR",
+    7
+   ],
+   [
+    "DZ",
+    6
+   ],
+   [
+    "MY",
+    6
+   ],
+   [
+    "CZ",
+    5
+   ],
+   [
+    "PH",
+    5
+   ],
+   [
+    "VN",
+    5
+   ],
+   [
+    "GB",
+    4
+   ],
+   [
+    "IR",
+    4
+   ],
+   [
+    "CN",
+    4
+   ],
+   [
+    "PE",
+    4
+   ],
+   [
+    "NL",
+    4
+   ],
+   [
+    "FR",
+    3
+   ],
+   [
+    "SA",
+    3
+   ],
+   [
+    "SG",
+    3
+   ],
+   [
+    "SN",
+    3
+   ],
+   [
+    "CA",
+    3
+   ],
+   [
+    "MX",
+    3
+   ],
+   [
+    "AM",
+    3
+   ],
+   [
+    "LK",
+    3
+   ],
+   [
+    "MR",
+    2
+   ]
+  ],
+  "age": [
+   [
+    "35-44",
+    4539
+   ],
+   [
+    "25-34",
+    2801
+   ],
+   [
+    "45-54",
+    1765
+   ],
+   [
+    "55-64",
+    653
+   ],
+   [
+    "65+",
+    590
+   ],
+   [
+    "18-24",
+    440
+   ],
+   [
+    "13-17",
+    30
+   ]
+  ],
+  "gender": [
+   [
+    "F",
+    4161
+   ],
+   [
+    "M",
+    3485
+   ],
+   [
+    "U",
+    3172
+   ]
+  ]
+ },
+ "errors": []
+}
