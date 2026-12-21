@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0a09">
+<title>Мой час</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="me.css?v=1">
+<script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+<script src="me.js?v=1" defer></script>
+</head>
+<body>
+<header class="top" id="top">
+  <video class="bg" id="topVideo" muted playsinline loop autoplay preload="metadata" poster="/video/hero-meditation.jpg" src="/video/hero-meditation.mp4"></video>
+  <div class="top-in" id="topIn"></div>
+</header>
+<main id="view" class="view"></main>
+<nav class="tabs" id="tabs" aria-label="Разделы">
+  <button type="button" data-tab="today">Сегодня</button>
+  <button type="button" data-tab="sleep">Сон</button>
+  <button type="button" data-tab="path">Путь</button>
+  <button type="button" data-tab="rhythm">Ритм</button>
+</nav>
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <button type="button" class="close" id="sheetClose" aria-label="Закрыть">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+</body>
+</html>
