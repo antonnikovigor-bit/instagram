@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://telegram.org https://mc.yandex.ru https://mc.yandex.kz https://mc.yandex.com https://mc.webvisor.com https://mc.webvisor.org https://yastatic.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://mc.yandex.ru https://mc.yandex.kz https://mc.yandex.com https://mc.webvisor.com https://mc.webvisor.org; connect-src 'self' https://mc.yandex.ru https://mc.yandex.kz https://mc.yandex.com https://mc.webvisor.com https://mc.webvisor.org wss://mc.yandex.ru wss://mc.yandex.kz wss://mc.yandex.com wss://mc.webvisor.com wss://mc.webvisor.org; media-src 'self'; frame-src https://mc.yandex.ru https://mc.yandex.com https://mc.webvisor.com https://mc.webvisor.org; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#16112b">
+<title>Час для себя</title>
+<meta name="description" content="Час для себя. Сначала ты, потом весь мир.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=2">
+<script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+<script src="app.js?v=1" defer></script>
+<script src="/metrika.js?v=1" defer></script>
+<noscript><style>.intro{display:none}</style></noscript>
+</head>
+<body>
+
+<div class="intro" id="intro">
+  <video id="introVideo" src="/video/morning.mp4" poster="/video/morning.jpg" autoplay muted playsinline preload="auto" disablepictureinpicture></video>
+  <button class="skip" id="skip" type="button">Пропустить</button>
+  <button class="play" id="play" type="button" hidden aria-label="Смотреть заставку">
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+  </button>
+</div>
+
+<main class="page" id="page">
+  <div class="sky" aria-hidden="true">
+    <span class="sun"></span>
+    <svg class="hills" viewBox="0 0 400 80" preserveAspectRatio="none"><path d="M0 52 C60 30 110 34 160 46 S260 70 320 48 S380 36 400 42 V80 H0Z" fill="#2a1b4a" opacity=".55"/><path d="M0 64 C70 50 130 56 190 62 S300 74 400 58 V80 H0Z" fill="#16112b"/></svg>
+  </div>
+
+  <header class="hero">
+    <h1>Час для&nbsp;себя</h1>
+    <p class="slogan">Сначала ты,<br>потом весь мир</p>
+  </header>
+
+  <section class="about">
+    <p class="lead">Один час для&nbsp;себя.<br>Каждый день.<br>Тридцать дней подряд.</p>
+
+    <ul class="rows">
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+        <div><b>Твой час</b><span>Утром, днём или вечером.<br>Отметка в&nbsp;чате, задание дня и&nbsp;цель&nbsp;недели</span></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <div><b>Сон</b><span>Во&nbsp;сколько лёг и&nbsp;встал.<br>Как меняется неделя к&nbsp;неделе</span></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5M10.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/></svg>
+        <div><b>В&nbsp;твоём ритме</b><span>Рядом люди, которые выбрали то&nbsp;же.<br>Окружение единомышленников</span></div>
+      </li>
+    </ul>
+
+    <a class="btn" id="toBot" href="https://t.me/riley_5am_bot">Открыть бота</a>
+    <button class="again" id="again" type="button">Посмотреть заставку ещё раз</button>
+  </section>
+</main>
+
+</body>
+</html>
