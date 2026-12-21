@@ -76,5 +76,27 @@
     }
   });
 
+  // Фоновые кадры: играет только тот, что на экране (экономит трафик и батарею)
+  var bgs = document.querySelectorAll('video.bg');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var v = en.target;
+        if (en.isIntersecting && intro.hidden) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        else v.pause();
+      });
+    }, { threshold: 0.25 });
+    bgs.forEach(function (v) { io.observe(v); });
+    // когда заставка закрылась, запустить видимый кадр
+    new MutationObserver(function () {
+      if (!intro.hidden) return;
+      bgs.forEach(function (v) {
+        var r = v.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < innerHeight) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      });
+    }).observe(intro, { attributes: true, attributeFilter: ['hidden'] });
+  }
+
   if (seenToday()) { video.pause(); intro.hidden = true; } else { tryPlay(); }
 })();
