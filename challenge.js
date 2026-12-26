@@ -46,7 +46,7 @@
     const n = Math.round((START - picked) / DAY) - 1; // тренировка начинается со следующего утра
     $('entN').textContent = n;
     $('entT').textContent = plural(n, 'день', 'дня', 'дней') + ' тренировки до' + NB + 'старта';
-    $('entP').innerHTML = (picked < PRICE_UP ? 'Участие 30&nbsp;000&nbsp;₸' : 'Участие 35&nbsp;000&nbsp;₸') + (n ? '. Цена слова в&nbsp;эти дни не&nbsp;сгорает.' : '. Утром сразу старт.');
+    $('entP').innerHTML = (picked < PRICE_UP ? 'Участие 30&nbsp;000&nbsp;₸, с&nbsp;1&nbsp;января&nbsp;- 35&nbsp;000&nbsp;₸' : 'Участие 35&nbsp;000&nbsp;₸') + (n ? '. Цена слова в&nbsp;эти дни не&nbsp;сгорает.' : '. Утром сразу старт.');
   }
 
   function buttons(t) { document.querySelectorAll('.js-chal-btn span').forEach((s) => { s.textContent = t; }); }
@@ -63,7 +63,7 @@
     }
     if (t < CLOSE) {
       entry();
-      if (jan) set('heroCap', 'Набор закрывается <b>10&nbsp;января в&nbsp;21:00</b>');
+      if (jan) set('heroCap', 'Участие <b>35&nbsp;000&nbsp;₸</b><br>Набор закрывается <b>10&nbsp;января в&nbsp;21:00</b>');
       const left = (jan ? CLOSE : PRICE_UP) - t;
       $('heroCd').textContent = `${Math.floor(left / DAY)} д ${pad(Math.floor(left % DAY / 36e5))} ч ${pad(Math.floor(left % 36e5 / 6e4))} м ${pad(Math.floor(left % 6e4 / 1e3))} с`;
       return true;
