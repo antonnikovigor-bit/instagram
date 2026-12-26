@@ -1,103 +1,92 @@
-// «Из 10 000 - в 1 час»: счётчик подписчиков превращается в «1 час», отсчёт до закрытия набора,
-// день потока и полоса из 30 дней. Время - Алматы (UTC+5).
+// Январский поток. Время - Алматы (UTC+5). Цена, отсчёт и набор переключаются сами.
+// Те же даты и цены - в анкете (chas/index.html) и в текстах index.html.
 (() => {
-  const START = Date.parse('2026-11-30T00:00:00+05:00');
-  const CLOSE = Date.parse('2026-11-29T21:00:00+05:00'); // конец вступления
-  const DAYS = 30;
+  const at = (d) => Date.parse(d + '+05:00'), DAY = 864e5, DAYS = 30;
+  const START = at('2027-01-11T00:00:00'), PRICE_UP = at('2027-01-01T00:00:00'), CLOSE = at('2027-01-10T21:00:00');
+  // ?now=2027-01-05T12:00 - проверить другую дату, только при локальной разработке
+  const LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname);
+  const fake = LOCAL ? at(new URLSearchParams(location.search).get('now') + ':00') : NaN;
+  const shift = Number.isFinite(fake) ? fake - Date.now() : 0;
+  const now = () => Date.now() + shift;
   const $ = (id) => document.getElementById(id);
   const pad = (n) => String(n).padStart(2, '0');
-  const nf = new Intl.NumberFormat('ru-RU');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const NB = '\u00a0';
+  const plural = (n, a, b, c) => (n % 10 === 1 && n % 100 !== 11 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? b : c);
+  const set = (id, html) => { const e = $(id); if (e && e.innerHTML !== html) e.innerHTML = html; };
+  const midnight = (t) => Math.floor((t + 5 * 36e5) / DAY) * DAY - 5 * 36e5; // полночь по Алматы
 
-  // 1. Счётчик: подписчики -> 1 час. Число берём из #followers, которое заполняет app.js.
-  const mN = $('morphN'), mCap = $('morphCap'), src = $('followers');
-  let morphed = false;
-  function morph(from) {
-    if (morphed || !mN) return; morphed = true;
-    mN.textContent = nf.format(from);
-    const finish = () => {
-      mN.textContent = '1'; mN.parentElement.classList.add('done');
-      mCap.classList.add('fade');
-      setTimeout(() => { mCap.innerHTML = 'час в день -<br>для себя'; mCap.classList.remove('fade'); }, 300);
-    };
-    if (reduce) { setTimeout(finish, 1200); return; }
-    setTimeout(() => {
-      const t0 = performance.now(), dur = 2200;
-      const step = (t) => {
-        const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-        const v = Math.max(1, Math.round(from - (from - 1) * e));
-        mN.textContent = nf.format(v);
-        if (k < 1) requestAnimationFrame(step); else finish();
-      };
-      requestAnimationFrame(step);
-    }, 1800);
-  }
-  const readSrc = () => { const v = parseInt((src && src.textContent || '').replace(/\D/g, ''), 10); return v > 0 ? v : 0; };
-  if (src) {
-    const go = () => { const v = readSrc(); if (v) { morph(v); return true; } return false; };
-    if (!go()) {
-      const mo = new MutationObserver(() => { if (go()) mo.disconnect(); });
-      mo.observe(src, { childList: true, characterData: true, subtree: true });
-      setTimeout(() => { mo.disconnect(); morph(10000); }, 6000); // данные не пришли - анимируем от 10 000
+  // «В какой день зайдёшь?»: дни до старта, число тренировочных дней и цена входа
+  const MON = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+  const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
+  const sky = (k) => (k < .5 ? mix([27, 29, 62], [92, 44, 88], k * 2) : mix([92, 44, 88], [196, 78, 42], k * 2 - 1)); // ночь -> рассвет
+  let picked = null, drawn = null;
+  function entry() {
+    const box = $('entDays'); if (!box) return;
+    const today = midnight(now());
+    if (drawn !== today) {
+      drawn = today; box.innerHTML = '';
+      if (picked === null || picked < today) picked = today;
+      const total = Math.round((START - today) / DAY);
+      for (let i = 0; i < total; i++) {
+        const t = today + i * DAY, d = new Date(t + 5 * 36e5), b = document.createElement('button');
+        b.type = 'button'; b.dataset.t = t;
+        b.style.setProperty('--c', `rgb(${sky(total > 1 ? i / (total - 1) : 1)})`);
+        b.innerHTML = `${d.getUTCDate()}<small>${i ? MON[d.getUTCMonth()] : 'сегодня'}</small>`;
+        b.addEventListener('click', () => { picked = t; show(); });
+        box.append(b);
+      }
+      show();
     }
   }
+  function show() {
+    document.querySelectorAll('#entDays button').forEach((b) => {
+      b.setAttribute('aria-pressed', +b.dataset.t === picked);
+      b.classList.toggle('in', +b.dataset.t >= picked);
+    });
+    const n = Math.round((START - picked) / DAY) - 1; // тренировка начинается со следующего утра
+    $('entN').textContent = n;
+    $('entT').textContent = plural(n, 'день', 'дня', 'дней') + ' тренировки до' + NB + 'старта';
+    $('entP').innerHTML = (picked < PRICE_UP ? 'Участие 30&nbsp;000&nbsp;₸' : 'Участие 35&nbsp;000&nbsp;₸') + (n ? '. Цена слова в&nbsp;эти дни не&nbsp;сгорает.' : '. Утром сразу старт.');
+  }
 
-  // 2. Отсчёт, полоса дней, кнопки
-  const box = $('chalDays'), st = $('chalStatus'), heroCd = $('heroCd'), heroClose = $('heroClose'), lastSub = $('lastSub');
-  const btns = document.querySelectorAll('.js-chal-btn');
-  const later = () => {
-    btns.forEach((b) => { b.firstChild.textContent = 'Хочу в следующий поток '; });
-    const n = $('chalNote'); if (n) n.textContent = 'Поток 2 - январь 2027. Встань в лист ожидания - напишем первым.';
-  };
-  const big = (cap, val, unit) => { if (!st) return; st.hidden = false; st.innerHTML = ''; const c = document.createElement('span'); c.className = 'cap'; c.textContent = cap;
-    const u = document.createElement('div'); u.className = 'u'; const b = document.createElement('b'); b.className = 'num'; b.textContent = val;
-    const s = document.createElement('span'); s.textContent = unit; u.append(b, s); st.append(c, u); };
+  function buttons(t) { document.querySelectorAll('.js-chal-btn span').forEach((s) => { s.textContent = t; }); }
   function tick() {
-    const now = Date.now();
-    const day = Math.floor((now - START) / 864e5) + 1;
-    if (box) box.innerHTML = Array.from({ length: DAYS }, (_, i) => `<i class="${day > DAYS || i + 1 < day ? 'on' : i + 1 === day ? 'now' : ''}"></i>`).join('');
-    if (now < CLOSE) {
-      const left = CLOSE - now;
-      if (heroCd) heroCd.textContent = `${pad(Math.floor(left / 864e5))} д : ${pad(Math.floor(left % 864e5 / 36e5))} ч : ${pad(Math.floor(left % 36e5 / 6e4))} м : ${pad(Math.floor(left % 6e4 / 1e3))} с`;
+    const t = now(), day = Math.floor((t - START) / DAY) + 1, box = $('chalDays');
+    if (box && box.dataset.d !== String(day)) {
+      box.dataset.d = day;
+      box.innerHTML = Array.from({ length: DAYS }, (_, i) => `<i class="${i + 1 < day ? 'on' : i + 1 === day ? 'now' : ''}"></i>`).join('');
+    }
+    const jan = t >= PRICE_UP;
+    if (jan) {
+      $('feeDec').className = 'past'; $('feeJan').className = 'cur';
+      set('totalNote', 'Всего на&nbsp;входе 85&nbsp;000&nbsp;₸, из&nbsp;них 50&nbsp;000&nbsp;₸&nbsp;- залог.');
+    }
+    if (t < CLOSE) {
+      entry();
+      if (jan) set('heroCap', 'Набор закрывается <b>10&nbsp;января в&nbsp;21:00</b>');
+      const left = (jan ? CLOSE : PRICE_UP) - t;
+      $('heroCd').textContent = `${Math.floor(left / DAY)} д ${pad(Math.floor(left % DAY / 36e5))} ч ${pad(Math.floor(left % 36e5 / 6e4))} м ${pad(Math.floor(left % 6e4 / 1e3))} с`;
       return true;
     }
-    later();
-    if (day < 1) { big('Набор закрыт · старт 30 ноября', '00', 'до старта считанные часы'); if (heroClose) heroClose.innerHTML = 'Набор закрыт. <b>Старт 30 ноября</b>'; }
-    else if (day <= DAYS) { big('Поток 1 идёт · итоги 30 декабря', pad(day) + ' / ' + DAYS, 'день потока'); if (heroClose) heroClose.innerHTML = 'Поток 1 идёт: <b>день ' + day + ' из ' + DAYS + '</b>'; }
-    else { big('Поток 1 завершён', '30 / 30', 'итоги подведены 30 декабря'); if (heroClose) heroClose.innerHTML = '<b>Поток 1 завершён</b>'; }
-    if (lastSub) lastSub.textContent = 'Поток 2 - январь 2027. Встань в лист ожидания - напишем первым, до открытия продаж.';
+    // набор закрыт: анкета в это время сама становится листом ожидания
+    $('entBox').hidden = true; $('heroCd').textContent = ''; $('totalNote').hidden = true;
+    $('feeJan').className = 'past';
+    buttons('В лист ожидания');
+    const state = day < 1 ? 'Набор закрыт. <b>Старт 11&nbsp;января</b>' : day <= DAYS ? `Январский поток идёт: <b>день ${day} из&nbsp;${DAYS}</b>` : '<b>Январский поток завершён</b>';
+    set('heroCap', state);
+    set('trainH', 'Январский поток'); $('trainT').hidden = true;
+    set('heroLead', 'Набор в&nbsp;январский поток закрыт.');
+    set('lastSub', 'Запишись в&nbsp;лист ожидания, и&nbsp;мы напишем, когда откроем следующий поток.');
     return false;
   }
-  if (tick()) { const t = setInterval(() => { if (!tick()) clearInterval(t); }, 1000); }
+  if (tick()) { const h = setInterval(() => { if (!tick()) clearInterval(h); }, 1000); }
 })();
 
-// Ролик «Путь к 10 000 подписчиков»: вставь код рилса в data-reel у #storyReel (instagram.com/reel/КОД/).
-(() => {
-  const box = document.getElementById('storyReel');
-  if (!box) return;
-  const code = (box.dataset.reel || '').replace(/[^\w-]/g, '');
-  // Встраивание рилса работает только на своём домене; в превью - карточка со ссылкой на ролик.
-  const own = /(^|\.)igorantonnikov\.com$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
-  if (code && own) {
-    const f = document.createElement('iframe');
-    f.src = `https://www.instagram.com/reel/${code}/embed`; f.loading = 'lazy'; f.title = 'Путь к 10 000 подписчиков'; f.allow = 'encrypted-media';
-    box.append(f); return;
-  }
-  const ph = document.createElement('div'); ph.className = 'reel-ph';
-  const b = document.createElement('b'); b.textContent = 'Путь к 10 000 подписчиков';
-  const a = document.createElement('a'); a.textContent = 'Смотреть в Instagram'; a.target = '_blank'; a.rel = 'noopener';
-  ph.append(b, a); box.append(ph);
-  if (code) { a.href = `https://www.instagram.com/reel/${code}/`; return; }
-  a.href = (document.getElementById('who') || {}).href || 'https://www.instagram.com/';
-  // ссылка на профиль приходит из данных чуть позже
-  setTimeout(() => { const w = document.getElementById('who'); if (w) a.href = w.href; }, 4000);
-})();
-
-// Живая трансляция потока (с 30 ноября): цифры из chas-live.json. Пустые значения - блок скрыт.
+// Живая трансляция потока (с 11 января): цифры из chas-live.json. Пустые значения - блок скрыт.
 (() => {
   const box = document.getElementById('liveStrip');
   if (!box) return;
-  const START = Date.parse('2026-11-30T00:00:00+05:00'), DAYS = 30;
+  const START = Date.parse('2027-01-11T00:00:00+05:00'), DAYS = 30;
   const day = Math.floor((Date.now() - START) / 864e5) + 1;
   if (day < 1 || day > DAYS + 1) return;
   const nf = new Intl.NumberFormat('ru-RU');
