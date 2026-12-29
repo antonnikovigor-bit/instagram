@@ -303,7 +303,7 @@ const STEPS=[
    </div>
    ${isOpen()?`<div class="terms"><div class="pay">
      <div class="pc"><span class="pl">Участие</span><b>${tg(fee())}</b><span class="pd">${fee()===30000?'До 31 декабря. С 1 января - 35 000 ₸':'Не возвращается'}</span></div>
-     <div class="pc acc"><span class="pl">Цена слова</span><b>${tg(WORD)}</b><span class="pd">Залог. Вернём, если дойдёшь</span></div>
+     <div class="pc acc"><span class="pl">Цена слова</span><b>${tg(WORD)}</b><span class="pd">Сдержал(а) - возвращается</span></div>
      <div class="total"><span>Итого</span><b>${tg(total())}</b></div></div></div>
    <label class="check"><input type="checkbox" id="f-agree-0" ${S.agree[0]?'checked':''}><span>Согласен(на) с <a href="#" onclick="event.preventDefault();showDoc('offer')">условиями</a>, <a href="#" onclick="event.preventDefault();showDoc('rules')">памяткой</a> и <a href="/privacy/" target="_blank" rel="noopener">обработкой персональных данных</a></span></label>`
    :`<p class="q">Как удобнее связаться, когда откроем места?</p>

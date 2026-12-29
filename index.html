@@ -351,9 +351,9 @@ section { padding: 104px 0 0; }
 .fees p { margin: 0; font-weight: 700; font-size: 17px; }
 .fees b { display: block; font: 700 clamp(40px, 6vw, 68px)/1.1 var(--head); margin: 8px 0 6px; white-space: nowrap; }
 .fees span { font-size: 16px; display: block; }
-.fees .cur { background: linear-gradient(120deg, #e0522c, #f59a4c); color: #1a0d06; }
+.fees .cur { background: linear-gradient(120deg, var(--ch), var(--ch2)); color: #1a0d06; }
 .fees .past b { text-decoration: line-through; text-decoration-thickness: 3px; }
-.bond { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 32px; align-items: center; max-width: 920px; margin: 32px 0 0; padding: 0 0 32px; border-bottom: 1px solid var(--line); }
+.bond { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 32px; align-items: center; max-width: 920px; margin: 32px 0 36px; }
 .bond > b { font: 700 clamp(40px, 6vw, 68px)/1.1 var(--head); color: var(--ch2); white-space: nowrap; }
 .bond p { margin: 0; color: var(--text-2); font-size: 17px; }
 .bond p strong { display: block; color: #fff; font-size: 19px; }
@@ -418,6 +418,16 @@ footer.last .small { color: rgba(255,255,255,.82); margin-top: 44px; }
 @media (max-width: 350px) { .ent { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .go, .ent button { transition: none; } }
 .reel-n { margin: 16px auto 0; text-align: center; font-size: 15px; line-height: 1.5; color: rgba(255,255,255,.62); }
+.need .scenes { margin-top: 32px; }
+.goal-t { margin-top: 18px; }
+.two { list-style: none; margin: 28px 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; max-width: 920px; }
+.two li { border-top: 2px solid var(--ch2); padding-top: 16px; }
+.two b { font: 700 27px/1.2 var(--head); text-transform: uppercase; }
+.sign { margin: 28px 0 0; color: var(--text-2); font-size: 16px; line-height: 1.5; }
+.sign b { color: #fff; font-size: 18px; }
+.done { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; max-width: 920px; }
+.done li { padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: var(--surface); font-size: 16px; font-weight: 600; white-space: nowrap; }
+@media (max-width: 760px) { .two { grid-template-columns: 1fr; } .done li { font-size: 15px; padding: 9px 13px; } }
 </style>
 </head>
 <body>
@@ -479,10 +489,24 @@ footer.last .small { color: rgba(255,255,255,.82); margin-top: 44px; }
   </div>
 </section>
 
+<section class="need" aria-labelledby="needH">
+  <div class="wrap">
+    <h2 class="big-h" id="needH">Каждому нужен <em>осознанный час для&nbsp;себя</em></h2>
+    <p class="txt">Побыть наедине со&nbsp;своими мыслями.<br>Медитация, зарядка, здоровье, чтение, саморазвитие.<br><b>Каждому есть на&nbsp;что его посвятить.</b></p>
+    <div class="scenes">
+      <figure class="scene"><video src="video/morning-run.mp4" poster="video/morning-run.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Пробежка на рассвете"></video><figcaption>Пробежка</figcaption></figure>
+      <figure class="scene"><video src="video/morning-meditation.mp4" poster="video/morning-meditation.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Медитация на рассвете"></video><figcaption>Медитация</figcaption></figure>
+      <figure class="scene"><video src="video/morning-coffee.mp4" poster="video/morning-coffee.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Кофе и книга"></video><figcaption>Кофе и&nbsp;книга</figcaption></figure>
+    </div>
+    <p class="why-k">Этот час нужен тем, кто думает о&nbsp;нём регулярно.<br><b>И&nbsp;ещё больше тем, кто не&nbsp;думает о&nbsp;нём вообще.</b></p>
+  </div>
+</section>
+
 <section class="train" id="start" aria-labelledby="trainH">
   <div class="wrap">
     <h2 class="big-h" id="trainH">Раньше зайдёшь&nbsp;- <em>дольше тренируешься</em></h2>
-    <p class="txt" id="trainT">После оплаты куратор добавит тебя в&nbsp;чат, и&nbsp;задания начнутся сразу.<br>До&nbsp;старта идёт тренировочный режим: <b>проспал или пропустил&nbsp;- цена слова не&nbsp;сгорает.</b><br>Новогодние праздники как раз для этого.</p>
+    <p class="txt" id="trainT">После оплаты куратор добавит тебя в&nbsp;чат, и&nbsp;задания начнутся сразу.<br>До&nbsp;старта идёт тренировочный режим: <b>проспал или пропустил&nbsp;- цена слова не&nbsp;сгорает.</b></p>
+    <p class="txt goal-t" id="trainG"><b>И&nbsp;главное: к&nbsp;старту у&nbsp;тебя будет цель на&nbsp;месяц.</b><br>Есть время задать себе вопросы, ответить честно и&nbsp;записать.</p>
     <div class="ent-w" id="entBox">
       <p class="ent-q" id="entQ">В&nbsp;какой день зайдёшь?</p>
       <div class="ent" id="entDays" role="group" aria-labelledby="entQ"></div>
@@ -513,42 +537,36 @@ footer.last .small { color: rgba(255,255,255,.82); margin-top: 44px; }
       <div><b>6&nbsp;AM</b><span>Тот&nbsp;же час для себя, на&nbsp;час позже.<br>Отчёт до&nbsp;6:30.</span></div>
       <div><b>MY&nbsp;AM</b><span>Встаёшь в&nbsp;удобное тебе время.<br>Отчёт до&nbsp;21:00.</span></div>
     </div>
-    <h3 class="sub-h">Как провести свой час</h3>
-    <div class="scenes">
-      <figure class="scene"><video src="video/morning-run.mp4" poster="video/morning-run.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Пробежка на рассвете"></video><figcaption>Пробежка</figcaption></figure>
-      <figure class="scene"><video src="video/morning-meditation.mp4" poster="video/morning-meditation.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Медитация на рассвете"></video><figcaption>Медитация</figcaption></figure>
-      <figure class="scene"><video src="video/morning-coffee.mp4" poster="video/morning-coffee.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Кофе и книга"></video><figcaption>Кофе и&nbsp;книга</figcaption></figure>
-    </div>
-    <p class="txt">Или йога, спорт, работа над своей целью.<br>Этот час&nbsp;- твой.</p>
   </div>
 </section>
 
 <section class="price" id="price" aria-labelledby="priceH">
   <div class="wrap">
     <h2 class="big-h" id="priceH">У&nbsp;всего есть цена. <em>У&nbsp;слова тоже.</em></h2>
-    <p class="txt">Вход состоит из&nbsp;двух частей: участие и&nbsp;цена слова.</p>
+    <p class="txt">На&nbsp;входе вносишь участие и&nbsp;цену слова.</p>
     <div class="fees" id="fees">
       <div class="cur" id="feeDec"><p>Участие до&nbsp;31&nbsp;декабря</p><b>30&nbsp;000&nbsp;₸</b><span>И&nbsp;больше дней в&nbsp;тренировочном режиме</span></div>
       <div id="feeJan"><p>Участие с&nbsp;1&nbsp;января</p><b>35&nbsp;000&nbsp;₸</b><span>Набор закрывается 10&nbsp;января в&nbsp;21:00</span></div>
     </div>
-    <div class="bond"><b>50&nbsp;000&nbsp;₸</b><p><strong>Цена слова, твой залог</strong>Ставишь на&nbsp;входе. Дошёл до&nbsp;конца&nbsp;- возвращается полностью, до&nbsp;18&nbsp;февраля.</p></div>
-    <div class="outs">
-      <p><strong>Сдержал слово</strong>50&nbsp;000&nbsp;₸ возвращаются.<br>Месяц стоил тебе только участие.</p>
-      <p><strong>Не&nbsp;сдержал</strong>50&nbsp;000&nbsp;₸ сгорают.<br>Хочешь продолжить&nbsp;- вносишь цену слова заново до&nbsp;21:00 того&nbsp;же дня.</p>
-    </div>
-    <div class="btns"><a class="go js-chal-btn" href="chas/?src=site"><span>Зайти сейчас</span> <i aria-hidden="true" style="font-style:normal">→</i></a><span class="txt" id="totalNote">Всего на&nbsp;входе 80&nbsp;000&nbsp;₸, из&nbsp;них 50&nbsp;000&nbsp;₸&nbsp;- залог.</span></div>
+    <div class="bond"><b>50&nbsp;000&nbsp;₸</b><p><strong>Цена слова</strong>Сдержал&nbsp;- возвращается.<br>Не&nbsp;сдержал&nbsp;- сгорает.</p></div>
+    <div class="btns"><a class="go js-chal-btn" href="chas/?src=site"><span>Зайти сейчас</span> <i aria-hidden="true" style="font-style:normal">→</i></a><a class="more" href="chas/pravila/">Правила челленджа</a></div>
   </div>
 </section>
 
 <section class="story" id="story" aria-labelledby="storyH">
   <div class="wrap">
-    <h2 class="hh-h" id="storyH"><span class="hh-slot" id="heroSlot"><span class="hh-item">Пройти IRON<span class="im">M</span>AN <svg class="hh-logo hh-mdot" viewBox="150 4 428 592" aria-label="IRONMAN"><circle cx="363" cy="122" r="113"/><path d="M156 245H571V592H444V535L408 592H320L284 535V592H156z"/></svg></span></span> <em class="hh-e"><small>благодаря</small><span>1&nbsp;часу для себя</span></em></h2>
-    <p class="txt">Я, Игорь Антонников, начал с&nbsp;часа для себя, а&nbsp;потом каждую цель объявлял публично.</p>
-    <ol class="steps">
-        <li><div><b>66&nbsp;дней подъёмов в&nbsp;5&nbsp;утра</b><p>Всё началось с&nbsp;книги Робина Шармы<br><span class="nw">«Клуб 5&nbsp;часов утра»</span>.<br>Вызов: 66&nbsp;дней подряд вставать в&nbsp;5&nbsp;утра.<br>Это была моя первая публичная декларация.</p>
-</div></li>
-        <li><div><b>Что я&nbsp;понял</b><p>Публичное слово и&nbsp;люди рядом помогают идти к&nbsp;цели быстрее, веселее и&nbsp;надёжнее.<br>Сказал вслух&nbsp;- слиться сложнее.</p></div></li>
+    <h2 class="big-h" id="storyH">Почему появился <em>этот челлендж</em></h2>
+    <p class="txt">5&nbsp;лет назад я&nbsp;прочитал книгу Робина Шармы <span class="nw">«Клуб 5&nbsp;часов утра»</span> и&nbsp;начал свой путь часа для себя.<br>На&nbsp;этом пути стали понятны две вещи.</p>
+    <ol class="two">
+      <li><b>Цель работает лучше, когда объявляешь её публично</b></li>
+      <li><b>Круг единомышленников очень помогает</b></li>
     </ol>
+    <p class="txt">Из&nbsp;этого и&nbsp;вырос челлендж: час в&nbsp;день, слово вслух и&nbsp;люди рядом.</p>
+    <p class="sign"><b>Игорь Антонников</b><br>основатель челленджа «Час для себя»</p>
+    <h3 class="sub-h">Что помог сделать <em>час для себя</em></h3>
+    <ul class="done">
+      <li>66&nbsp;дней подъёмов в&nbsp;5&nbsp;утра</li><li>IRON<span class="im">M</span>AN</li><li>OCEANMAN</li><li>Переплыть Босфор</li><li>Полюбить горы</li><li>Читать каждый день</li><li>Медитировать</li><li>Прыгнуть с&nbsp;парашютом</li><li>Научиться делать сальто</li><li>Обрести хобби</li>
+    </ul>
   </div>
 </section>
 
@@ -566,16 +584,16 @@ footer.last .small { color: rgba(255,255,255,.82); margin-top: 44px; }
   <video class="end-v" muted playsinline loop preload="none" poster="video/ny-dawn.jpg" data-autoplay data-src="video/ny-dawn.mp4" aria-hidden="true"></video>
   <div class="wrap">
     <footer class="last">
-      <p class="big-h">Начни с&nbsp;себя, и&nbsp;мир вокруг начнёт меняться</p>
+      <p class="big-h" id="lastH">Ждал момента,<br>сигнала, знака?<br><em>Это&nbsp;он.</em></p>
       <p class="last-sub" id="lastSub">Час для себя.<br>Сначала себе, потом всем.</p>
-      <div class="btns"><a class="go js-chal-btn" href="chas/?src=site"><span>Зайти сейчас</span> <i aria-hidden="true" style="font-style:normal">→</i></a><a class="more" id="follow" href="https://www.instagram.com/igor_antonnikov/" target="_blank" rel="noopener">Instagram</a></div>
+      <div class="btns"><a class="go js-chal-btn" href="chas/?src=site"><span>Погнали</span> <i aria-hidden="true" style="font-style:normal">→</i></a><a class="more" id="follow" href="https://www.instagram.com/igor_antonnikov/" target="_blank" rel="noopener">Instagram</a></div>
       <p class="small"><a href="chas/pravila/">Правила челленджа</a> · <a href="privacy/">Персональные данные</a></p>
     </footer>
   </div>
 </div>
 
 <script src="app.js?v=ny2"></script>
-<script src="challenge.js?v=33"></script>
+<script src="challenge.js?v=34"></script>
 <script src="/metrika.js?v=1" defer></script>
 <!-- Cloudflare Web Analytics: без куки, без персональных данных --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "11e036a747004eea9f4191d522e23948"}'></script>
 </body>
