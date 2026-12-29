@@ -285,7 +285,7 @@ const STEPS=[
    <p class="q">Точка А: где ты сейчас</p>
    <input id="f-a" class="own-in" type="text" value="${esc(S.a)}" placeholder="${esc(h&&A_HINT[h[0]]?'Например: '+A_HINT[h[0]]:(A_PH[s.id]||'Где ты сейчас'))}">
    ${fillChips('f-a',aEx)}
-   <p class="q">Точка Б: где будешь через 30 дней - в цифрах <span class="sub">- сколько раз, страниц, минут, км. Так будет видно, дошёл(ла) ли</span></p>
+   <p class="q">Точка Б: где будешь через 30 дней - в цифрах <span class="sub">- сколько раз, страниц, минут, км. Так будет видно, дошёл(ла) ли</span>${isOpen()?'<br><span class="sub">Напиши как есть, до 11 января уточнишь.</span>':''}</p>
    <input id="f-b" class="own-in" type="text" value="${esc(S.b)}" placeholder="${esc(ex[0]?'Например: '+ex[0]:'Что будет через 30 дней')}">
    ${fillChips('f-b',ex)}
    ${s?goodGoal(s):''}`;},
