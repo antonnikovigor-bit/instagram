@@ -432,6 +432,7 @@ footer.last .small { color: rgba(255,255,255,.82); margin-top: 44px; }
 .why { position: relative; overflow: hidden; }
 .why > .wrap { position: relative; }
 .why-v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 60%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 60%, transparent); }
+.fees { margin-top: 16px; margin-bottom: 36px; }
 </style>
 </head>
 <body>
@@ -500,7 +501,7 @@ footer.last .small { color: rgba(255,255,255,.82); margin-top: 44px; }
     <ol class="dayrow">
       <li><b>Твоё слово</b><span>Чему ты&nbsp;посвятишь час каждый день в&nbsp;течение месяца.</span></li>
       <li><b>Окружение</b><span>Рядом люди, которые тоже дали слово себе и&nbsp;идут к&nbsp;своим целям.</span></li>
-      <li><b>Цена слова</b><span>50&nbsp;000&nbsp;₸. Возвращается в&nbsp;случае выполнения заданий.</span></li>
+      <li><b>Цена слова</b><span>50&nbsp;000&nbsp;₸. Вернётся по&nbsp;завершении, если задания выполнены.</span></li>
     </ol>
   </div>
 </section>
@@ -534,7 +535,7 @@ footer.last .small { color: rgba(255,255,255,.82); margin-top: 44px; }
     </div>
     <div class="line30">
       <div class="days" id="chalDays" aria-hidden="true"></div>
-      <div class="days-l"><span>11&nbsp;января, старт</span><span id="dayNote">1&nbsp;месяц, когда слово имеет цену</span><span>9&nbsp;февраля, финиш</span></div>
+      <div class="days-l"><span>11&nbsp;января, старт</span><span id="dayNote">1&nbsp;месяц. Час себе</span><span>9&nbsp;февраля, финиш</span></div>
     </div>
   </div>
 </section>
@@ -558,13 +559,14 @@ footer.last .small { color: rgba(255,255,255,.82); margin-top: 44px; }
 
 <section class="price" id="price" aria-labelledby="priceH">
   <div class="wrap">
-    <h2 class="big-h" id="priceH">У&nbsp;всего есть цена. <em>У&nbsp;слова тоже.</em></h2>
-    <p class="txt">На&nbsp;входе вносишь участие и&nbsp;цену слова.</p>
+    <h2 class="big-h" id="priceH">Слово <em>себе и&nbsp;окружающим</em></h2>
+    <p class="txt">На&nbsp;старте каждый даёт слово себе и&nbsp;окружающим: каждый день посвящать час себе.<br>То, за&nbsp;что заплачено, ценится больше.<br><b>Поэтому слово подкреплено символически.</b></p>
+    <div class="bond"><b>50&nbsp;000&nbsp;₸</b><p><strong>Цена слова</strong>Вернётся к&nbsp;тебе по&nbsp;завершении челленджа, если задания выполнены.</p></div>
+    <p class="txt fee-t">Участие оплачивается отдельно.</p>
     <div class="fees" id="fees">
       <div class="cur" id="feeDec"><p>Участие до&nbsp;31&nbsp;декабря</p><b>30&nbsp;000&nbsp;₸</b><span>И&nbsp;все 10&nbsp;дней тренировочного режима</span></div>
       <div id="feeJan"><p>Участие с&nbsp;1&nbsp;января</p><b>35&nbsp;000&nbsp;₸</b><span>Набор закрывается 10&nbsp;января в&nbsp;21:00</span></div>
     </div>
-    <div class="bond"><b>50&nbsp;000&nbsp;₸</b><p><strong>Цена слова</strong>Возвращается в&nbsp;случае выполнения заданий в&nbsp;течение месяца.<br>Не&nbsp;сдержал слово&nbsp;- сгорает.</p></div>
     <div class="btns"><a class="go js-chal-btn" href="chas/?src=site"><span>Зайти сейчас</span> <i aria-hidden="true" style="font-style:normal">→</i></a><a class="more" href="chas/pravila/">Правила челленджа</a></div>
   </div>
 </section>
