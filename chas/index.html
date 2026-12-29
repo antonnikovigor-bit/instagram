@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Open+Sans:wght@400;600;700&display=swap">
 <style>
 :root{
-  --bg:#121314; --surface:#1C1D20; --line:#2E2F33; --fg:#F3F0E8; --muted:#A3A39E; --accent:#FF6A3D; --on-accent:#121314; --cta:#2FBF71; --err:#FF8A8A;
+  --bg:#090d1a; --surface:#141c33; --line:#2b3554; --fg:#F7F3EA; --muted:#AEB5C6; --accent:#FFC56B; --on-accent:#1a0d06; --cta:#FFB45E; --err:#FF8A8A;
   --display:'Oswald','Arial Narrow',Arial,sans-serif; --body:'Open Sans',Arial,sans-serif;
   color-scheme:dark;
 }
@@ -29,7 +29,7 @@ textarea{min-height:84px}
 input:focus,textarea:focus,button:focus-visible,.opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .hints{display:flex;flex-wrap:wrap;gap:8px}
 .hint-label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
-.chip{background:transparent;color:var(--fg);border:1px dashed #55565B;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;text-align:left}
+.chip{background:transparent;color:var(--fg);border:1px dashed #5b678c;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;text-align:left}
 .chip:hover{border-color:var(--accent);color:var(--accent)}
 .chip.on{background:var(--accent);border:1px solid var(--accent);color:var(--on-accent)}
 .seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -64,9 +64,10 @@ ol.next,ul.list{margin:0;padding-left:20px;display:flex;flex-direction:column;ga
 .note{font-size:12px;color:var(--muted);margin:0} .ask{font-size:14px;color:var(--muted);margin:14px 0 0} .ask a{color:var(--cta);font-weight:700}
 .sent{display:flex;flex-direction:column;gap:16px} .pay-k{display:block;text-align:center;text-decoration:none;flex:0 0 auto} .sum{display:flex;flex-direction:column;gap:2px} .sum b{font-family:var(--display);font-size:44px;line-height:1.1;font-variant-numeric:tabular-nums} .sum span{font-size:14px;color:var(--muted)} .btn.kaspi{background:#E3001B;border-color:#E3001B;color:#fff}
 .from{font-size:13px;color:var(--muted)}
+.btn:not(.ghost):not(.kaspi){background:linear-gradient(100deg,#ff8a45,#ffc56b);border-color:transparent;color:#1a0d06}
 .btn[disabled]{opacity:.6;cursor:wait}
 /* «Своё» - главный путь ответа: крупно, в рамке акцента, всегда первым. Подсказки - ниже и тише. */
-.own{display:flex;flex-direction:column;gap:8px;border:2px solid var(--accent);border-radius:8px;padding:12px;background:rgba(255,106,61,.08)}
+.own{display:flex;flex-direction:column;gap:8px;border:2px solid var(--accent);border-radius:8px;padding:12px;background:rgba(255,197,107,.09)}
 .own label{font-family:var(--display);font-size:20px;text-transform:uppercase;color:var(--accent);letter-spacing:.02em}
 .own .sub{font-family:var(--body);text-transform:none;font-size:13px;color:var(--muted);letter-spacing:0}
 .own input,.own textarea{font-size:18px;padding:16px;border-color:var(--accent);background:var(--bg)}
@@ -74,7 +75,7 @@ ol.next,ul.list{margin:0;padding-left:20px;display:flex;flex-direction:column;ga
 .sphere{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:10px}
 .sphere-name{font-family:var(--display);font-size:22px;text-transform:uppercase;letter-spacing:.02em}
 .sphere p.sub{margin:0}
-.own-in{border:2px solid var(--accent)!important;background:rgba(255,106,61,.08)!important}
+.own-in{border:2px solid var(--accent)!important;background:rgba(255,197,107,.09)!important}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 .howto{display:flex;flex-direction:column;gap:6px;background:var(--surface);border-left:3px solid var(--accent);border-radius:4px;padding:12px 14px;font-size:15px}
 .howto b{color:var(--accent)}
@@ -114,10 +115,43 @@ details p{margin:8px 0 0;font-size:14px;color:var(--muted)}
 .doc-ov p{margin:8px 0}.doc-ov ul,.doc-ov ol{padding-left:22px;margin:8px 0}.doc-ov li{margin:4px 0}
 .doc-ov table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
 .doc-ov th,.doc-ov td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.doc-ov th{background:var(--surface)}
+/* Новогоднее небо и упряжка (chas/ng.js) */
+html{background:var(--bg)} body{background:none}
+.ng-bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(120% 60% at 80% 0,#1b2a55 0,rgba(27,42,85,0) 70%),linear-gradient(#0a1022,#0b1430 55%,#090d1a)}
+.ng-bg::after{content:"";position:absolute;inset:auto 0 0;height:46vh;background:url(../video/ny-dawn.jpg) center bottom/cover;opacity:.5;-webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%)}
+#ngSky{position:fixed;left:0;top:0;width:100%;z-index:-1;pointer-events:none}
+.top{gap:6px}
+.ng-ride{--w:150px;position:relative;height:50px;margin:2px 0 -1px;pointer-events:none;color:#ffd58a}
+.ng-ride .mv{position:absolute;left:0;bottom:0;width:var(--w);transform:translateX(calc((min(100vw - 32px,640px) - var(--w))*var(--p,0)));transition:transform 1.6s cubic-bezier(.45,.05,.3,1)}
+.ng-ride svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 7px rgba(255,197,107,.35))}
+.ng-ride.away .mv{transform:translate(105vw,-46px) rotate(-7deg);transition:transform 2.6s cubic-bezier(.5,0,.7,.6)}
+.ng-ride .th,.ng-ride .sh,.ng-ride .hop{animation-duration:.95s!important}
+.ng-ride.go .th,.ng-ride.go .sh,.ng-ride.go .hop,.ng-ride.away .th,.ng-ride.away .sh,.ng-ride.away .hop{animation-duration:.42s!important}
+body{overflow-x:clip}
+.rail{background:rgba(255,255,255,.16)} .rail i{background:linear-gradient(90deg,rgba(255,197,107,.35),#ffc56b);transition:width 1.6s cubic-bezier(.45,.05,.3,1)}
+.bar{background:linear-gradient(rgba(11,16,32,0),rgba(11,16,32,.94) 26px);border-top:0;margin-inline:-16px;padding-inline:16px;padding-top:26px}
+.btn.ghost{background:rgba(20,28,51,.85)}
+@media (min-width:700px){.bar{-webkit-mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 16px),transparent)}}
+@media (min-width:700px){.ng-ride{--w:200px;height:66px}}
+.th,.sh{animation:.56s ease-in-out infinite alternate}.th.f{animation-name:tf}.sh.f{animation-name:sf}.th.h{animation-name:thh}.sh.h{animation-name:shh}
+.hop{animation:hop .56s ease-in-out infinite alternate}
+@keyframes tf{from{transform:rotate(-62deg)}to{transform:rotate(28deg)}}@keyframes sf{from{transform:rotate(18deg)}to{transform:rotate(78deg)}}
+@keyframes thh{from{transform:rotate(58deg)}to{transform:rotate(-30deg)}}@keyframes shh{from{transform:rotate(12deg)}to{transform:rotate(52deg)}}
+@keyframes hop{from{transform:translateY(-1.5px) rotate(-3deg)}to{transform:translateY(1.500px) rotate(3deg)}}
+/* Правила и оферта поверх анкеты - в том же стиле */
+.doc-ov{background:#0b1430}
+.doc-ov .doc-bar{background:rgba(9,13,26,.92)}
+.doc-ov .doc-in{font-size:16px}.doc-ov h1{font-size:32px}
+.doc-ov .card{background:rgba(20,28,51,.94);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0}
+.doc-ov .card h2{margin:0 0 10px;text-transform:uppercase}.doc-ov a{color:var(--accent)}
+.rules-b{box-sizing:border-box;display:block;width:100%;border-color:var(--accent)!important;color:var(--accent)!important;text-align:center;text-decoration:none}
+@media (prefers-reduced-motion:reduce){.th,.sh,.hop{animation:none}.ng-ride .mv,.rail i{transition:none}}
 </style>
+<div class="ng-bg" aria-hidden="true"></div><canvas id="ngSky" aria-hidden="true"></canvas>
 <div class="wrap">
   <div class="top">
     <div class="eyebrow"><span>1 месяц / час себе</span><span id="count"></span></div>
+    <div class="ng-ride" id="ngRide" aria-hidden="true"><div class="mv"><svg id="ngSl" viewBox="-6 -28 260 90" fill="currentColor" aria-hidden="true"><path d="M52 21.500C75 33 92 21 104 17.500M108 18C130 30 146 20 160 15.500M164 16C186 28 202 18 216 13.500" fill="none" stroke="currentColor" stroke-width=".8" opacity=".75"/><g class="slg"><path opacity=".62" d="M7 30C0 17 2 5 9 1 7-1 8-4 10-4.500 13-5.500 16-4 16-1 23 3 25 15 23 31Z"/><path fill="#E2474B" d="M22 34C20 21 24 12.500 32 11.500 40 11.500 43 18 43.500 23.500L51 20.500 52.500 24.500 43 30.500 42 35Z"/><circle fill="#FFF3DC" cx="52.500" cy="22" r="2.400"/><circle fill="#F3C9A4" cx="34" cy="6.500" r="5"/><path fill="#FFF3DC" d="M31.500 8.500C35 9.800 37.500 8.800 39.500 7.800 41 12 39 18 35.500 20 31 18 29.800 13 31.500 8.500Z"/><path fill="#E2474B" d="M28 3C28.500-5 35-7.500 39 1.500ZM30-2.500C25-5 20.500-2 20 3L22.500 3.500C23.500.8 26 .4 29 2Z"/><path d="M27.600 4 39.400 2" stroke="#FFF3DC" stroke-width="3" stroke-linecap="round"/><circle fill="#FFF3DC" cx="20.800" cy="4.600" r="2.600"/><path d="M2 47C0 40 4 36 9 37.500 6 28-2 24-2 15-2 11 2 9 5 11 11 15 13 27 24 28 36 29 46 27 49 16 50 11 56 9 59 12 62 16 58 20 57 23 55 34 53 45 40 47Z"/><path d="M5 57H52C61 57 66 51 64.500 45" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/><path d="M14 46V57M40 46V57" stroke="currentColor" stroke-width="2"/></g><g transform="translate(94 33)"><g class="hop" style="animation-delay:0s"><g opacity=".7"><g transform="translate(13 -1) scale(1)"><g class="th f" style="animation-delay:-0.09s"><path d="M-3.6-3C-3 4-1.9 8-1.3 12.5L1.3 12.5C2.2 8 3.6 4 3.8-2Z"/><g transform="translate(0 12)"><g class="sh f" style="animation-delay:-0.09s"><path d="M-1.3-.6 1.3-.6 .9 10 2.2 12.6-1.3 12.6-.9 10Z"/></g></g></g></g><g transform="translate(-13 -1) scale(1)"><g class="th h" style="animation-delay:-0.09s"><path d="M-3.6-3C-3 4-1.9 8-1.3 12.5L1.3 12.5C2.2 8 3.6 4 3.8-2Z"/><g transform="translate(0 12)"><g class="sh h" style="animation-delay:-0.09s"><path d="M-1.3-.6 1.3-.6 .9 10 2.2 12.6-1.3 12.6-.9 10Z"/></g></g></g></g></g><path d="M-18-6C-22-9-24-8-24.5-5.500-22.500-5-20.500-3.500-19-1.500Z"/><path d="M-18.500-3C-19.500-9-13-11.500-6-10 1-8.800 7-10 11.500-14.500L18-24.500C19-27 21.500-28.400 24-27.800 26.500-27 28.500-25 31.500-23 32.800-22 32.200-20 30.500-19.800 28-19.500 25.500-19.300 24-18.300 22.500-13 21.500-8 18.500-3 15.500 2 10 2.500 4 1.200-1 .2-5-.6-9 1.200-13 3-18 2.500-18.500-3Z"/><path d="M19-26C16.500-28.500 14-28.600 12.500-27.600 14-26 16.500-24.800 18.500-24.500Z"/><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.500"><path d="M20.500-27C16.500-31 13.500-36 14.500-43M15.500-35.500 9.500-39.500M14.300-39.500 9.800-45"/><path d="M22-27.500C21.500-33 22.500-38 27-42.500M22-34.500 28-36M23.500-38 22-44"/></g><g transform="translate(15 -1) scale(1)"><g class="th f" style="animation-delay:0s"><path d="M-3.6-3C-3 4-1.9 8-1.3 12.5L1.3 12.5C2.2 8 3.6 4 3.8-2Z"/><g transform="translate(0 12)"><g class="sh f" style="animation-delay:0s"><path d="M-1.3-.6 1.3-.6 .9 10 2.2 12.6-1.3 12.6-.9 10Z"/></g></g></g></g><g transform="translate(-12 -1) scale(1)"><g class="th h" style="animation-delay:0s"><path d="M-3.6-3C-3 4-1.9 8-1.3 12.5L1.3 12.5C2.2 8 3.6 4 3.8-2Z"/><g transform="translate(0 12)"><g class="sh h" style="animation-delay:0s"><path d="M-1.3-.6 1.3-.6 .9 10 2.2 12.6-1.3 12.6-.9 10Z"/></g></g></g></g></g></g><g transform="translate(150 31)"><g class="hop" style="animation-delay:-0.16s"><g opacity=".7"><g transform="translate(13 -1) scale(1)"><g class="th f" style="animation-delay:-0.25s"><path d="M-3.6-3C-3 4-1.9 8-1.3 12.5L1.3 12.5C2.2 8 3.6 4 3.8-2Z"/><g transform="translate(0 12)"><g class="sh f" style="animation-delay:-0.25s"><path d="M-1.3-.6 1.3-.6 .9 10 2.2 12.6-1.3 12.6-.9 10Z"/></g></g></g></g><g transform="translate(-13 -1) scale(1)"><g class="th h" style="animation-delay:-0.25s"><path d="M-3.6-3C-3 4-1.9 8-1.3 12.5L1.3 12.5C2.2 8 3.6 4 3.8-2Z"/><g transform="translate(0 12)"><g class="sh h" style="animation-delay:-0.25s"><path d="M-1.3-.6 1.3-.6 .9 10 2.2 12.6-1.3 12.6-.9 10Z"/></g></g></g></g></g><path d="M-18-6C-22-9-24-8-24.5-5.500-22.500-5-20.500-3.500-19-1.500Z"/><path d="M-18.500-3C-19.500-9-13-11.500-6-10 1-8.800 7-10 11.500-14.500L18-24.500C19-27 21.500-28.400 24-27.800 26.500-27 28.500-25 31.500-23 32.800-22 32.200-20 30.500-19.800 28-19.500 25.500-19.300 24-18.300 22.500-13 21.500-8 18.500-3 15.500 2 10 2.500 4 1.200-1 .2-5-.6-9 1.200-13 3-18 2.500-18.500-3Z"/><path d="M19-26C16.500-28.500 14-28.600 12.500-27.600 14-26 16.500-24.800 18.500-24.500Z"/><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.500"><path d="M20.500-27C16.500-31 13.500-36 14.500-43M15.500-35.500 9.500-39.500M14.300-39.500 9.800-45"/><path d="M22-27.500C21.500-33 22.500-38 27-42.500M22-34.500 28-36M23.500-38 22-44"/></g><g transform="translate(15 -1) scale(1)"><g class="th f" style="animation-delay:-0.16s"><path d="M-3.6-3C-3 4-1.9 8-1.3 12.5L1.3 12.5C2.2 8 3.6 4 3.8-2Z"/><g transform="translate(0 12)"><g class="sh f" style="animation-delay:-0.16s"><path d="M-1.3-.6 1.3-.6 .9 10 2.2 12.6-1.3 12.6-.9 10Z"/></g></g></g></g><g transform="translate(-12 -1) scale(1)"><g class="th h" style="animation-delay:-0.16s"><path d="M-3.6-3C-3 4-1.9 8-1.3 12.5L1.3 12.5C2.2 8 3.6 4 3.8-2Z"/><g transform="translate(0 12)"><g class="sh h" style="animation-delay:-0.16s"><path d="M-1.3-.6 1.3-.6 .9 10 2.2 12.6-1.3 12.6-.9 10Z"/></g></g></g></g></g></g><g transform="translate(206 29)"><g class="hop" style="animation-delay:-0.32s"><g opacity=".7"><g transform="translate(13 -1) scale(1)"><g class="th f" style="animation-delay:-0.41000000000000003s"><path d="M-3.6-3C-3 4-1.9 8-1.3 12.5L1.3 12.5C2.2 8 3.6 4 3.8-2Z"/><g transform="translate(0 12)"><g class="sh f" style="animation-delay:-0.41000000000000003s"><path d="M-1.3-.6 1.3-.6 .9 10 2.2 12.6-1.3 12.6-.9 10Z"/></g></g></g></g><g transform="translate(-13 -1) scale(1)"><g class="th h" style="animation-delay:-0.41000000000000003s"><path d="M-3.6-3C-3 4-1.9 8-1.3 12.5L1.3 12.5C2.2 8 3.6 4 3.8-2Z"/><g transform="translate(0 12)"><g class="sh h" style="animation-delay:-0.41000000000000003s"><path d="M-1.3-.6 1.3-.6 .9 10 2.2 12.6-1.3 12.6-.9 10Z"/></g></g></g></g></g><path d="M-18-6C-22-9-24-8-24.5-5.500-22.500-5-20.500-3.500-19-1.500Z"/><path d="M-18.500-3C-19.500-9-13-11.500-6-10 1-8.800 7-10 11.500-14.500L18-24.500C19-27 21.500-28.400 24-27.800 26.500-27 28.500-25 31.500-23 32.800-22 32.200-20 30.500-19.800 28-19.500 25.500-19.300 24-18.300 22.500-13 21.500-8 18.500-3 15.500 2 10 2.500 4 1.200-1 .2-5-.6-9 1.200-13 3-18 2.500-18.500-3Z"/><path d="M19-26C16.500-28.500 14-28.600 12.500-27.600 14-26 16.500-24.800 18.500-24.500Z"/><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.500"><path d="M20.500-27C16.500-31 13.500-36 14.500-43M15.500-35.500 9.500-39.500M14.300-39.500 9.800-45"/><path d="M22-27.500C21.500-33 22.500-38 27-42.500M22-34.500 28-36M23.500-38 22-44"/></g><g transform="translate(15 -1) scale(1)"><g class="th f" style="animation-delay:-0.32s"><path d="M-3.6-3C-3 4-1.9 8-1.3 12.5L1.3 12.5C2.2 8 3.6 4 3.8-2Z"/><g transform="translate(0 12)"><g class="sh f" style="animation-delay:-0.32s"><path d="M-1.3-.6 1.3-.6 .9 10 2.2 12.6-1.3 12.6-.9 10Z"/></g></g></g></g><g transform="translate(-12 -1) scale(1)"><g class="th h" style="animation-delay:-0.32s"><path d="M-3.6-3C-3 4-1.9 8-1.3 12.5L1.3 12.5C2.2 8 3.6 4 3.8-2Z"/><g transform="translate(0 12)"><g class="sh h" style="animation-delay:-0.32s"><path d="M-1.3-.6 1.3-.6 .9 10 2.2 12.6-1.3 12.6-.9 10Z"/></g></g></g></g></g></g></svg></div></div>
     <div class="rail"><i id="rail"></i></div>
   </div>
   <main id="main"></main>
@@ -125,15 +159,16 @@ details p{margin:8px 0 0;font-size:14px;color:var(--muted)}
 </div>
 <script>
 /* Телефон: всегда с +, для +7 - ровно 11 цифр в формате +7 701 000 00 00, для других кодов - до 15 цифр */
-function fmtPhone(v){let d=String(v||'').replace(/\D/g,'');if(!d)return '+';if(d[0]==='8')d='7'+d.slice(1);
+function fmtPhone(v){v=String(v||'');if(v.lastIndexOf('+')>0)v=v.slice(v.lastIndexOf('+'));let d=v.replace(/\D/g,'');if(!d)return '+';if(d[0]==='8')d='7'+d.slice(1);if(d.length>=12&&d.startsWith('78'))d='7'+d.slice(2);
  const g=(s,p)=>{let o=[],i=0;for(const n of p){if(i>=s.length)break;o.push(s.slice(i,i+n));i+=n;}return o.join(' ');};
  if(d[0]==='7'){d=d.slice(0,11);return '+7'+(d.length>1?' '+g(d.slice(1),[3,3,2,2]):'');}
  return '+'+d.slice(0,15);}
-function phoneOk(v){const d=String(v||'').replace(/\D/g,'');return d[0]==='7'?d.length===11:d.length>=10&&d.length<=15;}
+function phoneOk(v){const d=String(v||'').replace(/\D/g,'');return d[0]==='7'?/^7[3-79]\d{9}$/.test(d)&&!/^7(\d)\1{9}$/.test(d):d.length>=10&&d.length<=15;}
+function phoneErr(v,who){const d=String(v||'').replace(/\D/g,'');if(phoneOk(v))return '';const k=d[0]==='7'?11-d.length:10-d.length;return d.length<2?who+' - впиши полностью.':k>0?who+' - не хватает цифр: '+k+'.':who+' - проверь, такого номера нет.';}
 /* Анкета v3. Ссылки на документы: открыть к ним доступ по ссылке перед запуском */
 /* Оферта и памятка показываются внутри анкеты, поверх экрана */
 const DOCS={offer:"<h1>Условия участия (оферта)</h1><p>Заполнив анкету и оплатив участие, Участник принимает (акцептует) настоящие условия и Памятку участника в полном объёме.</p><h2>1. Кто и что</h2><ul><li><strong>Организатор</strong>: ИП «ОСНОВА» (Карлик Алёна Григорьевна), ИИН 790217402441, г. Алматы, ул. Новая 2.</li><li><strong>Участник</strong>: физическое лицо, достигшее 18 лет, которое приняло настоящие условия.</li><li><strong>Программа</strong>: в течение месяца Участник ежедневно уделяет один час своей цели в одном из ритмов: 5AM, 6AM или MY AM (время подъёма Участник выбирает сам). Ритм Участник выбирает в анкете. В Программу входят бот, чаты, бадди и куратор.</li><li>Программа не является медицинской, психологической или образовательной услугой. Организатор не гарантирует достижения результата: результат зависит от действий Участника.</li></ul><h2>2. Сроки</h2><ul><li>Вступление: до 21:00 по времени г. Алматы 10 января 2027 года. После старта Челленджа новые участники не принимаются.</li><li>Тренировочный режим: с 1 января 2027 года (при вступлении позже - со дня вступления) по 10 января 2027 года. В этот период Участник получает задания, Цена слова за опоздания и пропуски не «сгорает».</li><li>Челлендж: 11 января - 9 февраля 2027 года.</li></ul><h2>3. Деньги</h2><ul><li>При вступлении Участник вносит оргвзнос за участие и Цену слова (залог) 50 000 ₸. Оргвзнос при оплате до 31 декабря 2026 года включительно - 30 000 ₸ (всего 80 000 ₸), при оплате с 1 января 2027 года - 35 000 ₸ (всего 85 000 ₸).</li><li>При вступлении вдвоём оргвзнос делится пополам: с каждого 15 000 ₸ при оплате до 31 декабря 2026 года включительно (всего 65 000 ₸) или 17 500 ₸ при оплате с 1 января 2027 года (всего 67 500 ₸). Для тех, кто записался в лист ожидания до открытия оплаты, оргвзнос - 25 000 ₸ (всего 75 000 ₸).</li><li>Оплата производится по ссылке Kaspi Pay из анкеты или по реквизитам, которые предоставляет куратор, до 21:00 10 января 2027 года.</li><li>Внесённые суммы не возвращаются, кроме последней несгоревшей Цены слова (см. ниже). Если Участник оплатил, но не участвует или выходит из Челленджа, Цена слова «сгорает». Особые случаи рассматриваются куратором индивидуально.</li><li>Цена слова «сгорает» в случаях, указанных в Памятке (раздел «Цена слова»). Время определяется по городу, указанному Участником в анкете.</li><li>Если Цена слова «сгорела», Участник вправе восстановить участие: внести новую Цену слова 50 000 ₸ до 21:00 того же дня. Если новая Цена слова не внесена в этот срок, участие прекращается.</li><li>Последняя несгоревшая Цена слова возвращается до 18 февраля 2027 года на реквизиты, с которых поступила оплата.</li></ul><h2>4. Обязательства</h2><p><strong>Организатор обязуется:</strong></p><ul><li>предоставить Участнику доступ к боту и чатам Челленджа, ежедневные задания, бадди и куратора;</li><li>отвечать на вопросы Участника в течение 24 часов с момента их получения через чат или куратора;</li><li>связаться с Участником в течение 24 часов с момента «сгорания» его Цены слова;</li><li>объявить итоги Челленджа 10 февраля 2027 года;</li><li>вернуть Цену слова в порядке и сроки, указанные в разделе 3.</li></ul><p><strong>Участник обязуется:</strong></p><ul><li>соблюдать правила, изложенные в Памятке;</li><li>указать в анкете достоверные сведения. Ответственность за последствия недостоверных сведений несёт Участник;</li><li>соблюдать выбранное в анкете время подъёма. После старта Челленджа время подъёма не меняется.</li></ul><p>Участник самостоятельно решает, подходят ли ему ранний подъём и физическая нагрузка. При наличии противопоказаний Участнику рекомендуется проконсультироваться с врачом до старта Челленджа. Физическое задание можно заменить по согласованию с куратором.</p><h2>5. Уважительные причины</h2><ul><li>Цена слова не «сгорает» при вызове скорой помощи, госпитализации Участника (при подтверждении факта) или сбое бота. Обычная болезнь уважительной причиной не является.</li><li>При перелёте или смене часового пояса Участник предупреждает куратора за сутки, и время подъёма переводится на местное.</li><li>Если в момент подъёма Участник находится в самолёте, он обязательно присылает скриншот экрана телефона, на котором видны время и дата.</li><li>Решение принимает куратор до конца текущего дня.</li></ul><h2>6. Прочее</h2><ul><li>Данные анкеты используются только для проведения Программы и третьим лицам не передаются. Принимая условия, Участник даёт согласие на обработку своих данных. Имя, отчёты и время отбоя Участника видит его команда, а имя, ежедневный статус (день закрыт или нет) и итог - все участники потока.</li><li>При повторном нарушении правил чатов Участник исключается из чатов.</li><li>После старта Челленджа Организатор может изменять только задания. Стоимость участия и правила Цены слова не меняются.</li><li>Споры решаются путём переговоров, а если договориться не удалось - в соответствии с законодательством Республики Казахстан.</li></ul><h2>7. Реквизиты Организатора</h2><ul><li>ИП «ОСНОВА», Карлик Алёна Григорьевна</li><li>ИИН 790217402441</li><li>АО «Народный Банк Казахстана», ИИК KZ33601A861065502921, БИК HSBKKZKX</li><li>Адрес: г. Алматы, ул. Новая 2</li><li>Телефон: +7 771 779 85 42, e-mail: visaireglobal@gmail.com</li></ul>",rules:"<h1>Памятка участника</h1><p>1 месяц ты каждый день отдаёшь час своей цели и отмечаешь это в общем чате. Время - по твоему городу.</p><h2>Твой ритм</h2><ul><li><strong>5AM</strong> - отчёт до 05:30, для самых решительных.</li><li><strong>6AM</strong> - отчёт до 06:30, мягкий вход в ритм.</li><li><strong>MY AM</strong> - свой ритм: сон, задание и отчёт о часе для себя - до 21:00.</li><li>Ритм выбирается один раз - менять нельзя.</li></ul><h2>Каждое утро</h2><ol><li>Лёгкое задание в общем чате - минут на 15.</li><li>До дедлайна своего ритма (05:30 / 06:30 / 21:00) - одно сообщение в чат: во сколько лёг, во сколько встал + выполненное задание. Не просто «доброе утро».</li></ol><h2>Когда сгорает «цена слова»</h2><ul><li>Не отправил(а) сообщение с выполнением задания до дедлайна своего ритма - слово сгорает.</li><li>Чтобы продолжить - вносится новая «цена слова» 50 000 ₸ до 21:00 того же дня. Не внёс(ла) - выбываешь.</li><li>На финише возвращается последняя «цена слова».</li><li>Добровольный выход - «цена слова» сгорает.</li></ul><h2>Цель и бадди</h2><ul><li>Цель - в бизнесе, здоровье или саморазвитии. Измеримая и ежедневная: «читать каждый день», а не «дочитать».</li><li>У каждого есть бадди - вы не даёте друг другу слиться, подстраховываете друг друга.</li></ul><p>Вопросы, перелёт, форс-мажор - пиши куратору. Эта памятка всегда доступна по ссылке: <a href='/chas/pravila/' target='_blank' rel='noopener'>igorantonnikov.com/chas/pravila</a></p>"};
-function showDoc(k){const d=document.createElement('div');d.className='doc-ov';d.innerHTML='<div class="doc-bar"><button type="button" class="btn ghost">Закрыть</button></div><div class="doc-in">'+DOCS[k]+'</div>';d.querySelector('button').onclick=()=>d.remove();document.body.appendChild(d);}
+function showDoc(k){const d=document.createElement('div');d.className='doc-ov';d.innerHTML='<div class="ng-bg" aria-hidden="true"></div><div class="doc-bar"><button type="button" class="btn ghost">Закрыть</button></div><div class="doc-in">'+DOCS[k]+'</div>';const box=d.querySelector('.doc-in');let c=null;[...box.children].forEach(e=>{if(e.tagName==='H2'){c=document.createElement('section');c.className='card';e.before(c);}if(c)c.append(e);});d.querySelector('button').onclick=()=>d.remove();document.body.appendChild(d);}
 const SPHERES=[
  /* hints: [что откладываю, [цель на месяц - с цифрой], [ежедневный час - что делаю каждый день]] */
  {id:'biz',bad:'Развивать бизнес',good:'Каждое утро час на продукт и 10 показов клиентам',daily:["<b>Выбери одно дело</b>, которое двигает работу вперёд, но всё время откладывается.", "<b>Каждое утро - час только на него.</b> Без почты, звонков и текучки.", "<b>Большое дело дели на шаги:</b> один шаг - один день."],ex:'Пример: «Личный бренд» - каждое утро час: пишешь или снимаешь 1 публикацию.',name:'Бизнес / Работа',ask:'То, что давно хочешь сделать, но всё время откладываешь на потом',ph:'Например: блог',
@@ -181,7 +216,7 @@ const tg=n=>String(n).replace(/\B(?=(\d{3})+$)/g,' ')+'\u00a0₸';
 Object.defineProperty(window,'CHAS_TOTAL',{get:()=>total()});
 const CITIES=['Алматы','Астана','Шымкент','Караганда'];
 const NEXT_OK='Всё понятно - пришлите реквизиты',NEXT_Q='Есть вопросы - свяжитесь со мной';
-const BLANK=()=>({step:0,name:'',phone:'',insta:'',city:'',delay:{},ago:{},sphere:'',aFor:'',a:'',b:'',ritual:'',why:[],whyOwn:'',reward:'',rhythm:'',agree:[false,false],via:'',next:'',question:'',two:false,mate:'',wl:false,sent:false});
+const BLANK=()=>({step:0,name:'',phone:'',insta:'',city:'',delay:{},ago:{},sphere:'',aFor:'',a:'',b:'',ritual:'',why:[],whyOwn:'',reward:'',rhythm:'',agree:[false,false],via:'',next:'',question:'',two:false,mateName:'',matePhone:'',wl:false,sent:false});
 let S=BLANK();
 try{const d=localStorage.getItem('anketa-chas-v7');if(d)S=Object.assign(S,JSON.parse(d));
   else{const o=JSON.parse(localStorage.getItem('anketa-chas-v6')||'null');/* был в листе ожидания: ответы подставляем, анкету проходит заново */
@@ -201,10 +236,13 @@ try{const q=new URLSearchParams(location.search);let s=(q.get('src')||'').toLowe
 const SRC_LIVE=true; /* true - после правки Apps Script: пишет src в «Источник» как есть */
 const srcOut=()=>{if(!SRC_LIVE)return SHORT?'1':'';const l=SRC?(SRC_MAP[SRC]||(SRC==='meta'?'Реклама':SRC)):'';return l?(SHORT?l+' + опрос':l):(SHORT?'1':'');};
 const skip=k=>false;
+if(S.mate&&!S.mateName){const m=String(S.mate),i=m.search(/[+\d]/);S.mateName=(i<0?m:m.slice(0,i)).replace(/[,\s]+$/,'');S.matePhone=i<0?'':fmtPhone(m.slice(i));}delete S.mate;
 const save=()=>{try{localStorage.setItem('anketa-chas-v7',JSON.stringify(S));}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const sph=id=>SPHERES.find(s=>s.id===id);
 const low=s=>String(s||'').toLowerCase().replace(/ё/g,'е').trim();
+const digits=v=>String(v||'').replace(/\D/g,'');
+const mateErr=()=>!/\p{L}{2,}/u.test(S.mateName)?'Напиши имя того, с кем заходишь.':phoneErr(S.matePhone,'Номер второго человека')||(digits(S.matePhone)===digits(S.phone)?'Это твой номер. Впиши номер того, с кем заходишь.':'');
 const firstName=()=>{const f=String(S.name||'').trim().split(/\s+/)[0]||'';return /\p{L}{2,}/u.test(f)?f:'';};
 /* Своё поле: всегда первым и крупно; под ним - разделитель и подсказки */
 const ownBox=(id,value,ph,sub,area)=>`<div class="own"><label for="${id}">✍️ Напиши своё${sub?` <span class="sub">${sub}</span>`:''}</label>${area?`<textarea id="${id}" placeholder="${esc(ph)}">${esc(value)}</textarea>`:`<input id="${id}" type="text" value="${esc(value)}" placeholder="${esc(ph)}">`}</div>`;
@@ -268,7 +306,7 @@ const STEPS=[
    <div class="field"><label for="f-phone">WhatsApp <span class="sub">- сюда напишет куратор</span></label><input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" value="${esc(fmtPhone(S.phone||'+7'))}" placeholder="+7 701 000 00 00" oninput="this.value=fmtPhone(this.value)"></div>
    <p class="note">Нажимая «Дальше», соглашаешься на обработку данных.</p>`,
   read:()=>{S.name=val('f-name');S.phone=val('f-phone');},
-  check:()=>!firstName()?'Напиши имя - хотя бы две буквы.':!phoneOk(S.phone)?'Номер WhatsApp - в формате +7 701 000 00 00.':'',
+  check:()=>!firstName()?'Напиши имя - хотя бы две буквы.':phoneErr(S.phone,'Номер WhatsApp'),
   leave:()=>sendLead()},
  /* Экран 3: сфера, одно поле «что откладываешь», ритм и город. Точка А и Б - на следующем экране */
  {k:'focus',render:()=>{const s=sph(S.sphere);return `<h2>Твой <em>месяц</em></h2>
@@ -309,19 +347,21 @@ const STEPS=[
    </div>
    ${isOpen()?`<p class="q">Как заходишь?</p>
    <div class="seg" data-group="two">${[false,true].map(w=>`<button type="button" class="opt${S.two===w?' on':''}" data-v="${w?1:0}"><span>${w?'Вдвоём, с человека':'Один'}</span><b>${tg(feeFor(w,isDec())+WORD)}</b><span>${w||!S.wl?laterNote(w):'цена для листа ожидания'}</span></button>`).join('')}</div>
-   ${S.two?`<div class="field"><label for="f-mate">С кем заходишь: имя и WhatsApp</label><input id="f-mate" type="text" value="${esc(S.mate)}" placeholder="Например: Айгерим, +7 701 000 00 00"><p class="note">Каждый заполняет свою анкету и платит за себя.</p></div>`:''}
+   ${S.two?`<div class="field"><label for="f-mate-name">С кем заходишь - имя</label><input id="f-mate-name" type="text" autocomplete="off" value="${esc(S.mateName)}" placeholder="Имя Фамилия"></div>
+   <div class="field"><label for="f-mate-phone">Номер WhatsApp этого человека</label><input id="f-mate-phone" type="tel" inputmode="tel" autocomplete="off" value="${esc(fmtPhone(S.matePhone||'+7'))}" placeholder="+7 701 000 00 00" oninput="this.value=fmtPhone(this.value)"><p class="note">Каждый заполняет свою анкету и платит за себя.</p></div>`:''}
    <div class="terms"><div class="pay">
      <div class="pc"><span class="pl">Участие</span><b>${tg(fee())}</b><span class="pd">Не возвращается</span></div>
      <div class="pc acc"><span class="pl">Цена слова</span><b>${tg(WORD)}</b><span class="pd">Возвращается в случае выполнения заданий</span></div>
      <div class="total"><span>Итого</span><b>${tg(total())}</b></div></div></div>
+   <button type="button" class="btn ghost rules-b" onclick="showDoc('rules')">Правила прохождения челленджа</button>
    <label class="check"><input type="checkbox" id="f-agree-0" ${S.agree[0]?'checked':''}><span>Согласен(на) с <a href="#" onclick="event.preventDefault();showDoc('offer')">условиями</a>, <a href="#" onclick="event.preventDefault();showDoc('rules')">памяткой</a> и <a href="/privacy/" target="_blank" rel="noopener">обработкой персональных данных</a></span></label>`
    :`<p class="q">Как удобнее связаться, когда откроем места?</p>
    <div class="seg one small" data-group="via">${VIA.map(v=>`<button type="button" class="opt${S.via===v?' on':''}" data-v="${v}"><b>${v}</b></button>`).join('')}</div>
    <p class="note">Номер - тот, что указан(а) в начале: ${esc(fmtPhone(S.phone||''))}</p>
    <label class="check"><input type="checkbox" id="f-agree-0" ${S.agree[0]?'checked':''}><span>Согласен(на) на <a href="/privacy/" target="_blank" rel="noopener">обработку персональных данных</a></span></label>`}`;},
-  read:()=>{if(document.getElementById('f-mate'))S.mate=val('f-mate');S.agree=[document.getElementById('f-agree-0').checked,true];S.next=NEXT_OK;},
+  read:()=>{if(document.getElementById('f-mate-name')){S.mateName=val('f-mate-name');S.matePhone=val('f-mate-phone');}S.agree=[document.getElementById('f-agree-0').checked,true];S.next=NEXT_OK;},
   pick:(g,v)=>{if(g==='via')S.via=(S.via===v?'':v);if(g==='two')S.two=v==='1';},
-  check:()=>!isOpen()&&!S.via?'Выбери, где тебе написать: WhatsApp или Telegram.':isOpen()&&S.two&&S.mate.length<3?'Напиши, с кем заходишь.':S.agree[0]?'':'Отметь согласие - без него мы не сможем тебя записать.'},
+  check:()=>!isOpen()&&!S.via?'Выбери, где тебе написать: WhatsApp или Telegram.':isOpen()&&S.two&&mateErr()?mateErr():S.agree[0]?'':'Отметь согласие - без него мы не сможем тебя записать.'},
  {k:'sent',render:()=>S.wait?`<div class="sent"><h1>Ты в листе<br><em>ожидания</em></h1>
    <p class="lead">${firstName()?esc(firstName())+', к':'К'}ак только откроем следующий поток, куратор напишет тебе первым${S.via?' в '+esc(S.via):''}.</p>
    <p class="ask">Остались вопросы? <a href="${WA}" target="_blank" rel="noopener">Связаться с куратором</a></p>
@@ -332,7 +372,7 @@ const STEPS=[
    <a class="btn pay-k kaspi" href="https://pay.kaspi.kz/pay/aropqjkb" target="_blank" rel="noopener">Оплатить сразу</a>
    ${S.paid?`<p class="note">Если оплата не прошла, кнопка выше по-прежнему работает. Сумма - ${tg(total())}.</p>`:`<p class="note">Kaspi попросит ввести сумму: ${tg(total())}.${S.two?' Второй участник платит за себя через свою анкету.':''} После оплаты вернись сюда и нажми «Я оплатил(а)».</p><button type="button" class="btn ghost pay-k" data-act="paid">Я оплатил(а)</button>`}
    <ol class="next"><li>${isDec()?'1 января поздравим с Новым годом и добавим тебя в чат, начнутся задания':'Куратор добавит тебя в чат, и начнутся задания'}</li><li>До 10 января - тренировочный режим, цена слова не сгорает</li><li>11 января 2027 - старт</li></ol>
-   <a class="btn ghost pay-k" href="/chas/pravila/" target="_blank" rel="noopener">Правила прохождения челленджа</a>
+   <a class="btn ghost pay-k rules-b" href="/chas/pravila/" target="_blank" rel="noopener">Правила прохождения челленджа</a>
    <p class="ask">Остались вопросы? <a href="${WA}" target="_blank" rel="noopener">Связаться с куратором</a></p>
    ${SENDER?'':'<p class="note">Тестовый просмотр: в этой версии ответ никуда не отправлен.</p>'}</div>`}
 ];
@@ -348,7 +388,7 @@ function sendLead(){
 }
 /* Новые поля - в конце строки, чтобы старые колонки таблицы не съехали */
 function payload(){const r={src:srcOut(),name:S.name,phone:S.phone,insta:S.insta,sphere:(sph(S.sphere)||{}).name||'',a:S.a,b:S.b,why:S.why.concat(S.whyOwn?[S.whyOwn]:[]).join(', '),reward:S.reward,rhythm:S.rhythm,agree:S.agree.every(Boolean)?'Да':'Нет',
-  city:S.city,next:isOpen()?'💳 К оплате, 2 поток':WAITLIST,question:isOpen()?(S.two?'Вдвоём с: '+S.mate+'. ':'')+(S.wl&&!S.two?'Цена листа ожидания. ':'')+'Сумма '+total()+' ₸':'Связаться: '+(S.via||'WhatsApp'),offer:isOpen()&&S.agree[0]?'Да':'',pd:S.agree[1]?'Да':'Нет',ritual:S.ritual};
+  city:S.city,next:isOpen()?'💳 К оплате, 2 поток':WAITLIST,question:isOpen()?(S.two?'Вдвоём с: '+S.mateName+', '+S.matePhone+'. ':'')+(S.wl&&!S.two?'Цена листа ожидания. ':'')+'Сумма '+total()+' ₸':'Связаться: '+(S.via||'WhatsApp'),offer:isOpen()&&S.agree[0]?'Да':'',pd:S.agree[1]?'Да':'Нет',ritual:S.ritual};
   SPHERES.forEach(x=>{r['d_'+x.id]=S.delay[x.id]||'';r['ago_'+x.id]=S.ago[x.id]||'';});return r;}
 const main=document.getElementById('main'),next=document.getElementById('next'),back=document.getElementById('back'),bar=document.querySelector('.bar');
 function val(id){const e=document.getElementById(id);return e?e.value.trim():'';}
@@ -359,6 +399,7 @@ function render(keep){
   const total=idx('word');
   document.getElementById('count').textContent=S.step===0||st.k==='sent'?'':`${Math.min(S.step,total)} / ${total}`;
   document.getElementById('rail').style.width=(Math.min(S.step,total)/total*100)+'%';
+  window.ngState={p:Math.min(S.step,total)/total,done:st.k==='sent'&&!S.wait,paid:!!S.paid};window.dispatchEvent(new Event('ng'));
   bar.hidden=st.k==='sent';
   back.hidden=S.step===0;
   next.disabled=false;
@@ -397,4 +438,5 @@ while(S.step<STEPS.length-1&&skip(STEPS[S.step].k))S.step++;
 if(S.sent)S.step=idx('sent');
 render();
 </script>
+<script src="ng.js?v=1" defer></script>
 </body></html>
