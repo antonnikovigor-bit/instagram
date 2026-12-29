@@ -26,12 +26,15 @@
     if (drawn !== today) {
       drawn = today; box.innerHTML = '';
       if (picked === null || picked < today) picked = today;
-      const total = Math.round((START - today) / DAY);
+      // до Нового года - один вариант «сейчас» (задания у всех с 1 января), дальше дни января
+      const first = Math.max(today, PRICE_UP), days = Array.from({ length: Math.round((START - first) / DAY) }, (_, i) => first + i * DAY);
+      if (today < PRICE_UP) days.unshift(today);
+      const total = days.length;
       for (let i = 0; i < total; i++) {
-        const t = today + i * DAY, d = new Date(t + 5 * 36e5), b = document.createElement('button');
+        const t = days[i], d = new Date(t + 5 * 36e5), b = document.createElement('button');
         b.type = 'button'; b.dataset.t = t;
         b.style.setProperty('--c', `rgb(${sky(total > 1 ? i / (total - 1) : 1)})`);
-        b.innerHTML = `${d.getUTCDate()}<small>${i ? MON[d.getUTCMonth()] : 'сегодня'}</small>`;
+        b.innerHTML = `${d.getUTCDate()}<small>${t !== today ? MON[d.getUTCMonth()] : 'сегодня'}</small>`;
         b.addEventListener('click', () => { picked = t; show(); });
         box.append(b);
       }
@@ -43,10 +46,11 @@
       b.setAttribute('aria-pressed', +b.dataset.t === picked);
       b.classList.toggle('in', +b.dataset.t >= picked);
     });
-    const n = Math.round((START - picked) / DAY) - 1; // тренировка начинается со следующего утра
+    // в декабре: все дни с 1 января; в январе: со следующего утра после входа
+    const n = picked < PRICE_UP ? Math.round((START - PRICE_UP) / DAY) : Math.round((START - picked) / DAY) - 1;
     $('entN').textContent = n;
     $('entT').textContent = plural(n, 'день', 'дня', 'дней') + ' тренировки до' + NB + 'старта';
-    $('entP').innerHTML = (picked < PRICE_UP ? 'Участие 30&nbsp;000&nbsp;₸, с&nbsp;1&nbsp;января&nbsp;- 35&nbsp;000&nbsp;₸' : 'Участие 35&nbsp;000&nbsp;₸') + (n ? '. Цена слова в&nbsp;эти дни не&nbsp;сгорает.' : '. Утром сразу старт.');
+    $('entP').innerHTML = (picked < PRICE_UP ? 'Участие 30&nbsp;000&nbsp;₸, с&nbsp;1&nbsp;января&nbsp;- 35&nbsp;000&nbsp;₸' : 'Участие 35&nbsp;000&nbsp;₸') + (picked < PRICE_UP ? '. Задания с&nbsp;1&nbsp;января.' : n ? '. Цена слова в&nbsp;эти дни не&nbsp;сгорает.' : '. Утром сразу старт.');
   }
 
   function buttons(t) { document.querySelectorAll('.js-chal-btn span').forEach((s) => { s.textContent = t; }); }
@@ -62,7 +66,10 @@
     }
     if (t < CLOSE) {
       entry();
-      if (jan) { set('heroCap', 'До&nbsp;конца набора'); set('heroPrice', 'Участие <b>35&nbsp;000&nbsp;₸</b>.<br>Набор закрывается <b>10&nbsp;января в&nbsp;21:00</b>'); }
+      if (jan) {
+        set('heroLead', 'Старт 11&nbsp;января.<br>Зайти можно уже сейчас.');
+        set('trainT', 'После оплаты куратор добавит тебя в&nbsp;чат, и&nbsp;задания начнутся сразу.<br>До&nbsp;старта идёт тренировочный режим: <b>проспал или пропустил&nbsp;- цена слова не&nbsp;сгорает.</b>');
+        set('heroCap', 'До&nbsp;конца набора'); set('heroPrice', 'Участие <b>35&nbsp;000&nbsp;₸</b>.<br>Набор закрывается <b>10&nbsp;января в&nbsp;21:00</b>'); }
       const left = (jan ? CLOSE : PRICE_UP) - t;
       $('heroCd').textContent = `${Math.floor(left / DAY)} д ${pad(Math.floor(left % DAY / 36e5))} ч ${pad(Math.floor(left % 36e5 / 6e4))} м ${pad(Math.floor(left % 6e4 / 1e3))} с`;
       return true;
