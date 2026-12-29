@@ -63,13 +63,13 @@
     }
     if (t < CLOSE) {
       entry();
-      if (jan) set('heroCap', 'Участие <b>35&nbsp;000&nbsp;₸</b><br>Набор закрывается <b>10&nbsp;января в&nbsp;21:00</b>');
+      if (jan) { set('heroCap', 'До&nbsp;конца набора'); set('heroPrice', 'Участие <b>35&nbsp;000&nbsp;₸</b>.<br>Набор закрывается <b>10&nbsp;января в&nbsp;21:00</b>'); }
       const left = (jan ? CLOSE : PRICE_UP) - t;
       $('heroCd').textContent = `${Math.floor(left / DAY)} д ${pad(Math.floor(left % DAY / 36e5))} ч ${pad(Math.floor(left % 36e5 / 6e4))} м ${pad(Math.floor(left % 6e4 / 1e3))} с`;
       return true;
     }
     // набор закрыт: анкета в это время сама становится листом ожидания
-    $('entBox').hidden = true; $('heroCd').textContent = ''; $('totalNote').hidden = true;
+    $('entBox').hidden = true; $('heroCd').textContent = ''; $('heroPrice').hidden = true; $('totalNote').hidden = true;
     $('feeJan').className = 'past';
     buttons('В лист ожидания');
     const state = day < 1 ? 'Набор закрыт. <b>Старт 11&nbsp;января</b>' : day <= DAYS ? `Январский поток идёт: <b>день ${day} из&nbsp;${DAYS}</b>` : '<b>Январский поток завершён</b>';
@@ -80,6 +80,20 @@
     return false;
   }
   if (tick()) { const h = setInterval(() => { if (!tick()) clearInterval(h); }, 1000); }
+})();
+
+// Ролик: по нажатию открывается прямо на странице. Встраивание работает только на своём домене, в превью ссылка ведёт в Instagram.
+(() => {
+  const box = document.getElementById('reel');
+  if (!box || !/(^|\.)igorantonnikov\.com$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) return;
+  const code = (box.dataset.reel || '').replace(/[^\w-]/g, '');
+  box.querySelector('a').addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    const f = document.createElement('iframe');
+    f.src = `https://www.instagram.com/reel/${code}/embed`; f.title = 'Ролик Игоря Антонникова'; f.allow = 'autoplay; encrypted-media; fullscreen';
+    box.replaceChildren(f);
+  });
 })();
 
 // Живая трансляция потока (с 11 января): цифры из chas-live.json. Пустые значения - блок скрыт.

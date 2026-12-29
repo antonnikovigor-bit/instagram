@@ -516,6 +516,9 @@ async function load(first) {
 const loadLive = () => fetch(LIVE_URL + '?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
   .then((r) => (r.ok ? r.json() : null))
   .then((d) => {
+    // Обложка ролика на главной - свежий кадр из Instagram (ссылки на картинки там живут недолго)
+    const box = $('reel'), thumb = box && safeImg((d?.reels || []).find((r) => (r.permalink || '').includes(box.dataset.reel))?.thumb);
+    if (thumb) { const im = new Image(); im.referrerPolicy = 'no-referrer'; im.alt = ''; im.onload = () => box.querySelector('a img')?.replaceWith(im); im.src = thumb; }
     const f = d?.profile?.followers;
     if (!Number.isFinite(f)) return;
     $('followers').textContent = fmt(f);
