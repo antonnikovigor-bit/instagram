@@ -312,7 +312,7 @@ const STEPS=[
    ${S.two?`<div class="field"><label for="f-mate">С кем заходишь: имя и WhatsApp</label><input id="f-mate" type="text" value="${esc(S.mate)}" placeholder="Например: Айгерим, +7 701 000 00 00"><p class="note">Каждый заполняет свою анкету и платит за себя.</p></div>`:''}
    <div class="terms"><div class="pay">
      <div class="pc"><span class="pl">Участие</span><b>${tg(fee())}</b><span class="pd">Не возвращается</span></div>
-     <div class="pc acc"><span class="pl">Цена слова</span><b>${tg(WORD)}</b><span class="pd">Сдержал(а) - возвращается</span></div>
+     <div class="pc acc"><span class="pl">Цена слова</span><b>${tg(WORD)}</b><span class="pd">Возвращается в случае выполнения заданий</span></div>
      <div class="total"><span>Итого</span><b>${tg(total())}</b></div></div></div>
    <label class="check"><input type="checkbox" id="f-agree-0" ${S.agree[0]?'checked':''}><span>Согласен(на) с <a href="#" onclick="event.preventDefault();showDoc('offer')">условиями</a>, <a href="#" onclick="event.preventDefault();showDoc('rules')">памяткой</a> и <a href="/privacy/" target="_blank" rel="noopener">обработкой персональных данных</a></span></label>`
    :`<p class="q">Как удобнее связаться, когда откроем места?</p>

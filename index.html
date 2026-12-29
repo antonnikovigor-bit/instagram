@@ -429,6 +429,9 @@ footer.last .small { color: rgba(255,255,255,.82); margin-top: 44px; }
 .done li { padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: var(--surface); font-size: 16px; font-weight: 600; white-space: nowrap; }
 @media (max-width: 760px) { .two { grid-template-columns: 1fr; } .done li { font-size: 15px; padding: 9px 13px; } }
 .lead .mes { font-size: 1.3em; }
+.why { position: relative; overflow: hidden; }
+.why > .wrap { position: relative; }
+.why-v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 60%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 60%, transparent); }
 </style>
 </head>
 <body>
@@ -457,6 +460,23 @@ footer.last .small { color: rgba(255,255,255,.82); margin-top: 44px; }
 </div>
 
 <main id="chas">
+<section class="why" aria-labelledby="whyH">
+  <video class="why-v" muted playsinline loop preload="none" poster="video/ny-snow.jpg" data-autoplay data-src="video/ny-snow.mp4" aria-hidden="true"></video>
+  <div class="wrap">
+    <h2 class="big-h" id="whyH">Каждый январь мы&nbsp;планируем <em>начать новую жизнь</em></h2>
+    <div class="pf">
+      <div class="pf-h"><span>План</span><span>Факт</span></div>
+      <div><b>«Пойду в&nbsp;зал»</b><span>Был два раза. Второй&nbsp;- за&nbsp;полотенцем.</span></div>
+      <div><b>«Прочитаю книгу»</b><span>Закладка на&nbsp;12-й странице с&nbsp;марта.</span></div>
+      <div><b>«Начну вести личный блог»</b><span>Аккаунт создан. Единственный пост&nbsp;- аватарка.</span></div>
+      <div><b>«Займусь своим продуктом»</b><span>Идея в&nbsp;заметках. Заметок по&nbsp;ней уже сорок.</span></div>
+      <div><b>«Наведу порядок в&nbsp;финансах»</b><span>Таблица учёта: заполнен январь. Наполовину.</span></div>
+      <div><b>«Начну выступать публично»</b><span>Речь готова. Третий год&nbsp;- в&nbsp;голове.</span></div>
+    </div>
+    <p class="why-k"><b>Ну&nbsp;что, опять с&nbsp;января?</b></p>
+  </div>
+</section>
+
 <section class="year" aria-labelledby="yearH">
   <div class="wrap">
     <div class="year-t">
@@ -474,19 +494,14 @@ footer.last .small { color: rgba(255,255,255,.82); margin-top: 44px; }
   </div>
 </section>
 
-<section class="why" aria-labelledby="whyH">
+<section class="word" aria-labelledby="wordH">
   <div class="wrap">
-    <h2 class="big-h" id="whyH">Ну&nbsp;что, опять <em>с&nbsp;января?</em></h2>
-    <div class="pf">
-      <div class="pf-h"><span>План</span><span>Факт</span></div>
-      <div><b>«Пойду в&nbsp;зал»</b><span>Был два раза. Второй&nbsp;- за&nbsp;полотенцем.</span></div>
-      <div><b>«Прочитаю книгу»</b><span>Закладка на&nbsp;12-й странице с&nbsp;марта.</span></div>
-      <div><b>«Начну вести личный блог»</b><span>Аккаунт создан. Единственный пост&nbsp;- аватарка.</span></div>
-      <div><b>«Займусь своим продуктом»</b><span>Идея в&nbsp;заметках. Заметок по&nbsp;ней уже сорок.</span></div>
-      <div><b>«Наведу порядок в&nbsp;финансах»</b><span>Таблица учёта: заполнен январь. Наполовину.</span></div>
-      <div><b>«Начну выступать публично»</b><span>Речь готова. Третий год&nbsp;- в&nbsp;голове.</span></div>
-    </div>
-    <p class="why-k">Январь каждый год один и&nbsp;тот&nbsp;же.<br><b>В&nbsp;этот раз у&nbsp;твоего слова есть цена, а&nbsp;рядом люди, которые начали вместе с&nbsp;тобой.</b></p>
+    <h2 class="big-h" id="wordH">В&nbsp;этот раз<br><em>дай слово себе</em></h2>
+    <ol class="dayrow">
+      <li><b>Твоё слово</b><span>Чему ты&nbsp;посвятишь час каждый день в&nbsp;течение месяца.</span></li>
+      <li><b>Окружение</b><span>Рядом люди, которые тоже дали слово себе и&nbsp;идут к&nbsp;своим целям.</span></li>
+      <li><b>Цена слова</b><span>50&nbsp;000&nbsp;₸. Возвращается в&nbsp;случае выполнения заданий.</span></li>
+    </ol>
   </div>
 </section>
 
@@ -549,7 +564,7 @@ footer.last .small { color: rgba(255,255,255,.82); margin-top: 44px; }
       <div class="cur" id="feeDec"><p>Участие до&nbsp;31&nbsp;декабря</p><b>30&nbsp;000&nbsp;₸</b><span>И&nbsp;больше дней в&nbsp;тренировочном режиме</span></div>
       <div id="feeJan"><p>Участие с&nbsp;1&nbsp;января</p><b>35&nbsp;000&nbsp;₸</b><span>Набор закрывается 10&nbsp;января в&nbsp;21:00</span></div>
     </div>
-    <div class="bond"><b>50&nbsp;000&nbsp;₸</b><p><strong>Цена слова</strong>Сдержал&nbsp;- возвращается.<br>Не&nbsp;сдержал&nbsp;- сгорает.</p></div>
+    <div class="bond"><b>50&nbsp;000&nbsp;₸</b><p><strong>Цена слова</strong>Возвращается в&nbsp;случае выполнения заданий в&nbsp;течение месяца.<br>Не&nbsp;сдержал слово&nbsp;- сгорает.</p></div>
     <div class="btns"><a class="go js-chal-btn" href="chas/?src=site"><span>Зайти сейчас</span> <i aria-hidden="true" style="font-style:normal">→</i></a><a class="more" href="chas/pravila/">Правила челленджа</a></div>
   </div>
 </section>
