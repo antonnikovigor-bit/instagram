@@ -71,7 +71,7 @@
     $('entBox').hidden = true; $('heroCd').textContent = ''; $('heroPrice').hidden = true;
     $('feeJan').className = 'past';
     buttons('В лист ожидания');
-    const state = day < 1 ? 'Набор закрыт. <b>Старт 11&nbsp;января</b>' : day <= DAYS ? `Январский поток идёт: <b>день ${day} из&nbsp;${DAYS}</b>` : '<b>Январский поток завершён</b>';
+    const state = day < 1 ? 'Набор закрыт. <b>Старт 11&nbsp;января</b>' : day <= DAYS ? `Январский поток идёт: <b>день ${day}</b>` : '<b>Январский поток завершён</b>';
     set('heroCap', state);
     set('trainH', 'Январский поток'); $('trainT').hidden = true; $('trainG').hidden = true;
     set('heroLead', 'Набор в&nbsp;январский поток закрыт.');
@@ -117,7 +117,7 @@
     ].filter(([v]) => typeof v === 'number' && v >= 0).slice(0, 3);
     if (!items.length) return;
     box.innerHTML = '';
-    const h = document.createElement('div'); h.className = 'lv-h'; h.textContent = 'Прямо сейчас · день ' + Math.min(day, DAYS) + ' из ' + DAYS; box.append(h);
+    const h = document.createElement('div'); h.className = 'lv-h'; h.textContent = 'Прямо сейчас · день ' + Math.min(day, DAYS); box.append(h);
     for (const [v, l] of items) {
       const c = document.createElement('div'); const b = document.createElement('b'); b.textContent = nf.format(v);
       const s = document.createElement('span'); s.textContent = l; c.append(b, s); box.append(c);
