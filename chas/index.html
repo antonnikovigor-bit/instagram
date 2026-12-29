@@ -138,6 +138,13 @@ body{overflow-x:clip}
 @keyframes tf{from{transform:rotate(-62deg)}to{transform:rotate(28deg)}}@keyframes sf{from{transform:rotate(18deg)}to{transform:rotate(78deg)}}
 @keyframes thh{from{transform:rotate(58deg)}to{transform:rotate(-30deg)}}@keyframes shh{from{transform:rotate(12deg)}to{transform:rotate(52deg)}}
 @keyframes hop{from{transform:translateY(-1.5px) rotate(-3deg)}to{transform:translateY(1.500px) rotate(3deg)}}
+/* Правила и оферта поверх анкеты - в том же стиле */
+.doc-ov{background:#0b1430}
+.doc-ov .doc-bar{background:rgba(9,13,26,.92)}
+.doc-ov .doc-in{font-size:16px}.doc-ov h1{font-size:32px}
+.doc-ov .card{background:rgba(20,28,51,.94);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0}
+.doc-ov .card h2{margin:0 0 10px;text-transform:uppercase}.doc-ov a{color:var(--accent)}
+.rules-b{box-sizing:border-box;display:block;width:100%;border-color:var(--accent)!important;color:var(--accent)!important;text-align:center;text-decoration:none}
 @media (prefers-reduced-motion:reduce){.th,.sh,.hop{animation:none}.ng-ride .mv,.rail i{transition:none}}
 </style>
 <div class="ng-bg" aria-hidden="true"></div><canvas id="ngSky" aria-hidden="true"></canvas>
@@ -152,15 +159,16 @@ body{overflow-x:clip}
 </div>
 <script>
 /* Телефон: всегда с +, для +7 - ровно 11 цифр в формате +7 701 000 00 00, для других кодов - до 15 цифр */
-function fmtPhone(v){let d=String(v||'').replace(/\D/g,'');if(!d)return '+';if(d[0]==='8')d='7'+d.slice(1);
+function fmtPhone(v){v=String(v||'');if(v.lastIndexOf('+')>0)v=v.slice(v.lastIndexOf('+'));let d=v.replace(/\D/g,'');if(!d)return '+';if(d[0]==='8')d='7'+d.slice(1);if(d.length>=12&&d.startsWith('78'))d='7'+d.slice(2);
  const g=(s,p)=>{let o=[],i=0;for(const n of p){if(i>=s.length)break;o.push(s.slice(i,i+n));i+=n;}return o.join(' ');};
  if(d[0]==='7'){d=d.slice(0,11);return '+7'+(d.length>1?' '+g(d.slice(1),[3,3,2,2]):'');}
  return '+'+d.slice(0,15);}
-function phoneOk(v){const d=String(v||'').replace(/\D/g,'');return d[0]==='7'?d.length===11:d.length>=10&&d.length<=15;}
+function phoneOk(v){const d=String(v||'').replace(/\D/g,'');return d[0]==='7'?/^7[3-79]\d{9}$/.test(d)&&!/^7(\d)\1{9}$/.test(d):d.length>=10&&d.length<=15;}
+function phoneErr(v,who){const d=String(v||'').replace(/\D/g,'');if(phoneOk(v))return '';const k=d[0]==='7'?11-d.length:10-d.length;return d.length<2?who+' - впиши полностью.':k>0?who+' - не хватает цифр: '+k+'.':who+' - проверь, такого номера нет.';}
 /* Анкета v3. Ссылки на документы: открыть к ним доступ по ссылке перед запуском */
 /* Оферта и памятка показываются внутри анкеты, поверх экрана */
 const DOCS={offer:"<h1>Условия участия (оферта)</h1><p>Заполнив анкету и оплатив участие, Участник принимает (акцептует) настоящие условия и Памятку участника в полном объёме.</p><h2>1. Кто и что</h2><ul><li><strong>Организатор</strong>: ИП «ОСНОВА» (Карлик Алёна Григорьевна), ИИН 790217402441, г. Алматы, ул. Новая 2.</li><li><strong>Участник</strong>: физическое лицо, достигшее 18 лет, которое приняло настоящие условия.</li><li><strong>Программа</strong>: в течение месяца Участник ежедневно уделяет один час своей цели в одном из ритмов: 5AM, 6AM или MY AM (время подъёма Участник выбирает сам). Ритм Участник выбирает в анкете. В Программу входят бот, чаты, бадди и куратор.</li><li>Программа не является медицинской, психологической или образовательной услугой. Организатор не гарантирует достижения результата: результат зависит от действий Участника.</li></ul><h2>2. Сроки</h2><ul><li>Вступление: до 21:00 по времени г. Алматы 10 января 2027 года. После старта Челленджа новые участники не принимаются.</li><li>Тренировочный режим: с 1 января 2027 года (при вступлении позже - со дня вступления) по 10 января 2027 года. В этот период Участник получает задания, Цена слова за опоздания и пропуски не «сгорает».</li><li>Челлендж: 11 января - 9 февраля 2027 года.</li></ul><h2>3. Деньги</h2><ul><li>При вступлении Участник вносит оргвзнос за участие и Цену слова (залог) 50 000 ₸. Оргвзнос при оплате до 31 декабря 2026 года включительно - 30 000 ₸ (всего 80 000 ₸), при оплате с 1 января 2027 года - 35 000 ₸ (всего 85 000 ₸).</li><li>При вступлении вдвоём оргвзнос делится пополам: с каждого 15 000 ₸ при оплате до 31 декабря 2026 года включительно (всего 65 000 ₸) или 17 500 ₸ при оплате с 1 января 2027 года (всего 67 500 ₸). Для тех, кто записался в лист ожидания до открытия оплаты, оргвзнос - 25 000 ₸ (всего 75 000 ₸).</li><li>Оплата производится по ссылке Kaspi Pay из анкеты или по реквизитам, которые предоставляет куратор, до 21:00 10 января 2027 года.</li><li>Внесённые суммы не возвращаются, кроме последней несгоревшей Цены слова (см. ниже). Если Участник оплатил, но не участвует или выходит из Челленджа, Цена слова «сгорает». Особые случаи рассматриваются куратором индивидуально.</li><li>Цена слова «сгорает» в случаях, указанных в Памятке (раздел «Цена слова»). Время определяется по городу, указанному Участником в анкете.</li><li>Если Цена слова «сгорела», Участник вправе восстановить участие: внести новую Цену слова 50 000 ₸ до 21:00 того же дня. Если новая Цена слова не внесена в этот срок, участие прекращается.</li><li>Последняя несгоревшая Цена слова возвращается до 18 февраля 2027 года на реквизиты, с которых поступила оплата.</li></ul><h2>4. Обязательства</h2><p><strong>Организатор обязуется:</strong></p><ul><li>предоставить Участнику доступ к боту и чатам Челленджа, ежедневные задания, бадди и куратора;</li><li>отвечать на вопросы Участника в течение 24 часов с момента их получения через чат или куратора;</li><li>связаться с Участником в течение 24 часов с момента «сгорания» его Цены слова;</li><li>объявить итоги Челленджа 10 февраля 2027 года;</li><li>вернуть Цену слова в порядке и сроки, указанные в разделе 3.</li></ul><p><strong>Участник обязуется:</strong></p><ul><li>соблюдать правила, изложенные в Памятке;</li><li>указать в анкете достоверные сведения. Ответственность за последствия недостоверных сведений несёт Участник;</li><li>соблюдать выбранное в анкете время подъёма. После старта Челленджа время подъёма не меняется.</li></ul><p>Участник самостоятельно решает, подходят ли ему ранний подъём и физическая нагрузка. При наличии противопоказаний Участнику рекомендуется проконсультироваться с врачом до старта Челленджа. Физическое задание можно заменить по согласованию с куратором.</p><h2>5. Уважительные причины</h2><ul><li>Цена слова не «сгорает» при вызове скорой помощи, госпитализации Участника (при подтверждении факта) или сбое бота. Обычная болезнь уважительной причиной не является.</li><li>При перелёте или смене часового пояса Участник предупреждает куратора за сутки, и время подъёма переводится на местное.</li><li>Если в момент подъёма Участник находится в самолёте, он обязательно присылает скриншот экрана телефона, на котором видны время и дата.</li><li>Решение принимает куратор до конца текущего дня.</li></ul><h2>6. Прочее</h2><ul><li>Данные анкеты используются только для проведения Программы и третьим лицам не передаются. Принимая условия, Участник даёт согласие на обработку своих данных. Имя, отчёты и время отбоя Участника видит его команда, а имя, ежедневный статус (день закрыт или нет) и итог - все участники потока.</li><li>При повторном нарушении правил чатов Участник исключается из чатов.</li><li>После старта Челленджа Организатор может изменять только задания. Стоимость участия и правила Цены слова не меняются.</li><li>Споры решаются путём переговоров, а если договориться не удалось - в соответствии с законодательством Республики Казахстан.</li></ul><h2>7. Реквизиты Организатора</h2><ul><li>ИП «ОСНОВА», Карлик Алёна Григорьевна</li><li>ИИН 790217402441</li><li>АО «Народный Банк Казахстана», ИИК KZ33601A861065502921, БИК HSBKKZKX</li><li>Адрес: г. Алматы, ул. Новая 2</li><li>Телефон: +7 771 779 85 42, e-mail: visaireglobal@gmail.com</li></ul>",rules:"<h1>Памятка участника</h1><p>1 месяц ты каждый день отдаёшь час своей цели и отмечаешь это в общем чате. Время - по твоему городу.</p><h2>Твой ритм</h2><ul><li><strong>5AM</strong> - отчёт до 05:30, для самых решительных.</li><li><strong>6AM</strong> - отчёт до 06:30, мягкий вход в ритм.</li><li><strong>MY AM</strong> - свой ритм: сон, задание и отчёт о часе для себя - до 21:00.</li><li>Ритм выбирается один раз - менять нельзя.</li></ul><h2>Каждое утро</h2><ol><li>Лёгкое задание в общем чате - минут на 15.</li><li>До дедлайна своего ритма (05:30 / 06:30 / 21:00) - одно сообщение в чат: во сколько лёг, во сколько встал + выполненное задание. Не просто «доброе утро».</li></ol><h2>Когда сгорает «цена слова»</h2><ul><li>Не отправил(а) сообщение с выполнением задания до дедлайна своего ритма - слово сгорает.</li><li>Чтобы продолжить - вносится новая «цена слова» 50 000 ₸ до 21:00 того же дня. Не внёс(ла) - выбываешь.</li><li>На финише возвращается последняя «цена слова».</li><li>Добровольный выход - «цена слова» сгорает.</li></ul><h2>Цель и бадди</h2><ul><li>Цель - в бизнесе, здоровье или саморазвитии. Измеримая и ежедневная: «читать каждый день», а не «дочитать».</li><li>У каждого есть бадди - вы не даёте друг другу слиться, подстраховываете друг друга.</li></ul><p>Вопросы, перелёт, форс-мажор - пиши куратору. Эта памятка всегда доступна по ссылке: <a href='/chas/pravila/' target='_blank' rel='noopener'>igorantonnikov.com/chas/pravila</a></p>"};
-function showDoc(k){const d=document.createElement('div');d.className='doc-ov';d.innerHTML='<div class="doc-bar"><button type="button" class="btn ghost">Закрыть</button></div><div class="doc-in">'+DOCS[k]+'</div>';d.querySelector('button').onclick=()=>d.remove();document.body.appendChild(d);}
+function showDoc(k){const d=document.createElement('div');d.className='doc-ov';d.innerHTML='<div class="ng-bg" aria-hidden="true"></div><div class="doc-bar"><button type="button" class="btn ghost">Закрыть</button></div><div class="doc-in">'+DOCS[k]+'</div>';const box=d.querySelector('.doc-in');let c=null;[...box.children].forEach(e=>{if(e.tagName==='H2'){c=document.createElement('section');c.className='card';e.before(c);}if(c)c.append(e);});d.querySelector('button').onclick=()=>d.remove();document.body.appendChild(d);}
 const SPHERES=[
  /* hints: [что откладываю, [цель на месяц - с цифрой], [ежедневный час - что делаю каждый день]] */
  {id:'biz',bad:'Развивать бизнес',good:'Каждое утро час на продукт и 10 показов клиентам',daily:["<b>Выбери одно дело</b>, которое двигает работу вперёд, но всё время откладывается.", "<b>Каждое утро - час только на него.</b> Без почты, звонков и текучки.", "<b>Большое дело дели на шаги:</b> один шаг - один день."],ex:'Пример: «Личный бренд» - каждое утро час: пишешь или снимаешь 1 публикацию.',name:'Бизнес / Работа',ask:'То, что давно хочешь сделать, но всё время откладываешь на потом',ph:'Например: блог',
@@ -208,7 +216,7 @@ const tg=n=>String(n).replace(/\B(?=(\d{3})+$)/g,' ')+'\u00a0₸';
 Object.defineProperty(window,'CHAS_TOTAL',{get:()=>total()});
 const CITIES=['Алматы','Астана','Шымкент','Караганда'];
 const NEXT_OK='Всё понятно - пришлите реквизиты',NEXT_Q='Есть вопросы - свяжитесь со мной';
-const BLANK=()=>({step:0,name:'',phone:'',insta:'',city:'',delay:{},ago:{},sphere:'',aFor:'',a:'',b:'',ritual:'',why:[],whyOwn:'',reward:'',rhythm:'',agree:[false,false],via:'',next:'',question:'',two:false,mate:'',wl:false,sent:false});
+const BLANK=()=>({step:0,name:'',phone:'',insta:'',city:'',delay:{},ago:{},sphere:'',aFor:'',a:'',b:'',ritual:'',why:[],whyOwn:'',reward:'',rhythm:'',agree:[false,false],via:'',next:'',question:'',two:false,mateName:'',matePhone:'',wl:false,sent:false});
 let S=BLANK();
 try{const d=localStorage.getItem('anketa-chas-v7');if(d)S=Object.assign(S,JSON.parse(d));
   else{const o=JSON.parse(localStorage.getItem('anketa-chas-v6')||'null');/* был в листе ожидания: ответы подставляем, анкету проходит заново */
@@ -228,10 +236,13 @@ try{const q=new URLSearchParams(location.search);let s=(q.get('src')||'').toLowe
 const SRC_LIVE=true; /* true - после правки Apps Script: пишет src в «Источник» как есть */
 const srcOut=()=>{if(!SRC_LIVE)return SHORT?'1':'';const l=SRC?(SRC_MAP[SRC]||(SRC==='meta'?'Реклама':SRC)):'';return l?(SHORT?l+' + опрос':l):(SHORT?'1':'');};
 const skip=k=>false;
+if(S.mate&&!S.mateName){const m=String(S.mate),i=m.search(/[+\d]/);S.mateName=(i<0?m:m.slice(0,i)).replace(/[,\s]+$/,'');S.matePhone=i<0?'':fmtPhone(m.slice(i));}delete S.mate;
 const save=()=>{try{localStorage.setItem('anketa-chas-v7',JSON.stringify(S));}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const sph=id=>SPHERES.find(s=>s.id===id);
 const low=s=>String(s||'').toLowerCase().replace(/ё/g,'е').trim();
+const digits=v=>String(v||'').replace(/\D/g,'');
+const mateErr=()=>!/\p{L}{2,}/u.test(S.mateName)?'Напиши имя того, с кем заходишь.':phoneErr(S.matePhone,'Номер второго человека')||(digits(S.matePhone)===digits(S.phone)?'Это твой номер. Впиши номер того, с кем заходишь.':'');
 const firstName=()=>{const f=String(S.name||'').trim().split(/\s+/)[0]||'';return /\p{L}{2,}/u.test(f)?f:'';};
 /* Своё поле: всегда первым и крупно; под ним - разделитель и подсказки */
 const ownBox=(id,value,ph,sub,area)=>`<div class="own"><label for="${id}">✍️ Напиши своё${sub?` <span class="sub">${sub}</span>`:''}</label>${area?`<textarea id="${id}" placeholder="${esc(ph)}">${esc(value)}</textarea>`:`<input id="${id}" type="text" value="${esc(value)}" placeholder="${esc(ph)}">`}</div>`;
@@ -295,7 +306,7 @@ const STEPS=[
    <div class="field"><label for="f-phone">WhatsApp <span class="sub">- сюда напишет куратор</span></label><input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" value="${esc(fmtPhone(S.phone||'+7'))}" placeholder="+7 701 000 00 00" oninput="this.value=fmtPhone(this.value)"></div>
    <p class="note">Нажимая «Дальше», соглашаешься на обработку данных.</p>`,
   read:()=>{S.name=val('f-name');S.phone=val('f-phone');},
-  check:()=>!firstName()?'Напиши имя - хотя бы две буквы.':!phoneOk(S.phone)?'Номер WhatsApp - в формате +7 701 000 00 00.':'',
+  check:()=>!firstName()?'Напиши имя - хотя бы две буквы.':phoneErr(S.phone,'Номер WhatsApp'),
   leave:()=>sendLead()},
  /* Экран 3: сфера, одно поле «что откладываешь», ритм и город. Точка А и Б - на следующем экране */
  {k:'focus',render:()=>{const s=sph(S.sphere);return `<h2>Твой <em>месяц</em></h2>
@@ -336,19 +347,21 @@ const STEPS=[
    </div>
    ${isOpen()?`<p class="q">Как заходишь?</p>
    <div class="seg" data-group="two">${[false,true].map(w=>`<button type="button" class="opt${S.two===w?' on':''}" data-v="${w?1:0}"><span>${w?'Вдвоём, с человека':'Один'}</span><b>${tg(feeFor(w,isDec())+WORD)}</b><span>${w||!S.wl?laterNote(w):'цена для листа ожидания'}</span></button>`).join('')}</div>
-   ${S.two?`<div class="field"><label for="f-mate">С кем заходишь: имя и WhatsApp</label><input id="f-mate" type="text" value="${esc(S.mate)}" placeholder="Например: Айгерим, +7 701 000 00 00"><p class="note">Каждый заполняет свою анкету и платит за себя.</p></div>`:''}
+   ${S.two?`<div class="field"><label for="f-mate-name">С кем заходишь - имя</label><input id="f-mate-name" type="text" autocomplete="off" value="${esc(S.mateName)}" placeholder="Имя Фамилия"></div>
+   <div class="field"><label for="f-mate-phone">Номер WhatsApp этого человека</label><input id="f-mate-phone" type="tel" inputmode="tel" autocomplete="off" value="${esc(fmtPhone(S.matePhone||'+7'))}" placeholder="+7 701 000 00 00" oninput="this.value=fmtPhone(this.value)"><p class="note">Каждый заполняет свою анкету и платит за себя.</p></div>`:''}
    <div class="terms"><div class="pay">
      <div class="pc"><span class="pl">Участие</span><b>${tg(fee())}</b><span class="pd">Не возвращается</span></div>
      <div class="pc acc"><span class="pl">Цена слова</span><b>${tg(WORD)}</b><span class="pd">Возвращается в случае выполнения заданий</span></div>
      <div class="total"><span>Итого</span><b>${tg(total())}</b></div></div></div>
+   <button type="button" class="btn ghost rules-b" onclick="showDoc('rules')">Правила прохождения челленджа</button>
    <label class="check"><input type="checkbox" id="f-agree-0" ${S.agree[0]?'checked':''}><span>Согласен(на) с <a href="#" onclick="event.preventDefault();showDoc('offer')">условиями</a>, <a href="#" onclick="event.preventDefault();showDoc('rules')">памяткой</a> и <a href="/privacy/" target="_blank" rel="noopener">обработкой персональных данных</a></span></label>`
    :`<p class="q">Как удобнее связаться, когда откроем места?</p>
    <div class="seg one small" data-group="via">${VIA.map(v=>`<button type="button" class="opt${S.via===v?' on':''}" data-v="${v}"><b>${v}</b></button>`).join('')}</div>
    <p class="note">Номер - тот, что указан(а) в начале: ${esc(fmtPhone(S.phone||''))}</p>
    <label class="check"><input type="checkbox" id="f-agree-0" ${S.agree[0]?'checked':''}><span>Согласен(на) на <a href="/privacy/" target="_blank" rel="noopener">обработку персональных данных</a></span></label>`}`;},
-  read:()=>{if(document.getElementById('f-mate'))S.mate=val('f-mate');S.agree=[document.getElementById('f-agree-0').checked,true];S.next=NEXT_OK;},
+  read:()=>{if(document.getElementById('f-mate-name')){S.mateName=val('f-mate-name');S.matePhone=val('f-mate-phone');}S.agree=[document.getElementById('f-agree-0').checked,true];S.next=NEXT_OK;},
   pick:(g,v)=>{if(g==='via')S.via=(S.via===v?'':v);if(g==='two')S.two=v==='1';},
-  check:()=>!isOpen()&&!S.via?'Выбери, где тебе написать: WhatsApp или Telegram.':isOpen()&&S.two&&S.mate.length<3?'Напиши, с кем заходишь.':S.agree[0]?'':'Отметь согласие - без него мы не сможем тебя записать.'},
+  check:()=>!isOpen()&&!S.via?'Выбери, где тебе написать: WhatsApp или Telegram.':isOpen()&&S.two&&mateErr()?mateErr():S.agree[0]?'':'Отметь согласие - без него мы не сможем тебя записать.'},
  {k:'sent',render:()=>S.wait?`<div class="sent"><h1>Ты в листе<br><em>ожидания</em></h1>
    <p class="lead">${firstName()?esc(firstName())+', к':'К'}ак только откроем следующий поток, куратор напишет тебе первым${S.via?' в '+esc(S.via):''}.</p>
    <p class="ask">Остались вопросы? <a href="${WA}" target="_blank" rel="noopener">Связаться с куратором</a></p>
@@ -359,7 +372,7 @@ const STEPS=[
    <a class="btn pay-k kaspi" href="https://pay.kaspi.kz/pay/aropqjkb" target="_blank" rel="noopener">Оплатить сразу</a>
    ${S.paid?`<p class="note">Если оплата не прошла, кнопка выше по-прежнему работает. Сумма - ${tg(total())}.</p>`:`<p class="note">Kaspi попросит ввести сумму: ${tg(total())}.${S.two?' Второй участник платит за себя через свою анкету.':''} После оплаты вернись сюда и нажми «Я оплатил(а)».</p><button type="button" class="btn ghost pay-k" data-act="paid">Я оплатил(а)</button>`}
    <ol class="next"><li>${isDec()?'1 января поздравим с Новым годом и добавим тебя в чат, начнутся задания':'Куратор добавит тебя в чат, и начнутся задания'}</li><li>До 10 января - тренировочный режим, цена слова не сгорает</li><li>11 января 2027 - старт</li></ol>
-   <a class="btn ghost pay-k" href="/chas/pravila/" target="_blank" rel="noopener">Правила прохождения челленджа</a>
+   <a class="btn ghost pay-k rules-b" href="/chas/pravila/" target="_blank" rel="noopener">Правила прохождения челленджа</a>
    <p class="ask">Остались вопросы? <a href="${WA}" target="_blank" rel="noopener">Связаться с куратором</a></p>
    ${SENDER?'':'<p class="note">Тестовый просмотр: в этой версии ответ никуда не отправлен.</p>'}</div>`}
 ];
@@ -375,7 +388,7 @@ function sendLead(){
 }
 /* Новые поля - в конце строки, чтобы старые колонки таблицы не съехали */
 function payload(){const r={src:srcOut(),name:S.name,phone:S.phone,insta:S.insta,sphere:(sph(S.sphere)||{}).name||'',a:S.a,b:S.b,why:S.why.concat(S.whyOwn?[S.whyOwn]:[]).join(', '),reward:S.reward,rhythm:S.rhythm,agree:S.agree.every(Boolean)?'Да':'Нет',
-  city:S.city,next:isOpen()?'💳 К оплате, 2 поток':WAITLIST,question:isOpen()?(S.two?'Вдвоём с: '+S.mate+'. ':'')+(S.wl&&!S.two?'Цена листа ожидания. ':'')+'Сумма '+total()+' ₸':'Связаться: '+(S.via||'WhatsApp'),offer:isOpen()&&S.agree[0]?'Да':'',pd:S.agree[1]?'Да':'Нет',ritual:S.ritual};
+  city:S.city,next:isOpen()?'💳 К оплате, 2 поток':WAITLIST,question:isOpen()?(S.two?'Вдвоём с: '+S.mateName+', '+S.matePhone+'. ':'')+(S.wl&&!S.two?'Цена листа ожидания. ':'')+'Сумма '+total()+' ₸':'Связаться: '+(S.via||'WhatsApp'),offer:isOpen()&&S.agree[0]?'Да':'',pd:S.agree[1]?'Да':'Нет',ritual:S.ritual};
   SPHERES.forEach(x=>{r['d_'+x.id]=S.delay[x.id]||'';r['ago_'+x.id]=S.ago[x.id]||'';});return r;}
 const main=document.getElementById('main'),next=document.getElementById('next'),back=document.getElementById('back'),bar=document.querySelector('.bar');
 function val(id){const e=document.getElementById(id);return e?e.value.trim():'';}
