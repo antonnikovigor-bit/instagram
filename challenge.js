@@ -15,7 +15,7 @@
   function buttons(t) { document.querySelectorAll('.js-chal-btn span').forEach((s) => { s.textContent = t; }); }
   function tick() {
     const t = now(), day = Math.floor((t - START) / DAY) + 1, jan = t >= PRICE_UP;
-    if (jan) { set('fee', '35&nbsp;000&nbsp;₸'); set('feeP', 'Набор закрывается 10&nbsp;января в&nbsp;21:00'); }
+    if (jan) { set('fee', '35&nbsp;000&nbsp;₸'); set('feeP', 'Набор закрывается 10&nbsp;января в&nbsp;21:00'); set('pair', 'по&nbsp;17&nbsp;500&nbsp;₸ с&nbsp;каждого'); }
     if (t < CLOSE) {
       if (jan) {
         set('heroCap', 'До&nbsp;конца набора');
@@ -26,7 +26,7 @@
       return true;
     }
     // набор закрыт: анкета в это время сама становится листом ожидания
-    $('heroCd').textContent = ''; $('doSteps').hidden = true;
+    $('heroCd').textContent = ''; $('doSteps').hidden = true; $('offers').hidden = true;
     buttons('В лист ожидания');
     set('heroLead', 'Набор в&nbsp;январский поток закрыт.');
     set('heroCap', day < 1 ? '<b>Старт 11&nbsp;января</b>' : day <= DAYS ? `Январский поток идёт: <b>день ${day}</b>` : '<b>Январский поток завершён</b>');
