@@ -28,84 +28,22 @@ input[type=text],input[type=tel],textarea{width:100%;box-sizing:border-box;backg
 textarea{min-height:84px}
 input:focus,textarea:focus,button:focus-visible,.opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .hints{display:flex;flex-wrap:wrap;gap:8px}
-.hint-label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .chip{background:transparent;color:var(--fg);border:1px dashed #5b678c;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;text-align:left}
 .chip:hover{border-color:var(--accent);color:var(--accent)}
 .chip.on{background:var(--accent);border:1px solid var(--accent);color:var(--on-accent)}
-.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.opt{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px;color:var(--fg);font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-width:0}
-.opt b{font-family:var(--display);font-size:22px;letter-spacing:.02em}
-.opt span{font-size:13px;color:var(--muted)}
-.opt.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-.opt.on b{color:var(--accent)}
-.seg.one{grid-template-columns:1fr}
-.seg.small .opt{padding:10px 12px;font-size:14px}
-.warn{border-left:3px solid var(--accent);padding:10px 14px;background:var(--surface);font-size:14px;margin:0}
 .check{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px;cursor:pointer;font-weight:400;font-size:15px}
 .check input{width:20px;height:20px;accent-color:var(--accent);flex:none;margin-top:2px}
 .check a{color:var(--accent)}
-.price{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.price div{background:var(--surface);border-radius:6px;padding:14px;display:flex;flex-direction:column}
-.price b{font-family:var(--display);font-size:30px;font-variant-numeric:tabular-nums}
-.price .acc b{color:var(--accent)}
-.price span{font-size:13px;color:var(--muted)}
 .error{color:var(--err);font-size:14px;font-weight:600;margin:0}
 .error:empty{display:none}
 .bar{flex-wrap:wrap}.bar .error{flex-basis:100%;background:var(--surface);border-left:3px solid var(--err);padding:10px 12px;border-radius:4px}
 .bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding-block:14px calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:10px}
 .btn{flex:1;font:inherit;font-weight:700;font-size:16px;border-radius:6px;padding:16px;cursor:pointer;border:1px solid var(--cta);background:var(--cta);color:#0E1A12}
 .btn.ghost{flex:0 0 auto;background:transparent;color:var(--fg);border-color:var(--line)}
-.contract{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:12px}
-.contract p{margin:0}
-.contract .big{font-family:var(--display);font-size:22px;line-height:1.25;text-transform:uppercase}
-.row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;font-size:14px;border-top:1px solid var(--line);padding-top:10px}
-.row span:first-child{color:var(--muted)}
-ol.next,ul.list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 .note{font-size:12px;color:var(--muted);margin:0} .ask{font-size:14px;color:var(--muted);margin:14px 0 0} .ask a{color:var(--cta);font-weight:700}
 .sent{display:flex;flex-direction:column;gap:16px} .pay-k{display:block;text-align:center;text-decoration:none;flex:0 0 auto} .sum{display:flex;flex-direction:column;gap:2px} .sum b{font-family:var(--display);font-size:44px;line-height:1.1;font-variant-numeric:tabular-nums} .sum span{font-size:14px;color:var(--muted)} .btn.kaspi{background:#E3001B;border-color:#E3001B;color:#fff}
-.from{font-size:13px;color:var(--muted)}
 .btn:not(.ghost):not(.kaspi){background:linear-gradient(100deg,#ff8a45,#ffc56b);border-color:transparent;color:#1a0d06}
 .btn[disabled]{opacity:.6;cursor:wait}
-/* «Своё» - главный путь ответа: крупно, в рамке акцента, всегда первым. Подсказки - ниже и тише. */
-.own{display:flex;flex-direction:column;gap:8px;border:2px solid var(--accent);border-radius:8px;padding:12px;background:rgba(255,197,107,.09)}
-.own label{font-family:var(--display);font-size:20px;text-transform:uppercase;color:var(--accent);letter-spacing:.02em}
-.own .sub{font-family:var(--body);text-transform:none;font-size:13px;color:var(--muted);letter-spacing:0}
-.own input,.own textarea{font-size:18px;padding:16px;border-color:var(--accent);background:var(--bg)}
-.or{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);margin:2px 0 0}
-.sphere{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:10px}
-.sphere-name{font-family:var(--display);font-size:22px;text-transform:uppercase;letter-spacing:.02em}
-.sphere p.sub{margin:0}
-.own-in{border:2px solid var(--accent)!important;background:rgba(255,197,107,.09)!important}
-.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
-.howto{display:flex;flex-direction:column;gap:6px;background:var(--surface);border-left:3px solid var(--accent);border-radius:4px;padding:12px 14px;font-size:15px}
-.howto b{color:var(--accent)}
-/* Экран условий */
-.terms{display:flex;flex-direction:column;gap:10px}
-.rh{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:baseline;background:var(--surface);border-radius:6px;padding:12px 14px}
-.rh b{font-family:var(--display);font-size:22px;color:var(--accent)}
-.rh span{font-size:14px}
-details{background:var(--surface);border-radius:6px;padding:12px 14px}
-details summary{cursor:pointer;font-weight:700;font-size:15px}
-details p{margin:8px 0 0;font-size:14px;color:var(--muted)}
-/* Две оплаты раздельно: участие (не возвращается) и цена слова (возвращается) */
-.pay{display:flex;flex-direction:column;gap:8px}
-.pc{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline}
-.pc .pl{font-weight:700;font-size:15px}
-.pc b{font-family:var(--display);font-size:28px;font-variant-numeric:tabular-nums;grid-row:span 2;align-self:center}
-.pc .pd{font-size:13px;color:var(--muted)}
-.pc.acc{border-color:var(--accent)}
-.pc.acc b,.pc.acc .pl{color:var(--accent)}
-.pay .total{display:flex;justify-content:space-between;align-items:baseline;padding:4px 16px 0;font-weight:700}
-.pay .total b{font-family:var(--display);font-size:24px}
-.daily{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px dashed var(--accent);border-radius:8px;padding:12px 14px;font-size:15px}
-.daily h3{font-size:17px;color:var(--accent)}
-.daily ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
-.daily .exm{color:var(--muted);font-size:14px;margin:4px 0 0}
-.goodgoal{display:flex;flex-direction:column;gap:6px;background:var(--surface);border-left:3px solid var(--accent);border-radius:4px;padding:12px 14px;font-size:15px}
-.goodgoal h3{font-size:17px}
-.goodgoal ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:2px}
-.goodgoal .gb{display:grid;grid-template-columns:24px minmax(0,1fr);gap:4px 8px;font-size:14px;margin-top:4px}
-.goodgoal .no{color:var(--err)}.goodgoal .yes{color:#3FB86B}
 @media (prefers-reduced-motion:reduce){.rail i{transition:none}}
 .doc-ov{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
 .doc-ov .doc-bar{position:sticky;top:0;display:flex;justify-content:flex-end;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -146,6 +84,54 @@ body{overflow-x:clip}
 .doc-ov .card h2{margin:0 0 10px;text-transform:uppercase}.doc-ov a{color:var(--accent)}
 .rules-b{box-sizing:border-box;display:block;width:100%;border-color:var(--accent)!important;color:var(--accent)!important;text-align:center;text-decoration:none}
 @media (prefers-reduced-motion:reduce){.th,.sh,.hop{animation:none}.ng-ride .mv,.rail i{transition:none}}
+/* Лёгкая анкета: карточки, цены, ритмы */
+.ng-bg::before{content:"";position:absolute;inset:0 0 auto;height:70vh;background:url(../video/ny-sparkler.jpg) 60% 30%/cover;opacity:0;transition:opacity .8s;-webkit-mask-image:linear-gradient(#000 20%,transparent);mask-image:linear-gradient(#000 20%,transparent)}
+body[data-k=intro] .ng-bg::before{opacity:.42}body[data-k=sent] .ng-bg::before{opacity:.26}
+@media (max-width:699px){.bar{margin-top:auto}}
+main{gap:18px;padding-block:22px 18px}
+main.in>*{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+main.in>:nth-child(2){animation-delay:.05s}main.in>:nth-child(3){animation-delay:.1s}main.in>:nth-child(4){animation-delay:.15s}main.in>:nth-child(n+5){animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+h1{font-size:clamp(46px,13vw,76px);line-height:1}h2{font-size:clamp(34px,9.4vw,50px);line-height:1.04}
+.lead{color:var(--fg);font-size:17px}
+input[type=text],input[type=tel]{border-radius:14px;padding:16px;font-size:18px;background:rgba(20,28,51,.86)}
+.chip{border:1px solid #3a4670;background:rgba(20,28,51,.7);padding:10px 15px;font-size:15px}
+.btn{border-radius:16px;font-size:17px;padding:18px 16px}.check{border-radius:14px;background:rgba(20,28,51,.86)}
+.note a,.ask a{color:var(--accent)}.ask{margin:0;display:flex;flex-wrap:wrap;gap:8px 22px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{position:relative;aspect-ratio:3/4;max-height:240px;width:100%;border:2px solid transparent;border-radius:18px;padding:12px 9px;display:flex;align-items:flex-end;color:#fff;font:inherit;text-align:left;cursor:pointer;background-size:cover;overflow:hidden;transition:border-color .2s,filter .2s}
+.tile::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 25%,rgba(6,9,20,.9))}
+.tile b{position:relative;font:700 clamp(12px,3.55vw,20px)/1.25 var(--display);text-transform:uppercase}
+.t-biz{background-image:url(../video/hero-dawn.jpg);background-position:30% 50%}.t-health{background-image:url(../video/morning-run.jpg);background-position:72% 50%}.t-mind{background-image:url(../video/morning-meditation.jpg);background-position:56% 50%}
+.tile.on{border-color:var(--accent)}.tile.on b{color:var(--accent)}.tiles:has(.on) .tile:not(.on){filter:brightness(.6)}
+.rts{display:grid;gap:10px}
+.rt{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:center;min-height:82px;border:2px solid transparent;border-radius:18px;padding:12px 18px;color:#fff;font:inherit;text-align:left;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.rt{background-origin:border-box!important;background-clip:border-box!important}.rt b{font:700 36px/1 var(--display);white-space:nowrap}.rt span{font-size:15px;line-height:1.4}
+.r5{background:radial-gradient(80px 40px at 88% 118%,#ff9a5a,transparent),linear-gradient(100deg,#101a45,#2a2a66)}
+.r6{background:radial-gradient(130px 70px at 88% 112%,#ffb066,transparent),linear-gradient(100deg,#2a2559,#7a3a63)}
+.r2{background:linear-gradient(100deg,#1a2355 0 38%,#6e3560 62%,#b8583f)}
+.rm{background:radial-gradient(120px 90px at 92% 20%,#ffd98a,transparent),linear-gradient(100deg,#6b3a5c,#c0603a)}
+.rt.on{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,197,107,.22)}.rt.on b{color:var(--accent)}
+.r52{display:flex;align-items:center;gap:8px;padding:2px 4px 6px 18px;font-size:15px}.r52 span{flex:1}
+.r52 button{min-width:76px;padding:12px;border-radius:12px;border:1px solid #3a4670;background:rgba(20,28,51,.9);color:#fff;font:700 18px/1 var(--display);cursor:pointer}.r52 button.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.prs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pr{border:2px solid rgba(255,255,255,.1);border-radius:18px;padding:14px;background:rgba(20,28,51,.86);color:#fff;font:inherit;text-align:left;display:flex;flex-direction:column;gap:4px}
+button.pr{cursor:pointer}.pr b{font:700 clamp(25px,7.4vw,36px)/1.1 var(--display);white-space:nowrap;font-variant-numeric:tabular-nums}.pr span{font-size:13px;line-height:1.4;color:var(--muted)}
+.pr .pr-n{font-size:15px;font-weight:700;color:#fff}.pr-n i{font-style:normal;background:var(--accent);color:var(--on-accent);border-radius:7px;padding:1px 7px;margin-left:4px}
+.pr.on{border-color:var(--accent);background:rgba(255,197,107,.13)}.pr.on b{color:var(--accent)}.via .pr b{font-size:20px}
+.incl{margin:-6px 0 0;font-size:14px;color:var(--muted)}.incl b{color:var(--fg)}
+.when{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:2px solid var(--accent)}
+.when>div{position:relative;padding-top:12px}.when>div::before{content:"";position:absolute;left:0;top:-7px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.when b{display:block;font:700 19px/1.2 var(--display);text-transform:uppercase;white-space:nowrap}.when span{font-size:13px;line-height:1.35;display:block;color:var(--muted)}
+.trial{display:flex;gap:12px;align-items:center;border-radius:16px;padding:12px 16px;background:rgba(74,190,130,.14)}
+.trial svg{flex:none;width:30px;height:30px;fill:none;stroke:#7fe0ab;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.trial p{margin:0;font-size:14px;line-height:1.45}.trial b{font-size:15px}
+.vow{border-radius:20px;padding:20px;background:linear-gradient(120deg,#2a2559,#7a3a63 60%,#c0603a);display:flex;flex-wrap:wrap;gap:8px}
+.vow p{margin:0 0 6px;flex-basis:100%;font:700 24px/1.25 var(--display)}.vow em{font-style:normal;color:var(--accent)}.vow span{background:rgba(9,13,26,.45);border-radius:999px;padding:5px 12px;font-size:14px}
+.bill{border-radius:16px;background:rgba(20,28,51,.86);padding:4px 16px}.bill div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0}.bill div+div{border-top:1px solid var(--line)}
+.bill b{font:700 22px/1.2 var(--display);white-space:nowrap}.bill small{display:block;font-size:13px;color:var(--muted)}
+.sum b{font-size:58px!important;color:var(--accent)}
+@media (max-width:350px){.rt{grid-template-columns:92px minmax(0,1fr);padding:10px 14px}.rt b{font-size:30px}.when b{font-size:16px}}
+@media (prefers-reduced-motion:reduce){main.in>*{animation:none}}
 </style>
 <div class="ng-bg" aria-hidden="true"></div><canvas id="ngSky" aria-hidden="true"></canvas>
 <div class="wrap">
@@ -171,24 +157,24 @@ const DOCS={offer:"<h1>Условия участия (оферта)</h1><p>За�
 function showDoc(k){const d=document.createElement('div');d.className='doc-ov';d.innerHTML='<div class="ng-bg" aria-hidden="true"></div><div class="doc-bar"><button type="button" class="btn ghost">Закрыть</button></div><div class="doc-in">'+DOCS[k]+'</div>';const box=d.querySelector('.doc-in');let c=null;[...box.children].forEach(e=>{if(e.tagName==='H2'){c=document.createElement('section');c.className='card';e.before(c);}if(c)c.append(e);});d.querySelector('button').onclick=()=>d.remove();document.body.appendChild(d);}
 const SPHERES=[
  /* hints: [что откладываю, [цель на месяц - с цифрой], [ежедневный час - что делаю каждый день]] */
- {id:'biz',bad:'Развивать бизнес',good:'Каждое утро час на продукт и 10 показов клиентам',daily:["<b>Выбери одно дело</b>, которое двигает работу вперёд, но всё время откладывается.", "<b>Каждое утро - час только на него.</b> Без почты, звонков и текучки.", "<b>Большое дело дели на шаги:</b> один шаг - один день."],ex:'Пример: «Личный бренд» - каждое утро час: пишешь или снимаешь 1 публикацию.',name:'Бизнес / Работа',ask:'То, что давно хочешь сделать, но всё время откладываешь на потом',ph:'Например: блог',
-  rule:'Каждый день - час на одно дело, которое двигает тебя вперёд. Без почты, звонков и текучки.',hints:[
+ {id:'biz',name:'Бизнес / Работа',
+  hints:[
   ['Личный бренд',['30 публикаций за 1 месяц', '12 рилс за 1 месяц', 'Блог запущен: 20 постов'],['Каждое утро час: пишу или снимаю 1 публикацию', 'Каждое утро час: сценарий и съёмка рилс', 'Каждое утро час на контент-план и пост']],
   ['Стратегия',['Стратегия 2027 на одной странице', 'Цели и план на 2027 по месяцам', '1 месяц каждое утро по часу над стратегией'],['Каждое утро час на один вопрос стратегии', 'Каждое утро час: цифры, цели, план', 'Каждое утро час: пишу одну страницу стратегии']],
   ['Делегирование',['10 процессов описаны и переданы', '5 задач ушли с меня навсегда', 'Регламенты для 3 ключевых процессов'],['Каждое утро час: описываю один процесс', 'Каждое утро час: передаю одну задачу и проверяю', 'Каждое утро час на регламент']],
   ['Свой продукт',['10 показов клиентам и первые продажи', 'Прототип готов и показан 5 клиентам', '1 месяц каждое утро по часу на продукт'],['Каждое утро час на продукт: один шаг в день', 'Каждое утро час: звонок или встреча с клиентом', 'Каждое утро час: делаю прототип']],
   ['Финансы',['1 месяц каждый день веду учёт', 'Бюджет на 2027 готов', 'Учёт доходов и расходов за 3 месяца'],['Каждое утро час на финансы: учёт, план, анализ', 'Каждое утро час: разбираю один раздел финансов', 'Каждое утро учёт и план на день']],
   ['Публичные выступления',['4 записанных выступления', '1 выступление перед живой аудиторией', '1 месяц каждое утро практикую речь'],['Каждое утро час: готовлю и записываю короткое выступление', 'Каждое утро час: тренирую речь и голос', 'Каждое утро час: пишу и репетирую текст']]]},
- {id:'health',bad:'Бегать',good:'12 пробежек за 1 месяц, в остальные дни - растяжка',daily:["<b>Можно каждый день</b> (растяжка, зарядка, йога, прогулка) - просто делай час.", "<b>Тренировка 2-3 раза в неделю</b> (бег, зал, секция) - в остальные дни час дома: растяжка и упражнения, которые даст тренер.", "<b>Нужен тренер, а его нет</b> - первая неделя: найти секцию или онлайн-программу."],ex:'Пример: «Сальто» - секция 2 раза в неделю, а в остальные дни утром час дома: растяжка, кувырки, прыжки по заданию тренера.',name:'Здоровье / Спорт',ask:'Тело, сон, питание',ph:'Например: бег',
-  rule:'Каждый день - час на тело. Тренировка 2-3 раза в неделю - в остальные дни растяжка или упражнения дома.',hints:[
+ {id:'health',name:'Здоровье / Спорт',
+  hints:[
   ['Бег',['12 пробежек за 1 месяц', '5 км без остановки', '50 км за месяц'],['Пробежка 3 раза в неделю, в остальные дни - СБУ и растяжка', 'Каждое утро пробежка 30-40 минут', 'Бег через день, в остальные дни - сила и растяжка']],
   ['Зал',['12 тренировок за 1 месяц', '16 тренировок за 1 месяц', 'Плюс 10 кг в жиме'],['Зал 3 раза в неделю, в остальные дни - мобильность и растяжка', 'Зал 4 раза в неделю, в остальные дни - прогулка', 'Каждое утро тренировка дома или в зале']],
   ['Сальто',['1 месяц каждый день: тренировки и подводящие', '1 сальто вперёд на батуте за 1 месяц', '12 тренировок с тренером'],['Тренировка 2-3 раза в неделю, в остальные дни - подводящие упражнения дома', 'Каждое утро час: акробатика по видео', 'Каждое утро растяжка и прыжки']],
   ['Растяжка',['1 месяц каждое утро растяжка', 'Достаю ладонями пол за 1 месяц', 'Шпагат ближе на 10 см'],['Каждое утро 40 минут растяжки', 'Каждое утро йога 45 минут', 'Каждое утро час: растяжка и мобильность']],
   ['Плавание',['12 тренировок в бассейне за 1 месяц', '1 км без остановки', 'Плаваю кролем 200 метров'],['Бассейн 3 раза в неделю, в остальные дни - дыхание и ОФП', 'Каждое утро бассейн 45 минут', 'Тренер 2 раза в неделю, в остальные дни - ОФП']],
   ['Здоровая еда',['1 месяц каждый день готовлю сам(а)', '1 месяц без фастфуда', '4 меню на неделю, по воскресеньям'],['Каждое утро готовлю еду на день', 'Каждое утро завтрак и обед с собой', 'Каждое утро час: готовлю и планирую еду']]]},
- {id:'mind',bad:'Больше читать',good:'Читаю 1 месяц каждый день по 30 страниц',daily:["<b>Почти всё здесь можно каждый день:</b> чтение, медитация, язык, инструмент, дневник.", "<b>Задай простую меру на день:</b> 30 страниц, 1 урок, 20 минут.", "<b>Хочешь учиться у преподавателя</b> - первая неделя на поиск курса, дальше каждый день практика между занятиями."],ex:'Пример: «Научиться рисовать» - каждое утро 1 видеоурок и 1 рисунок. Хочешь учиться у преподавателя - первая неделя уходит на поиск курса.',name:'Духовность / Саморазвитие',ask:'Чему давно хочешь научиться или к чему вернуться - книги, язык, хобби',ph:'Например: чтение',
-  rule:'Каждый день - час практики. Цель - в цифрах: страницы, уроки, минуты.',hints:[
+ {id:'mind',name:'Духовность / Саморазвитие',
+  hints:[
   ['Медитация',['Медитация 1 месяц каждый день', '30 медитаций по 20 минут', '600 минут медитации за месяц'],['Каждое утро 20 минут медитации + дневник', 'Каждое утро 30 минут медитации + прогулка', 'Каждое утро час: медитация и дыхание']],
   ['Чтение',['1 месяц каждый день по 30 страниц', '2 книги за 1 месяц', '900 страниц за месяц'],['Каждое утро 30 страниц', 'Каждое утро час чтения', 'Каждое утро чтение + 3 мысли в заметки']],
   ['Английский',['30 уроков, каждый день', '300 новых слов', '10 разговорных занятий'],['Каждое утро час английского', 'Каждое утро урок + 10 новых слов', 'Каждое утро 30 минут урок + 30 минут подкаст']],
@@ -197,11 +183,7 @@ const SPHERES=[
   ['Новый навык',['30 уроков за 1 месяц', '30 часов практики', '1 готовая работа по новому навыку'],['Каждое утро 1 урок и практика', 'Каждое утро час практики', 'Каждое утро видеоурок + задание']],
   ['Порядок дома',['1 месяц каждый день по часу на дом', '10 зон дома в порядке', 'Каждое утро дома чисто к 8:00'],['Каждое утро час на одну зону дома', 'Каждое утро 30 минут уборки и 30 минут разбор вещей', 'Каждое утро час: одна зона, одна полка']]]}
 ];
-const AGO=['До месяца','1-3 месяца','3-12 месяцев','Больше года'];
-const WHY=['Нет времени','Нет сил вечером','Срочное съедает важное','Не знаю, с чего начать','Некому спросить с меня','Страшно, что не получится'];
-const REWARD=['Новые кроссовки','Ужин в любимом ресторане','Выходной только для себя','Поездка на выходные','Вещь, которую давно хотел(а)'];
-const A_PH={biz:'Например: давно хочу, но не начинал(а)',health:'Например: тренируюсь раз в месяц',mind:'Например: начинал(а) и бросил(а)'};
-const RHYTHM=[{id:'5AM',t:'05:10',d:'«Проснулся(ась)» до 05:10, задание дня до 05:30'},{id:'6AM',t:'06:10',d:'«Проснулся(ась)» до 06:10, задание дня до 06:30'},{id:'5/2',t:'будни и выходные',d:'Будни: подъём в 5 или 6 утра на выбор. Выходные: час в любое время, отчёт до 21:00'},{id:'MY AM',t:'своё время',d:'Встаёшь когда удобно, задание дня до 20:59'}];
+const RHYTHM=[{id:'5AM',c:'r5',d:'Подъём до 5:10,<br>отчёт до 5:30'},{id:'6AM',c:'r6',d:'Подъём до 6:10,<br>отчёт до 6:30'},{id:'5/2',c:'r2',d:'Будни в 5 или 6 утра,<br>выходные до 21:00'},{id:'MY AM',c:'rm',d:'Встаёшь, когда удобно,<br>отчёт до 21:00'}];
 const VIA=['WhatsApp','Telegram'];
 const WAITLIST='⏳ Лист ожидания, 3 поток';
 /* Поток 2: 11 января - 9 февраля 2027. Время - Алматы. Цена меняется сама 1 января, после 10 января 21:00 анкета сама становится листом ожидания.
@@ -212,7 +194,7 @@ const isOpen=()=>Date.now()<CLOSE,isDec=()=>Date.now()<PRICE_UP;
 const feeFor=(two,dec)=>two?(dec?15000:17500):S.wl?25000:dec?30000:35000;
 const fee=()=>feeFor(S.two,isDec()),total=()=>fee()+WORD;
 const laterNote=two=>isDec()&&(two||!S.wl)?'до 31 декабря, с 1 января '+tg(feeFor(two,false)+WORD):'';
-const tg=n=>String(n).replace(/\B(?=(\d{3})+$)/g,' ')+'\u00a0₸';
+const tg=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'\u00a0')+'\u00a0₸';
 Object.defineProperty(window,'CHAS_TOTAL',{get:()=>total()});
 const CITIES=['Алматы','Астана','Шымкент','Караганда'];
 const NEXT_OK='Всё понятно - пришлите реквизиты',NEXT_Q='Есть вопросы - свяжитесь со мной';
@@ -244,20 +226,7 @@ const low=s=>String(s||'').toLowerCase().replace(/ё/g,'е').trim();
 const digits=v=>String(v||'').replace(/\D/g,'');
 const mateErr=()=>!/\p{L}{2,}/u.test(S.mateName)?'Напиши имя того, с кем заходишь.':phoneErr(S.matePhone,'Номер второго человека')||(digits(S.matePhone)===digits(S.phone)?'Это твой номер. Впиши номер того, с кем заходишь.':'');
 const firstName=()=>{const f=String(S.name||'').trim().split(/\s+/)[0]||'';return /\p{L}{2,}/u.test(f)?f:'';};
-/* Своё поле: всегда первым и крупно; под ним - разделитель и подсказки */
-const ownBox=(id,value,ph,sub,area)=>`<div class="own"><label for="${id}">✍️ Напиши своё${sub?` <span class="sub">${sub}</span>`:''}</label>${area?`<textarea id="${id}" placeholder="${esc(ph)}">${esc(value)}</textarea>`:`<input id="${id}" type="text" value="${esc(value)}" placeholder="${esc(ph)}">`}</div>`;
-const orPick='<p class="or">не придумал(а) своё? выбери подсказку</p>';
 const fillChips=(target,list)=>`<div class="hints">${list.map(v=>`<button type="button" class="chip" data-fill="${target}" data-v="${esc(v)}">${esc(v)}</button>`).join('')}</div>`;
-/* Как превратить желание в ежедневный час - одинаково для всех сфер, пример - свой у каждой */
-const dailyHelp=s=>`<div class="daily"><h3>${s.id==='family'?'Утро - для тебя, вечер - для семьи':'Как делать это каждый день по часу?'}</h3><ol>${s.daily.map(x=>`<li>${x}</li>`).join('')}</ol>
- <p class="exm">${esc(s.ex)}</p></div>`;
-/* Хорошая цель на месяц: посчитать, успеть за месяц, вести к ней ежедневным часом */
-const goodGoal=s=>`<div class="goodgoal"><h3>Хорошая цель на месяц</h3><ol>
- <li>Её можно <b>посчитать</b>: сколько раз, страниц, свиданий, тренировок.</li>
- <li>Её реально сделать <b>за месяц</b>, а не за год.</li>
- <li>К ней ведёт <b>ежедневный час</b>.</li></ol>
- <div class="gb"><span class="no">✗</span><span>«${esc(s.bad)}» - не посчитать, не проверить</span><span class="yes">✓</span><span>«${esc(s.good)}»</span></div></div>`;
-const HOWTO='<div class="howto"><span>Напиши своими словами или нажми подсказку. Можно в одной сфере или в нескольких.</span></div>';
 function findHit(){
   const s=sph(S.sphere);if(!s)return null;
   const t=low(S.delay[s.id]);if(!t)return null;
@@ -267,113 +236,82 @@ function findHit(){
     ||H.find(h=>low(h[0]).split(' ').filter(w=>w.length>4).some(w=>new RegExp('(^|[^а-яё])'+w.slice(0,Math.min(6,w.length-1))).test(t)))
     ||null;
 }
-const A_HINT={'Личный бренд':'страница есть, публикую редко','Стратегия':'стратегии нет, работаю задачами дня','Делегирование':'всё делаю сам(а)','Свой продукт':'идея есть, клиентов пока нет','Финансы':'учёта нет, не знаю, куда уходят деньги','Публичные выступления':'выступлений не было, волнуюсь','Бег':'не бегаю или бегаю раз в месяц','Зал':'в зале не был(а) полгода','Сальто':'никогда не делал(а) сальто','Растяжка':'не достаю руками до пола','Плавание':'плаваю брассом, 50 метров','Здоровая еда':'ем на ходу, часто фастфуд','Медитация':'пробовал(а), но бросил(а)','Чтение':'1-2 книги в год','Английский':'базовый, говорить не могу','Гитара':'гитара есть, играть не умею','Дневник':'пишу от случая к случаю','Новый навык':'хочу научиться, ещё не начал(а)','Порядок дома':'дома завалы, руки не доходят'};
 function goalExamples(){
   const s=sph(S.sphere);if(!s)return[];const h=findHit();
   return h?h[1].slice():['1 месяц каждый день по часу','20 часов практики за 1 месяц','4 готовых результата за месяц'];
 }
-function ritualExamples(){
-  const s=sph(S.sphere);if(!s)return[];
-  const t=low(S.delay[s.id]);
-  const hit=s.hints.find(h=>{const k=low(h[0]);return t&&(t.includes(k)||(t.length>3&&k.includes(t))||k.split(' ').filter(w=>w.length>4).some(w=>t.includes(w.slice(0,-1))));});
-  const out=hit?hit[2].slice():[];
-  s.hints.forEach(h=>{if(out.length<3&&!out.includes(h[2][0]))out.push(h[2][0]);});
-  return out.slice(0,3);
-}
 const WA='https://wa.me/77015274257?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D1%83%20%D0%BC%D0%B5%D0%BD%D1%8F%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D0%BE%20%D1%87%D0%B5%D0%BB%D0%BB%D0%B5%D0%BD%D0%B4%D0%B6%D1%83%20%C2%AB%D0%A7%D0%B0%D1%81%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B5%D0%B1%D1%8F%C2%BB';
+/* Подсветить подсказку, совпавшую с полем; под «что откладывал» - свои примеры цели */
+const syncChips=()=>document.querySelectorAll('.chip[data-fill]').forEach(c=>c.classList.toggle('on',c.dataset.v===val(c.dataset.fill)));
+function syncGoal(){const box=document.getElementById('goalBox');if(!box)return;const ex=goalExamples();box.hidden=!S.delay[S.sphere];
+  document.getElementById('goalChips').innerHTML=fillChips('f-b',ex);document.getElementById('f-b').placeholder='Например: '+ex[0];syncChips();}
+const setDelay=v=>{const was=goalExamples();S.delay[S.sphere]=v;if(was.includes(S.b)&&!goalExamples().includes(S.b))S.b='';};
+const priceCards=pick=>[false,true].map(w=>{const on=pick&&S.two===w,t=pick?'button':'div';return `<${t}${pick?' type="button"':''} class="pr${on?' on':''}" data-v="${w?1:0}"><span class="pr-n">${w?'Вдвоём <i>1+1</i>':'Один'}</span><b>${tg(feeFor(w,isDec())+WORD)}</b><span>${w?'с каждого'+(isDec()?',<br>':''):S.wl?'цена листа ожидания':''}${isDec()&&(w||!S.wl)?'с 1 января '+tg(feeFor(w,false)+WORD):''}</span></${t}>`;}).join('');
+const TRIAL='<div class="trial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.600-3 8.300-7 10-4-1.700-7-5.400-7-10V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg><p><b>Пробный период до 10 января</b><br>Не понравится - вернём деньги в полном объёме</p></div>';
 const STEPS=[
- /* Экран условий: человек из директа просил условия - показываем их до любых вопросов */
+ /* Условия на одном экране: когда, сколько стоит, чем рискуешь */
  {k:'intro',render:()=>`<h1>1 месяц.<br><em>Час себе</em></h1>
-   <p class="lead">Каждый день час на свою цель.</p>
-   <div class="terms"><h3>Что ты получаешь</h3>
-   <ul class="list"><li><b>Задание каждое утро</b></li><li><b>Команда своего ритма и бадди</b> - не даёт соскочить</li><li><b>Куратор</b> - отвечает на вопросы, помогает</li></ul></div>
-   ${isOpen()?`<div class="terms"><h3>Январский поток</h3>
-   <ul class="list">${isDec()?'<li><b>1 января добавим тебя в чат.</b> С этого дня идут задания</li>':'<li><b>Зайти можно уже сейчас.</b> Задания приходят сразу</li>'}<li><b>До 10 января - пробный период.</b> Не понравится - вернём деньги в полном объёме</li><li><b>11 января - 9 февраля - челлендж</b></li><li><b>Вход закрывается 10 января в 21:00</b></li></ul></div>`
-   :`<div class="terms"><h3>Следующий поток</h3>
-   <ul class="list"><li><b>Январский набор закрыт</b></li><li><b>Сейчас - лист ожидания.</b> Без оплаты, ни к чему не обязывает</li></ul></div>`}
-   <div class="terms"><h3>Частые вопросы</h3>
-   <details><summary>Что если я улетаю или меняю часовой пояс?</summary><p>Предупреди куратора за сутки - переведём время. В самолёте - пришли скрин с временем.</p></details>
-   <details><summary>Что если заболею?</summary><p>Простуда - не повод выйти. Скорая или больница - напиши куратору.</p></details>
-   <details><summary>Я не в Алматы - можно?</summary><p>Да, всё онлайн, время по твоему городу.</p></details>
-   <p class="ask">Остались вопросы? <a href="${WA}" target="_blank" rel="noopener">Связаться с куратором</a></p>
-</div>
-   <p class="note">${SHORT?'Часть ответов подставим из опроса.':isOpen()?'Дальше - 4 коротких шага.':'4 коротких шага - и ты в листе ожидания.'}</p>`},
- /* Экран 2: только имя и WhatsApp. После «Дальше» контакт сразу уходит в таблицу - даже если человек не дойдёт до конца */
- {k:'contacts',render:()=>`<h2>Как с тобой <em>связаться?</em></h2>
-   <div class="field"><label for="f-name">Имя и фамилия</label><input id="f-name" type="text" autocomplete="name" value="${esc(S.name)}" placeholder="Имя Фамилия"></div>
-   <div class="field"><label for="f-phone">WhatsApp <span class="sub">- сюда напишет куратор</span></label><input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" value="${esc(fmtPhone(S.phone||'+7'))}" placeholder="+7 701 000 00 00" oninput="this.value=fmtPhone(this.value)"></div>
-   <p class="note">Нажимая «Дальше», соглашаешься на обработку данных.</p>`,
+   <p class="lead">Каждый день час на свою цель.<br>В команде единомышленников.</p>
+   ${isOpen()?`<div class="when">
+     <div><b>${isDec()?'1 января':'Сейчас'}</b><span>${isDec()?'Добавим тебя в чат':'После оплаты добавим в чат'}</span></div>
+     <div><b>11 января</b><span>Старт</span></div>
+     <div><b>9 февраля</b><span>Финиш</span></div></div>
+   <div class="prs">${priceCards(false)}</div>
+   <p class="incl"><b>${tg(WORD)} из них - цена слова.</b> Вернётся, если задания выполнены</p>
+   ${TRIAL}`
+   :`<p class="lead"><b>Январский набор закрыт.</b><br>Запишись в лист ожидания: без оплаты, ни к чему не обязывает.</p>`}
+   <p class="ask"><a href="${WA}" target="_blank" rel="noopener">Спросить куратора</a></p>`},
+ /* Только имя и WhatsApp. После «Дальше» контакт сразу уходит в таблицу - даже если человек не дойдёт до конца */
+ {k:'contacts',render:()=>`<h2>Давай <em>знакомиться</em></h2>
+   <div class="field"><label for="f-name">Имя и фамилия</label><input id="f-name" type="text" autocomplete="name" enterkeyhint="next" value="${esc(S.name)}" placeholder="Имя Фамилия"></div>
+   <div class="field"><label for="f-phone">WhatsApp</label><input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" value="${esc(fmtPhone(S.phone||'+7'))}" placeholder="+7 701 000 00 00" oninput="this.value=fmtPhone(this.value)"></div>
+   <p class="note">Нажимая «Дальше», соглашаешься на <a href="/privacy/" target="_blank" rel="noopener">обработку данных</a>.</p>`,
   read:()=>{S.name=val('f-name');S.phone=val('f-phone');},
   check:()=>!firstName()?'Напиши имя - хотя бы две буквы.':phoneErr(S.phone,'Номер WhatsApp'),
   leave:()=>sendLead()},
- /* Экран 3: сфера, одно поле «что откладываешь», ритм и город. Точка А и Б - на следующем экране */
- {k:'focus',render:()=>{const s=sph(S.sphere);return `<h2>Твой <em>месяц</em></h2>
-   <p class="q">Сфера</p>
-   <div class="seg one small" data-group="sphere">${SPHERES.map(x=>`<button type="button" class="opt${S.sphere===x.id?' on':''}" data-v="${x.id}"><b>${x.name}</b></button>`).join('')}</div>
-   ${s?`<p class="q">Что давно хочешь, но откладываешь?</p>
-   <input id="f-delay" class="own-in" type="text" value="${esc(S.delay[s.id]||'')}" placeholder="${esc(s.ph)}">${fillChips('f-delay',s.hints.map(h=>h[0]))}`:''}
-   <p class="q">Ритм <span class="sub">- менять нельзя</span></p>
-   <div class="seg one small" data-group="rhythm">${RHYTHM.map(r=>`<button type="button" class="opt${S.rhythm===r.id?' on':''}" data-v="${r.id}"><b>${r.id} · ${r.t}</b><span>${r.d}</span></button>`).join('')}</div>
-   ${S.rhythm==='5/2'?`<p class="q">Во сколько встаёшь в будни?</p>
-   <div class="seg small" data-group="r52">${RHYTHM.slice(0,2).map(r=>`<button type="button" class="opt${S.r52===r.id?' on':''}" data-v="${r.id}"><b>${r.id}</b><span>${r.d}</span></button>`).join('')}</div>`:''}
-   <div class="field"><label for="f-city">Город</label><input id="f-city" type="text" autocomplete="address-level2" value="${esc(S.city)}" placeholder="Город">${fillChips('f-city',CITIES)}</div>`;},
-  read:()=>{const s=sph(S.sphere);if(s)S.delay[s.id]=val('f-delay');S.city=val('f-city');},
-  pick:(g,v)=>{if(g==='sphere')S.sphere=(S.sphere===v?'':v);if(g==='rhythm')S.rhythm=(S.rhythm===v?'':v);if(g==='r52')S.r52=v;},
-  check:()=>!S.sphere?'Выбери, чему посвятишь месяц.':!S.delay[S.sphere]?'Напиши, что откладываешь, или нажми подсказку.':!S.rhythm?'Выбери ритм.':S.rhythm==='5/2'&&!S.r52?'Выбери, во сколько встаёшь в будни: 5AM или 6AM.':S.city.length<2?'Напиши свой город.':''},
- /* Экран 4: точка А и точка Б - обязательно. Подсказки под каждым полем, в точке Б нужна цифра */
- {k:'goal',enter:()=>{const s=sph(S.sphere);if(!s)return;const key=s.id+'|'+(S.delay[s.id]||'');if(S.aFor!==key){S.a='';S.b='';S.aFor=key;}},
-  render:()=>{const s=sph(S.sphere),h=findHit(),ex=goalExamples();
-   const aEx=(h&&A_HINT[h[0]]?[A_HINT[h[0]]]:[]).concat(['Давно хочу, но не начинал(а)','Начинал(а) и бросил(а)','Делаю от случая к случаю']).slice(0,4);
-   return `<h2>Точка А <em>→</em> точка Б</h2>
-   <p class="lead">${esc(s?s.name:'')}${s&&S.delay[s.id]?' · '+esc(S.delay[s.id]):''}</p>
-   <p class="q">Точка А: где ты сейчас</p>
-   <input id="f-a" class="own-in" type="text" value="${esc(S.a)}" placeholder="${esc(h&&A_HINT[h[0]]?'Например: '+A_HINT[h[0]]:(A_PH[s.id]||'Где ты сейчас'))}">
-   ${fillChips('f-a',aEx)}
-   <p class="q">Точка Б: где будешь через 1 месяц - в цифрах <span class="sub">- сколько раз, страниц, минут, км. Так будет видно, дошёл(ла) ли</span>${isOpen()?'<br><span class="sub">Напиши как есть, до 11 января уточнишь.</span>':''}</p>
-   <input id="f-b" class="own-in" type="text" value="${esc(S.b)}" placeholder="${esc(ex[0]?'Например: '+ex[0]:'Что будет через 1 месяц')}">
-   ${fillChips('f-b',ex)}
-   ${s?goodGoal(s):''}`;},
-  read:()=>{S.a=val('f-a');S.b=val('f-b');},
-  check:()=>S.a.length<3?'Точка А: опиши, где ты сейчас, или нажми подсказку.':S.b.length<3?'Точка Б: напиши, что будет через 1 месяц, или нажми подсказку.':!/\d/.test(S.b)?'Добавь в точку Б цифру: сколько раз, минут, страниц, дней.':''},
- /* Экран 5: декларация + цена + одна галочка. Вопросы - галочкой, без отдельного экрана */
- {k:'word',render:()=>{const s=sph(S.sphere),d=new Date().toLocaleDateString('ru-RU');return `<h2>Моё <em>слово</em></h2>
-   <div class="contract">
-     <p class="big">Я, ${esc(S.name)}, заявляю: ${isOpen()?'с 11 января по 9 февраля':'весь следующий поток'} я каждый день беру час для себя.</p>
-     <div class="row"><span>Сфера</span><span>${esc(s?s.name:'')}${s&&S.delay[s.id]?' · '+esc(S.delay[s.id]):''}</span></div>
-     <div class="row"><span>Точка А</span><span>${esc(S.a)}</span></div>
-     <div class="row"><span>Точка Б</span><span>${esc(S.b)}</span></div>
-     <div class="row"><span>Мой ритм</span><span>${esc(rhythmText())}${S.city?' · '+esc(S.city):''}</span></div>
-     <p class="from">${esc(S.name)} · ${d}</p>
-   </div>
-   ${isOpen()?`<p class="q">Как заходишь?</p>
-   <div class="seg" data-group="two">${[false,true].map(w=>`<button type="button" class="opt${S.two===w?' on':''}" data-v="${w?1:0}"><span>${w?'Вместе веселее 1+1, с человека':'Один'}</span><b>${tg(feeFor(w,isDec())+WORD)}</b><span>${w||!S.wl?laterNote(w):'цена для листа ожидания'}</span></button>`).join('')}</div>
-   ${S.two?`<div class="field"><label for="f-mate-name">С кем заходишь - имя</label><input id="f-mate-name" type="text" autocomplete="off" value="${esc(S.mateName)}" placeholder="Имя Фамилия"></div>
+ /* Сфера -> что откладывал -> цель на месяц в цифрах. Следующий вопрос появляется после ответа на предыдущий */
+ {k:'focus',render:()=>{const s=sph(S.sphere);return `<h2>Чему отдашь <em>свой час?</em></h2>
+   <div class="tiles" data-group="sphere">${SPHERES.map(x=>`<button type="button" class="tile t-${x.id}${S.sphere===x.id?' on':''}" data-v="${x.id}"><b>${x.name.split(' / ').join('<br>')}</b></button>`).join('')}</div>
+   ${s?`<div class="field"><label for="f-delay">Что давно откладываешь?</label><input id="f-delay" type="text" autocomplete="off" value="${esc(S.delay[s.id]||'')}" placeholder="Своё или из подсказок">${fillChips('f-delay',s.hints.map(h=>h[0]))}</div>
+   <div class="field" id="goalBox"><label for="f-b">Цель на месяц, в цифрах</label><input id="f-b" type="text" autocomplete="off" value="${esc(S.b)}"><div id="goalChips"></div>${isOpen()?'<p class="note">До 11 января её можно уточнить.</p>':''}</div>`:''}`;},
+  after:()=>{syncGoal();},
+  read:()=>{if(document.getElementById('f-delay')){S.delay[S.sphere]=val('f-delay');S.b=val('f-b');}},
+  pick:(g,v)=>{if(g==='sphere'&&S.sphere!==v){S.sphere=v;S.b='';}},
+  check:()=>!S.sphere?'Выбери, чему отдашь час.':!S.delay[S.sphere]?'Напиши, что откладываешь, или нажми подсказку.':S.b.length<3?'Напиши цель на месяц или нажми подсказку.':!/\d/.test(S.b)?'Добавь в цель цифру: сколько раз, минут, страниц, дней.':''},
+ {k:'rhythm',render:()=>`<h2>Выбери <em>свой ритм</em></h2>
+   <div class="rts" data-group="rhythm">${RHYTHM.map(r=>`<button type="button" class="rt ${r.c}${S.rhythm===r.id?' on':''}" data-v="${r.id}"><b>${r.id}</b><span>${r.d}</span></button>${r.id==='5/2'&&S.rhythm==='5/2'?`<div class="r52" data-group="r52"><span>В будни встаю в</span>${['5AM','6AM'].map(v=>`<button type="button" class="${S.r52===v?'on':''}" data-v="${v}">${v}</button>`).join('')}</div>`:''}`).join('')}</div>
+   <div class="field"><label for="f-city">Твой город <span class="sub">- время считаем по нему</span></label><input id="f-city" type="text" autocomplete="address-level2" value="${esc(S.city)}" placeholder="Город">${fillChips('f-city',CITIES)}</div>
+   <p class="note">После старта ритм не меняется.</p>`,
+  read:()=>{S.city=val('f-city');},
+  pick:(g,v)=>{if(g==='rhythm')S.rhythm=v;if(g==='r52')S.r52=v;},
+  check:()=>!S.rhythm?'Выбери ритм.':S.rhythm==='5/2'&&!S.r52?'Выбери, во сколько встаёшь в будни: 5AM или 6AM.':S.city.length<2?'Напиши свой город.':''},
+ /* Слово + цена + одна галочка */
+ {k:'word',render:()=>`<h2>${isOpen()?'Дай <em>слово</em>':'Остался <em>один шаг</em>'}</h2>
+   <div class="vow"><p>Я, ${esc(S.name)}, ${isOpen()?'с 11 января по 9 февраля':'в следующем потоке'} каждый день беру <em>час для себя</em>.</p>
+     <span>${esc(S.b)}</span><span>${esc(rhythmText())} · ${esc(S.city)}</span></div>
+   ${isOpen()?`<div class="prs" data-group="two" role="group" aria-label="Как заходишь">${priceCards(true)}</div>
+   ${S.two?`<div class="field"><label for="f-mate-name">С кем заходишь</label><input id="f-mate-name" type="text" autocomplete="off" value="${esc(S.mateName)}" placeholder="Имя Фамилия"></div>
    <div class="field"><label for="f-mate-phone">Номер WhatsApp этого человека</label><input id="f-mate-phone" type="tel" inputmode="tel" autocomplete="off" value="${esc(fmtPhone(S.matePhone||'+7'))}" placeholder="+7 701 000 00 00" oninput="this.value=fmtPhone(this.value)"><p class="note">Каждый заполняет свою анкету и платит за себя.</p></div>`:''}
-   <div class="terms"><div class="pay">
-     <div class="pc"><span class="pl">Участие</span><b>${tg(fee())}</b><span class="pd">Вернём, если не понравится в пробный период, до 10 января</span></div>
-     <div class="pc acc"><span class="pl">Цена слова</span><b>${tg(WORD)}</b><span class="pd">Возвращается в случае выполнения заданий</span></div>
-     <div class="total"><span>Итого</span><b>${tg(total())}</b></div></div></div>
-   <button type="button" class="btn ghost rules-b" onclick="showDoc('rules')">Правила прохождения челленджа</button>
-   <label class="check"><input type="checkbox" id="f-agree-0" ${S.agree[0]?'checked':''}><span>Согласен(на) с <a href="#" onclick="event.preventDefault();showDoc('offer')">условиями</a>, <a href="#" onclick="event.preventDefault();showDoc('rules')">памяткой</a> и <a href="/privacy/" target="_blank" rel="noopener">обработкой персональных данных</a></span></label>`
-   :`<p class="q">Как удобнее связаться, когда откроем места?</p>
-   <div class="seg one small" data-group="via">${VIA.map(v=>`<button type="button" class="opt${S.via===v?' on':''}" data-v="${v}"><b>${v}</b></button>`).join('')}</div>
-   <p class="note">Номер - тот, что указан(а) в начале: ${esc(fmtPhone(S.phone||''))}</p>
-   <label class="check"><input type="checkbox" id="f-agree-0" ${S.agree[0]?'checked':''}><span>Согласен(на) на <a href="/privacy/" target="_blank" rel="noopener">обработку персональных данных</a></span></label>`}`;},
+   <div class="bill"><div><span>Участие</span><b>${tg(fee())}</b></div><div><span>Цена слова<small>Вернётся, если задания выполнены</small></span><b>${tg(WORD)}</b></div></div>
+   ${TRIAL}
+   <button type="button" class="btn ghost rules-b" onclick="showDoc('rules')">Правила челленджа</button>
+   <label class="check"><input type="checkbox" id="f-agree-0" ${S.agree[0]?'checked':''}><span>Согласен(на) с <a href="#" onclick="event.preventDefault();showDoc('offer')">условиями</a>, <a href="#" onclick="event.preventDefault();showDoc('rules')">правилами</a> и <a href="/privacy/" target="_blank" rel="noopener">обработкой данных</a></span></label>`
+   :`<p class="q">Где тебе написать, когда откроем места?</p>
+   <div class="prs via" data-group="via">${VIA.map(v=>`<button type="button" class="pr${S.via===v?' on':''}" data-v="${v}"><b>${v}</b></button>`).join('')}</div>
+   <label class="check"><input type="checkbox" id="f-agree-0" ${S.agree[0]?'checked':''}><span>Согласен(на) на <a href="/privacy/" target="_blank" rel="noopener">обработку персональных данных</a></span></label>`}`,
   read:()=>{if(document.getElementById('f-mate-name')){S.mateName=val('f-mate-name');S.matePhone=val('f-mate-phone');}S.agree=[document.getElementById('f-agree-0').checked,true];S.next=NEXT_OK;},
-  pick:(g,v)=>{if(g==='via')S.via=(S.via===v?'':v);if(g==='two')S.two=v==='1';},
+  pick:(g,v)=>{if(g==='via')S.via=v;if(g==='two')S.two=v==='1';},
   check:()=>!isOpen()&&!S.via?'Выбери, где тебе написать: WhatsApp или Telegram.':isOpen()&&S.two&&mateErr()?mateErr():S.agree[0]?'':'Отметь согласие - без него мы не сможем тебя записать.'},
  {k:'sent',render:()=>S.wait?`<div class="sent"><h1>Ты в листе<br><em>ожидания</em></h1>
    <p class="lead">${firstName()?esc(firstName())+', к':'К'}ак только откроем следующий поток, куратор напишет тебе первым${S.via?' в '+esc(S.via):''}.</p>
    <p class="ask">Остались вопросы? <a href="${WA}" target="_blank" rel="noopener">Связаться с куратором</a></p>
    ${SENDER?'':'<p class="note">Тестовый просмотр: в этой версии ответ никуда не отправлен.</p>'}</div>`
   :`<div class="sent">${S.paid?'<h1>Спасибо!</h1>':'<h1>Слово<br><em>принято</em></h1>'}
-   <p class="lead">${firstName()?esc(firstName())+', а':'А'}нкета у нас. ${S.paid?'Куратор проверит оплату и напишет тебе в WhatsApp, '+(isDec()?'а 1 января добавит в чат.':'чтобы добавить в чат.'):'Последний шаг - оплата:'}</p>
+   <p class="lead">${firstName()?esc(firstName())+', а':'А'}нкета у нас. ${S.paid?'Куратор проверит оплату и напишет тебе в WhatsApp, '+(isDec()?'а 1 января добавит в чат.':'чтобы добавить в чат.'):'Последний шаг - оплата.'}</p>
    <div class="sum"><b>${tg(total())}</b><span>${S.two?'с человека':S.wl?'цена для листа ожидания':''}${laterNote(S.two)?(S.two?', ':'')+laterNote(S.two):''}</span></div>
    <a class="btn pay-k kaspi" href="https://pay.kaspi.kz/pay/aropqjkb" target="_blank" rel="noopener">Оплатить сразу</a>
-   ${S.paid?`<p class="note">Если оплата не прошла, кнопка выше по-прежнему работает. Сумма - ${tg(total())}.</p>`:`<p class="note">Kaspi попросит ввести сумму: ${tg(total())}.${S.two?' Второй участник платит за себя через свою анкету.':''} После оплаты вернись сюда и нажми «Я оплатил(а)».</p><button type="button" class="btn ghost pay-k" data-act="paid">Я оплатил(а)</button>`}
-   <ol class="next"><li>${isDec()?'1 января поздравим с Новым годом и добавим тебя в чат, начнутся задания':'Куратор добавит тебя в чат, и начнутся задания'}</li><li>До 10 января - пробный период: цена слова не сгорает, а если не понравится, вернём деньги в полном объёме</li><li>11 января 2027 - старт</li></ol>
-   <a class="btn ghost pay-k rules-b" href="/chas/pravila/" target="_blank" rel="noopener">Правила прохождения челленджа</a>
-   <p class="ask">Остались вопросы? <a href="${WA}" target="_blank" rel="noopener">Связаться с куратором</a></p>
+   ${S.paid?`<p class="note">Если оплата не прошла, кнопка выше по-прежнему работает. Сумма - ${tg(total())}.</p>`:`<p class="note">Kaspi попросит ввести сумму: ${tg(total())}.${S.two?' Второй участник платит за себя через свою анкету.':''} Потом вернись и нажми «Я оплатил(а)».</p><button type="button" class="btn ghost pay-k" data-act="paid">Я оплатил(а)</button>`}
+   <p class="ask"><a href="/chas/pravila/" target="_blank" rel="noopener">Правила челленджа</a> <a href="${WA}" target="_blank" rel="noopener">Спросить куратора</a></p>
    ${SENDER?'':'<p class="note">Тестовый просмотр: в этой версии ответ никуда не отправлен.</p>'}</div>`}
 ];
 const API='https://script.google.com/macros/s/AKfycbwV5CZZ-z2IgfvqsQ5axBqlpbpxgEdy1QLVK2zrlYQr-NRq7q43O2JjDMXpP8vMGys5/exec';
@@ -396,7 +334,7 @@ function val(id){const e=document.getElementById(id);return e?e.value.trim():'';
 const idx=k=>STEPS.findIndex(x=>x.k===k);
 function render(keep){
   const st=STEPS[S.step];if(!keep&&st.enter)st.enter();if(window.ymStep)ymStep((S.step+1)+' '+st.k);
-  main.innerHTML=st.render();document.getElementById('err').textContent='';
+  main.innerHTML=st.render();main.classList.toggle('in',!keep);document.body.dataset.k=st.k;if(st.after)st.after();syncChips();document.getElementById('err').textContent='';
   const total=idx('word');
   document.getElementById('count').textContent=S.step===0||st.k==='sent'?'':`${Math.min(S.step,total)} / ${total}`;
   document.getElementById('rail').style.width=(Math.min(S.step,total)/total*100)+'%';
@@ -410,11 +348,13 @@ function render(keep){
 main.addEventListener('change',()=>{document.getElementById('err').textContent='';});
 main.addEventListener('click',e=>{
   const st=STEPS[S.step],t=e.target.closest('button');if(!t)return;
-  if(t.dataset.fill){const f=document.getElementById(t.dataset.fill);f.value=t.dataset.v;f.focus();return;}
+  if(t.dataset.fill){const f=document.getElementById(t.dataset.fill);f.value=t.dataset.v;document.getElementById('err').textContent='';if(f.id==='f-delay'){S.b=val('f-b');setDelay(f.value);document.getElementById('f-b').value=S.b;syncGoal();}syncChips();if(st.read)st.read();save();return;}
   if(t.dataset.act==='paid'){S.paid=true;save();render();if(SENDER)SENDER.markPaid(S.phone);return;}
   const g=t.parentElement.dataset.group;
   if(g&&st.pick){if(st.read)st.read();st.pick(g,t.dataset.v);save();render(true);}
 });
+main.addEventListener('input',e=>{if(e.target.id==='f-delay'){S.b=val('f-b');setDelay(e.target.value.trim());document.getElementById('f-b').value=S.b;syncGoal();}else syncChips();});
+main.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.tagName!=='INPUT'||e.target.type==='checkbox')return;e.preventDefault();const f=[...main.querySelectorAll('input')].filter(x=>x.type!=='checkbox'&&x.offsetParent),n=f[f.indexOf(e.target)+1];if(n)n.focus();else next.click();});
 next.addEventListener('click',()=>{
   const st=STEPS[S.step];
   if(st.read)st.read();
@@ -435,6 +375,7 @@ next.addEventListener('click',()=>{
 });
 back.addEventListener('click',()=>{const st=STEPS[S.step];if(st.read)st.read();do{S.step=Math.max(0,S.step-1);}while(S.step>0&&skip(STEPS[S.step].k));save();render();});
 if(!(S.step>=0&&S.step<STEPS.length))S.step=0;
+if(!S.sent&&S.step>2&&!S.b)S.step=2; /* начал старую анкету: цели ещё нет */
 while(S.step<STEPS.length-1&&skip(STEPS[S.step].k))S.step++;
 if(S.sent)S.step=idx('sent');
 render();
