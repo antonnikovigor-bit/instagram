@@ -374,11 +374,6 @@ footer.last .small { color: rgba(255,255,255,.82); margin-top: 44px; }
 @media (prefers-reduced-motion: reduce) { .go { transition: none; } }
 .reel-n { margin: 16px auto 0; text-align: center; font-size: 15px; line-height: 1.5; color: rgba(255,255,255,.62); }
 .need .scenes { margin-top: 32px; }
-.sign { margin: 28px 0 0; color: var(--text-2); font-size: 16px; line-height: 1.5; }
-.sign b { color: #fff; font-size: 18px; }
-.done { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; max-width: 920px; }
-.done li { padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: var(--surface); font-size: 16px; font-weight: 600; white-space: nowrap; }
-@media (max-width: 760px) { .done li { font-size: 15px; padding: 9px 13px; } }
 .lead .mes { font-size: 1.3em; }
 .why { position: relative; overflow: hidden; }
 .why > .wrap { position: relative; }
@@ -386,7 +381,6 @@ footer.last .small { color: rgba(255,255,255,.82); margin-top: 44px; }
 .fees { margin-top: 16px; margin-bottom: 36px; }
 .year .pf > div { grid-template-columns: minmax(0, 220px) minmax(0, 1fr); }
 .scenes + .txt { margin-top: 32px; }
-.need .done { margin-top: 28px; }
 .plus { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; max-width: 920px; margin: 0 0 40px; }
 .plus > div { border-top: 2px solid var(--ch2); padding-top: 16px; }
 .plus b { display: block; font: 700 27px/1.2 var(--head); text-transform: uppercase; margin-bottom: 8px; }
@@ -399,6 +393,12 @@ footer.last .small { color: rgba(255,255,255,.82); margin-top: 44px; }
   .year .pf > div { grid-template-columns: 1fr; }
   .scenes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .scene { border-radius: 14px; } .scene video { aspect-ratio: 3 / 4; } .scene figcaption { font-size: 17px; padding: 28px 10px 12px; }
 }
+.team { position: relative; isolation: isolate; overflow: hidden; margin-top: 104px; padding: 150px 0; }
+.team-v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.team::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(var(--bg), rgba(9,13,26,.5) 26%, rgba(9,13,26,.55) 74%, var(--bg)); }
+.team .big-h { max-width: none; } .team .big-h span, .team .big-h em { display: block; max-width: 15ch; } .team .big-h em { margin-top: .35em; }
+.team .txt { font-size: 20px; } .team + section { padding-top: 40px; }
+@media (max-width: 720px) { .team { margin-top: 60px; padding: 110px 0 100px; } }
 </style>
 </head>
 <body>
@@ -446,7 +446,7 @@ footer.last .small { color: rgba(255,255,255,.82); margin-top: 44px; }
   </div>
 </section>
 
-<section class="need" id="story" aria-labelledby="needH">
+<section class="need" aria-labelledby="needH">
   <div class="wrap">
     <h2 class="big-h" id="needH">Каждому нужен <em>осознанный час для&nbsp;себя</em></h2>
     <div class="scenes">
@@ -454,11 +454,14 @@ footer.last .small { color: rgba(255,255,255,.82); margin-top: 44px; }
       <figure class="scene"><video src="video/morning-meditation.mp4" poster="video/morning-meditation.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Медитация на рассвете"></video><figcaption>Тишина</figcaption></figure>
       <figure class="scene"><video src="video/morning-coffee.mp4" poster="video/morning-coffee.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Кофе и книга"></video><figcaption>Книга</figcaption></figure>
     </div>
-    <p class="txt">5&nbsp;лет назад я&nbsp;прочитал «Клуб 5&nbsp;часов утра» Робина Шармы и&nbsp;начал свой путь.<br>Он&nbsp;показал две вещи: цель работает лучше, когда объявляешь её&nbsp;публично, и&nbsp;очень помогает круг единомышленников.<br><b>Так появился этот челлендж.</b></p>
-    <p class="sign"><b>Игорь Антонников</b><br>основатель челленджа «Час для себя»</p>
-    <ul class="done" aria-label="Что помог сделать час для себя">
-      <li>66&nbsp;дней подъёмов в&nbsp;5&nbsp;утра</li><li>IRON<span class="im">M</span>AN</li><li>OCEANMAN</li><li>Босфор вплавь</li><li>Прыжок с&nbsp;парашютом</li><li>Сальто</li>
-    </ul>
+  </div>
+</section>
+
+<section class="team" aria-labelledby="teamH">
+  <video class="team-v" muted playsinline loop preload="none" poster="video/hero-dawn.jpg" data-autoplay data-src="video/hero-dawn.mp4" aria-hidden="true"></video>
+  <div class="wrap">
+    <h2 class="big-h" id="teamH"><span>Хочешь идти быстро&nbsp;- иди&nbsp;один.</span> <em>Хочешь идти далеко&nbsp;- иди&nbsp;вместе.</em></h2>
+    <p class="txt"><b>Иди к&nbsp;своим целям в&nbsp;команде единомышленников.</b><br>Вместе намного легче.</p>
   </div>
 </section>
 
@@ -482,7 +485,7 @@ footer.last .small { color: rgba(255,255,255,.82); margin-top: 44px; }
 <section class="price" id="price" aria-labelledby="priceH">
   <div class="wrap">
     <h2 class="big-h" id="priceH">Дай слово <em>себе и&nbsp;окружающим</em></h2>
-    <p class="txt">Рядом группа единомышленников, и&nbsp;у&nbsp;каждого своё слово: каждый день посвящать час себе.<br>То, за&nbsp;что заплачено, ценится больше.<br><b>Поэтому слово подкреплено символической ценой, чтобы не&nbsp;слиться.</b></p>
+    <p class="txt">На&nbsp;старте каждый даёт слово: каждый день посвящать час себе.<br>То, за&nbsp;что заплачено, ценится больше.<br><b>Поэтому слово подкреплено символической ценой, чтобы не&nbsp;слиться.</b></p>
     <div class="fees" id="fees">
       <div class="cur"><p>Цена слова</p><b>50&nbsp;000&nbsp;₸</b><span>Вернётся по&nbsp;завершении челленджа, если задания выполнены</span></div>
       <div><p>Участие</p><b id="fee">30&nbsp;000&nbsp;₸</b><span id="feeP">С&nbsp;1&nbsp;января&nbsp;- 35&nbsp;000&nbsp;₸</span></div>
