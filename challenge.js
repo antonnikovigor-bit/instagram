@@ -10,78 +10,27 @@
   const now = () => Date.now() + shift;
   const $ = (id) => document.getElementById(id);
   const pad = (n) => String(n).padStart(2, '0');
-  const NB = '\u00a0';
-  const plural = (n, a, b, c) => (n % 10 === 1 && n % 100 !== 11 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? b : c);
   const set = (id, html) => { const e = $(id); if (e && e.innerHTML !== html) e.innerHTML = html; };
-  const midnight = (t) => Math.floor((t + 5 * 36e5) / DAY) * DAY - 5 * 36e5; // полночь по Алматы
-
-  // «В какой день зайдёшь?»: дни до старта, число тренировочных дней и цена входа
-  const MON = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
-  const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
-  const sky = (k) => (k < .5 ? mix([27, 29, 62], [92, 44, 88], k * 2) : mix([92, 44, 88], [196, 78, 42], k * 2 - 1)); // ночь -> рассвет
-  let picked = null, drawn = null;
-  function entry() {
-    const box = $('entDays'); if (!box) return;
-    const today = midnight(now());
-    if (drawn !== today) {
-      drawn = today; box.innerHTML = '';
-      if (picked === null || picked < today) picked = today;
-      // до Нового года - один вариант «сейчас» (задания у всех с 1 января), дальше дни января
-      const first = Math.max(today, PRICE_UP), days = Array.from({ length: Math.round((START - first) / DAY) }, (_, i) => first + i * DAY);
-      if (today < PRICE_UP) days.unshift(today);
-      const total = days.length;
-      for (let i = 0; i < total; i++) {
-        const t = days[i], d = new Date(t + 5 * 36e5), b = document.createElement('button');
-        b.type = 'button'; b.dataset.t = t;
-        b.style.setProperty('--c', `rgb(${sky(total > 1 ? i / (total - 1) : 1)})`);
-        b.innerHTML = `${d.getUTCDate()}<small>${t !== today ? MON[d.getUTCMonth()] : 'сегодня'}</small>`;
-        b.addEventListener('click', () => { picked = t; show(); });
-        box.append(b);
-      }
-      show();
-    }
-  }
-  function show() {
-    document.querySelectorAll('#entDays button').forEach((b) => {
-      b.setAttribute('aria-pressed', +b.dataset.t === picked);
-      b.classList.toggle('in', +b.dataset.t >= picked);
-    });
-    // в декабре: все дни с 1 января; в январе: со следующего утра после входа
-    const n = picked < PRICE_UP ? Math.round((START - PRICE_UP) / DAY) : Math.round((START - picked) / DAY) - 1;
-    $('entN').textContent = n;
-    $('entT').textContent = plural(n, 'день', 'дня', 'дней') + ' тренировки до' + NB + 'старта';
-    $('entP').innerHTML = (picked < PRICE_UP ? 'Участие 30&nbsp;000&nbsp;₸, с&nbsp;1&nbsp;января&nbsp;- 35&nbsp;000&nbsp;₸' : 'Участие 35&nbsp;000&nbsp;₸') + (picked < PRICE_UP ? '. Задания с&nbsp;1&nbsp;января.' : n ? '. Цена слова в&nbsp;эти дни не&nbsp;сгорает.' : '. Утром сразу старт.');
-  }
 
   function buttons(t) { document.querySelectorAll('.js-chal-btn span').forEach((s) => { s.textContent = t; }); }
   function tick() {
-    const t = now(), day = Math.floor((t - START) / DAY) + 1, box = $('chalDays');
-    if (box && box.dataset.d !== String(day)) {
-      box.dataset.d = day;
-      box.innerHTML = Array.from({ length: DAYS }, (_, i) => `<i class="${i + 1 < day ? 'on' : i + 1 === day ? 'now' : ''}"></i>`).join('');
-    }
-    const jan = t >= PRICE_UP;
-    if (jan) {
-      $('feeDec').className = 'past'; $('feeJan').className = 'cur';
-    }
+    const t = now(), day = Math.floor((t - START) / DAY) + 1, jan = t >= PRICE_UP;
+    if (jan) { set('fee', '35&nbsp;000&nbsp;₸'); set('feeP', 'Набор закрывается 10&nbsp;января в&nbsp;21:00'); set('pair', 'по&nbsp;17&nbsp;500&nbsp;₸ с&nbsp;каждого'); }
     if (t < CLOSE) {
-      entry();
       if (jan) {
-        set('heroLead', 'Старт 11&nbsp;января.<br>Зайти можно уже сейчас.');
-        set('trainT', 'После оплаты куратор добавит тебя в&nbsp;чат, и&nbsp;задания начнутся сразу.<br>До&nbsp;старта идёт тренировочный режим: <b>проспал или пропустил&nbsp;- цена слова не&nbsp;сгорает.</b>');
-        set('heroCap', 'До&nbsp;конца набора'); set('heroPrice', 'Участие <b>35&nbsp;000&nbsp;₸</b>.<br>Набор закрывается <b>10&nbsp;января в&nbsp;21:00</b>'); }
+        set('heroCap', 'До&nbsp;конца набора');
+        set('inT', 'После оплаты'); set('inP', 'Куратор добавит тебя в&nbsp;чат.');
+      }
       const left = (jan ? CLOSE : PRICE_UP) - t;
       $('heroCd').textContent = `${Math.floor(left / DAY)} д ${pad(Math.floor(left % DAY / 36e5))} ч ${pad(Math.floor(left % 36e5 / 6e4))} м ${pad(Math.floor(left % 6e4 / 1e3))} с`;
       return true;
     }
     // набор закрыт: анкета в это время сама становится листом ожидания
-    $('entBox').hidden = true; $('heroCd').textContent = ''; $('heroPrice').hidden = true;
-    $('feeJan').className = 'past';
+    $('heroCd').textContent = ''; $('doSteps').hidden = true; $('offers').hidden = true;
     buttons('В лист ожидания');
-    const state = day < 1 ? 'Набор закрыт. <b>Старт 11&nbsp;января</b>' : day <= DAYS ? `Январский поток идёт: <b>день ${day}</b>` : '<b>Январский поток завершён</b>';
-    set('heroCap', state);
-    set('trainH', 'Январский поток'); $('trainT').hidden = true; $('trainG').hidden = true;
     set('heroLead', 'Набор в&nbsp;январский поток закрыт.');
+    set('heroCap', day < 1 ? '<b>Старт 11&nbsp;января</b>' : day <= DAYS ? `Январский поток идёт: <b>день ${day}</b>` : '<b>Январский поток завершён</b>');
+    set('howH', 'Один час. <em>Каждый день.</em>'); set('feeP', 'Набор закрыт');
     set('lastH', 'Начни с&nbsp;себя, и&nbsp;мир вокруг начнёт меняться');
     set('lastSub', 'Запишись в&nbsp;лист ожидания, и&nbsp;мы напишем, когда откроем следующий поток.');
     return false;
